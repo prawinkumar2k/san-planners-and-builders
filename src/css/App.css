@@ -1,0 +1,282 @@
+
+.header-menulist{
+  list-style-type: none;
+}
+.header-menulist li{
+  font-weight: 600;
+}
+.landing-container{
+}
+.landing-text-secondary{
+  color: #36bcfa;
+}
+.landing-desc{
+  text-align: justify;
+}
+.landing-btn{
+  background: #36bcfa;
+  border: 0px;
+  font-weight: 450;
+}
+.landing-btn:hover{
+  background: #36bcfa;
+  filter: drop-shadow(0 0 4px #152d56) !important;
+}
+.landing-icons{
+  font-size: 38px;
+  border: 2px solid #36bcfa;
+  padding: 0 8px;
+  background: #edf8ff;
+}
+.landing-icons:hover{
+  background: #36bcfa;
+  filter: drop-shadow(0 0 4px #152d56) !important;
+  transform: scale(110%);
+  transition: 950 ease-in-out;
+  cursor: pointer;
+}
+.container-img{
+  box-sizing: border-box !important;
+  width: 100%;
+  margin-bottom: -100px;
+  filter: drop-shadow(12px 12px 12px #423732) !important;
+}
+
+.landing-footer-container{
+  padding: 10px;
+}
+
+.landing-footer-icon{
+  background: #36bcfa;
+  padding: 3px 8px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+
+.service-card{
+  max-width: 350px;
+  height: auto;
+  border-radius: 26px;
+  box-shadow: 0 0 8px #99a3aa;
+  position: relative;
+}
+.service-card:hover{
+  transition: 800 ease-in-out;
+  box-shadow: 0 0 12px #99a3aa;
+}
+.service-card:hover .service-btn{
+  background-color: #349bfd;
+  color: #020202;
+  transition: 900 ease-in-out;
+  transform: scale(120%);
+}
+.service-card:hover .service-card-img-layer3-inner{
+
+  -webkit-filter: brightness(90%);
+  filter: brightness(90%);
+
+}
+
+
+.service-btn-container{
+  position: absolute;
+  z-index: 1001;
+  bottom: 0;
+  right: 0;
+
+  margin: 0;
+  border-radius: 40px 0 40px 0;
+  width: 101px;
+  height: 96px;
+}
+.service-btn{
+  color: #020202;
+  font-size: 40px;
+  border: 2.5px solid #349bfd;
+  padding: 0 12px;
+  border-radius: 50%;
+  background-color: #e7e6e6;
+}
+.service-card-title{
+  display: -webkit-box;
+  line-clamp: 1;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;  
+  overflow: hidden;
+}
+.service-card-desc{
+  display: -webkit-box;
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;  
+  overflow: hidden;
+}
+.service-card-img-layer-container{
+  position: relative;
+  width: 100%;
+  height: 250px;
+  top: -20px;
+  margin-top: 20px;
+}
+.service-card-img-layer1{
+  width: 78%;
+  background: #7cd2fd;
+  height: 250px;
+  border-radius: 12px;
+  position: absolute;
+  z-index: 998;
+  top: 0;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+}
+.service-card-img-layer2{
+  width: 88%;
+  background: #eeeeee;
+  height: 240px;
+  border-radius: 12px;
+  position: absolute;
+  z-index: 999;
+  top: 10px;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+}
+.service-card-img-layer3{
+  width: 100%;
+  height: 250px;
+  border: 1px solid rgb(207, 207, 207);
+  height: 250px;
+  border-radius: 12px 12px 26px 26px;
+  position: absolute;
+  z-index: 1000;
+  top: 20px;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+}
+.service-card-img-layer3-inner{
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+
+  -webkit-filter: brightness(80%);
+  filter: brightness(80%);
+
+  /* opacity: 0; */
+}
+
+
+
+.testimonial-card-container{
+}
+.testimonial-img{
+  width: 90%;
+  height: 250px;
+  border-radius: 50% 50% 50% 0;
+  filter: drop-shadow(-10px 10px 0 #CFCECD);
+
+  position: absolute;
+  top: -120px;
+  left: 40px;
+}
+.testimonial-card{
+  width: 350px;
+  position: relative;
+  border: 2px solid #8d8b8a;
+  border-radius: 50% 50% 26px 26px;
+  padding: 30px;
+  padding-top: 150px;
+  margin: 130px 10px 10px 10px;
+}
+.testimonial-card p{
+  text-align: justify;
+}
+
+@media (max-width: 347px) {
+  .service-card-img-layer3{
+    -webkit-mask-image: url('../assets/SAN\ Planners\ -\ Service\ card\ mask\ 300.png') !important;
+    mask-image: url('../assets/SAN\ Planners\ -\ Service\ card\ mask\ 300.png') !important;
+    mask-repeat: no-repeat;
+    mask-size: fill !important;
+  }
+}
+
+
+@media (min-width: 347px) {
+  .service-card-img-layer3{
+    -webkit-mask-image: url('../assets/SAN\ Planners\ -\ Service\ card\ mask\ 350.png') !important;
+    mask-image: url('../assets/SAN\ Planners\ -\ Service\ card\ mask\ 350.png') !important;
+    mask-repeat: no-repeat;
+    mask-size: fill !important;
+  }
+}
+
+@media (min-width: 347px) and (max-with: 394px) {
+  .service-btn-container{
+    position: absolute;
+    z-index: 1001;
+    bottom: 0;
+    right: 0;
+  
+    margin: 0;
+    border-radius: 35px 0 35px 0;
+    width: 101px;
+    height: 96px;
+  }
+}
+
+@media (max-width: 830px){
+  .header-cta{
+    display: none !important;
+  }
+  .header-ham{
+    display: inline !important;
+  }
+  .header-menulist{
+    display: none !important;
+  }
+  .header-side-blocks{
+    width: 40%;
+  }
+  .landing-title{
+    font-size: 10vw;
+    font-weight: 900;
+  }
+  .landing-icons{
+    padding: 4.5px 8px;
+  }
+}
+
+@media (max-width: 1199px){
+  .landing-footer-container{
+    padding-top: 100px !important;
+  }
+}
+
+@media (min-width: 830px){
+  .header-cta{
+    display: inline !important;
+  }
+  .header-ham{
+    display: none !important;
+  }
+  .header-menulist{
+    display: flex !important;
+  }
+  .header-side-blocks{
+    width: 20%;
+  }
+  .landing-title{
+    font-size: 68px;
+    font-weight: 900;
+  }
+  .landing-desc{
+    line-height: 38px;
+  }
+}
+
