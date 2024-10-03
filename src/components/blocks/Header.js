@@ -1,12 +1,11 @@
 import React from 'react'
-import Logo from '../../assets/SAN Logo cropped.png'
+import Logo from '../../assets/SAN Planners Logo cropped.png'
 const Header = () => {
   return (
     <nav className="p-3 navbar navbar-expand-lg bg-body-tertiary d-flex justify-content-between align-items-center">
         <div className='header-side-blocks'>
             <div className='text-center' style={{width: 'fit-content'}}>
-                <img src={Logo} alt='SAN' style={{height: '30px'}} />
-                <h1 className='Logo-text m-0 text-primary'>Planners & Designers</h1>
+                <img src={Logo} alt='SAN' style={{height: '100px'}} />
             </div>
         </div>
         <ul className='header-menulist m-0'>

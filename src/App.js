@@ -2,7 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 import Header from './components/blocks/Header';
 import './css/App.css';
 import './css/main.css';
-import Logo from './assets/SAN Logo cropped.png'
+import Logo from './assets/SAN Planners Logo cropped.png'
 import Home from './components/pages/Home';
 import Services from './components/pages/Services';
 import About from './components/pages/About';
@@ -32,8 +32,7 @@ function App() {
         <div className="offcanvas-header">
         <h5 className="offcanvas-title" id="offcanvasExampleLabel">
         <div className='text-center' style={{width: 'fit-content'}}>
-            <img src={Logo} alt='SAN' style={{height: '30px'}} />
-                <h1 className='Logo-text m-0 text-primary'>Planners & Designers</h1>
+            <img src={Logo} alt='SAN' style={{height: '60px'}} />
             </div>
         </h5>
         <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
