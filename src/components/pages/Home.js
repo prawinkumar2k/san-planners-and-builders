@@ -27,9 +27,15 @@ const Home = () => {
                     <img className='container-img rounded' src={ContainerImg} alt='SAN Planners & Designers'/>
                 </div>
             </div>
-            <div className='text-light landing-footer-container' style={{background: '#423732'}}>
-                <p><i className='bi bi-geo-alt-fill fs-5 landing-footer-icon'></i>  <b>ADDRESS: </b>No.9, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</p>
-                <p><i className='bi bi-telephone-fill fs-5 landing-footer-icon'></i>  <b>PHONE: </b>+91 73054 69679</p>
+            <div className='text-light landing-footer-container' style={{background: '#606B7F'}}>
+                <div className='d-flex align-items-center my-2'>
+                    <i className='bi bi-geo-alt-fill fs-5 landing-footer-icon'></i>
+                    <p className='m-0'> <b className='text-info'>ADDRESS: </b>No.9, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</p>
+                </div>
+                <div className='d-flex align-items-center my-2'>
+                    <i className='bi bi-telephone-fill fs-5 landing-footer-icon'></i>
+                    <p className='m-0'> <b className='text-info'>PHONE: </b>+91 73054 69679</p>
+                </div>
             </div>
             
         </div>

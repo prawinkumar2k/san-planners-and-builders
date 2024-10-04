@@ -51,7 +51,7 @@ const ServiceBlock = () => {
   return (
     <div className='pt-5'>
         <h2 className='fs-1 text-center text-primary my-3' style={{fontWeight: '900'}}>Our Services</h2>
-        <p className='text-center px-3 fs-4 mx-3 col-11 col-md-10 col-lg-9 col-xl-8 mx-auto'>We offer DTCP layouts, construction management, design services, and blueprint approvals. Our team ensures creative solutions and seamless execution to bring your vision to life with precision.</p>
+        <p className='text-center fs-4 col-11 col-md-10 col-lg-9 col-xl-8 mx-auto'>We offer DTCP layouts, construction management, design services, and blueprint approvals. Our team ensures creative solutions and seamless execution to bring your vision to life with precision.</p>
         <div className='my-3 p-2 d-flex flex-wrap justify-content-center'>
             {
                 services.map((service, i)=>{

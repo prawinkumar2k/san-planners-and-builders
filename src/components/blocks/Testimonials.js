@@ -33,7 +33,7 @@ const Testimonials = () => {
   return (
     <div className='mt-5'>
         <h2 className='fs-1 text-center text-primary my-3' style={{fontWeight: '900'}}>What Our Clients Say</h2>
-        <p className='text-center px-3 fs-4 mx-3 col-11 col-md-10 col-lg-9 col-xl-8 mx-auto'>At SAN Planners & Designers, our clients’ satisfaction is our top priority. Here’s what they have to say about their experience working with us.</p>
+        <p className='text-center fs-4 col-11 col-md-10 col-lg-9 col-xl-8 mx-auto' >At SAN Planners & Designers, our clients’ satisfaction is our top priority. Here’s what they have to say about their experience working with us.</p>
         <div className='my-3 d-flex flex-wrap justify-content-center align-items-center testimonial-card-container'>
             {
                 testimonial.map((data, i)=>{
