@@ -2,6 +2,7 @@ import React from 'react'
 import DTCPImg from '../../assets/dtcp approval.jpg'
 import ConstructionImg from '../../assets/construction.jpg'
 import DesignImg from '../../assets/designing.jpg'
+import StructuralImg from '../../assets/structural.jpg'
 import BlueprintImg from '../../assets/blueprint approval.jpg'
 import EstimationImg from '../../assets/estimation.jpg'
 import DocumentationImg from '../../assets/documentation.jpg'
@@ -10,25 +11,30 @@ import FmbImg from '../../assets/fmb.jpg'
 const ServiceBlock = () => {
 
     const services = [
+  
+        {
+          title: "Blueprint Approvals",
+          desc: "Our team simplifies the blueprint approval process, guiding you through the necessary documentation and compliance for your project.",
+          img: BlueprintImg
+        },
         {
           title: "DTCP Layouts & Approvals",
           desc: "We facilitate smooth DTCP layout approvals to ensure your project complies with all regulatory requirements.",
           img: DTCPImg
         },
         {
-          title: "Construction",
-          desc: "Our construction services encompass project management and consulting, ensuring your build is completed on time and within budget.",
-          img: ConstructionImg
-        },
-        {
           title: "Design",
           desc: "We offer innovative design solutions, including 3D and 2D designs, to create spaces that reflect your unique style and functionality.",
           img: DesignImg
+        },{
+          title: "Structural Design",
+          desc: "We provide reliable structural design services, ensuring your building's safety, stability, and compliance with engineering standards.",
+          img: StructuralImg
         },
         {
-          title: "Blueprint Approvals",
-          desc: "Our team simplifies the blueprint approval process, guiding you through the necessary documentation and compliance for your project.",
-          img: BlueprintImg
+          title: "Construction",
+          desc: "Our construction services encompass project management and consulting, ensuring your build is completed on time and within budget.",
+          img: ConstructionImg
         },
         {
           title: "Estimating Costing",
