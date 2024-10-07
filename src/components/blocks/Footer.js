@@ -1,6 +1,10 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const Footer = () => {
+
+    const navigatePage = useNavigate()
+
   return (
     <div className='bg-primary text-light p-2'>
         <div className='d-flex flex-wrap justify-content-evenly align-items-top mt-3'>
@@ -11,11 +15,11 @@ const Footer = () => {
             <div className='my-3' style={{maxWidth: '300px'}}>
                 <h2 className='text-light text-center'><i className='bi bi-link-45deg'></i> Quick Links</h2>
                 <ul className='' style={{listStyleType: 'none', textDecoration: 'underline'}}>
-                    <li className='fs-6 d-flex gap-2 align-items-center' role='button' onClick={()=>window.location.href='/'}><i className='bi bi-house'></i> Home</li>
-                    <li className='fs-6 d-flex gap-2 align-items-center' role='button' onClick={()=>window.location.href='/services'}><i className='bi bi-bezier'></i> Services</li>
-                    <li className='fs-6 d-flex gap-2 align-items-center' role='button' onClick={()=>window.location.href='/about'}><i className='bi bi-building'></i> About Us</li>
-                    <li className='fs-6 d-flex gap-2 align-items-center' role='button' onClick={()=>window.location.href='/projects'}><i className='bi bi-kanban'></i> Projects</li>
-                    <li className='fs-6 d-flex gap-2 align-items-center' role='button' onClick={()=>window.location.href='/contact'}><i className='bi bi-book'></i> Contact Us</li>
+                    <li className='fs-6 d-flex gap-2 align-items-center' role='button' onClick={()=>navigatePage('/')}><i className='bi bi-house'></i> Home</li>
+                    <li className='fs-6 d-flex gap-2 align-items-center' role='button' onClick={()=>navigatePage('/services')}><i className='bi bi-bezier'></i> Services</li>
+                    <li className='fs-6 d-flex gap-2 align-items-center' role='button' onClick={()=>navigatePage('/about')}><i className='bi bi-building'></i> About Us</li>
+                    <li className='fs-6 d-flex gap-2 align-items-center' role='button' onClick={()=>navigatePage('/projects')}><i className='bi bi-kanban'></i> Projects</li>
+                    <li className='fs-6 d-flex gap-2 align-items-center' role='button' onClick={()=>navigatePage('/contact')}><i className='bi bi-book'></i> Contact Us</li>
                 </ul>
             </div>
         </div>

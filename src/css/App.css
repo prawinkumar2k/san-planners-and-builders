@@ -54,6 +54,31 @@
 }
 
 
+
+
+.home-about-container{
+  position: relative;
+  background: linear-gradient(90deg, #152d56 0%, #349bfd 100%);
+  border-radius: 0 30% 0 30% !important;
+  height: 350px;
+  width: 350px;
+}
+.home-about-container-inner{
+  border-radius: 30%;
+}
+.home-about-img{
+  width: 200px;
+  height: 250px;
+  object-fit: cover;
+  object-position: top;
+}
+
+
+
+
+
+
+
 .service-card{
   max-width: 350px;
   height: auto;

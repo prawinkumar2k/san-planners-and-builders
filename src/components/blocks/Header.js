@@ -1,6 +1,11 @@
 import React from 'react'
 import Logo from '../../assets/SAN Planners Logo cropped.png'
+import { useNavigate } from 'react-router-dom'
+
 const Header = () => {
+
+    const navigatePage = useNavigate()
+
   return (
     <nav className="p-3 navbar navbar-expand-lg bg-body-tertiary d-flex justify-content-between align-items-center">
         <div className='header-side-blocks'>
@@ -9,11 +14,11 @@ const Header = () => {
             </div>
         </div>
         <ul className='header-menulist m-0'>
-            <li className='p-2 m-1 fs-5' role='button' onClick={()=>window.location.href='/'}>Home</li>
-            <li className='p-2 m-1 fs-5' role='button' onClick={()=>window.location.href='/services'}>Services</li>
-            <li className='p-2 m-1 fs-5' role='button' onClick={()=>window.location.href='/about'}>About Us</li>
-            <li className='p-2 m-1 fs-5' role='button' onClick={()=>window.location.href='/projects'}>Projects</li>
-            <li className='p-2 m-1 fs-5' role='button' onClick={()=>window.location.href='/contact'}>Contact Us</li>
+            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/')}>Home</li>
+            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/services')}>Services</li>
+            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>About Us</li>
+            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/projects')}>Projects</li>
+            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/contact')}>Contact Us</li>
         </ul>
         <div className='header-side-blocks text-end'>
             <button className='btn btn-primary rounded-pill header-cta'>Contact Us</button>
