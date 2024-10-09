@@ -1,12 +1,126 @@
-
-.header-menulist{
-  list-style-type: none;
+/* Hide all submenus by default */
+.submenu {
+  display: none;
+  position: absolute;
+  left: 100%; /* Make submenus appear to the right */
+  top: 0;
+  background: #ffffff;
+  color: #152d56;
+  border: 1px solid #e6e6e6;
+  padding: 0;
+  border-radius: 4px;
 }
-.header-menulist li{
+
+
+/* Positioning for the list */
+.service-menu:hover > .submenu {
+  display: block;
+}
+
+.service-menu > .submenu {
+  top: 45px;
+  left: 0;
+}
+
+/* Show the submenu when the parent is hovered */
+.has-submenu:hover > .submenu {
+  display: block;
+}
+
+
+/* Styling to make the list items more presentable */
+.header-menu-list li {
+  list-style-type: none;
+  position: relative;
+  min-width: max-content;
+  max-width: 100%;
   font-weight: 600;
 }
-.landing-container{
+
+.has-submenu {
+  position: relative;
 }
+
+.has-submenu > .submenu {
+  top: 0;
+  left: calc(100%); /* Place the submenu to the right of the parent */
+  z-index: 10;
+}
+
+.submenu li {
+  padding-left: 10px;
+  white-space: nowrap;
+}
+
+
+.header-menu-list li:hover {
+  background: #152d56;
+  color: #ffffff;
+  border-radius: 4px;
+}
+
+
+
+
+
+.accordion {
+  max-width: 600px; /* Adjust as needed */
+  margin: auto;
+}
+
+.accordion-item {
+  border: 1px solid #ccc;
+  margin: 5px 0;
+}
+
+.accordion-header {
+  padding: 10px;
+  background-color: #f0f0f0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.accordion-content {
+  padding: 10px;
+  background-color: #fafafa;
+  border-top: 1px solid #ccc;
+}
+
+
+
+
+
+
+/* Start of Custom Accordion */
+
+/* .accordion-parent{
+  margin: 12px 0;
+} */
+
+.accordion-items{
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 20px;
+  padding: 6px 24px;
+  margin: 4px;
+  box-sizing: border-box;
+  /* border: 1px solid #658aca; */
+  /* color: #152d56; */
+  background: #bde4ff;
+  color: #152d56;
+}
+/* End of Custom Accordion */
+
+
+.header-translation h5, .header-translation button{
+  font-size: 12px !important;
+}
+
+
+
 .landing-text-secondary{
   color: #36bcfa;
 }
@@ -59,21 +173,46 @@
 .home-about-container{
   position: relative;
   background: linear-gradient(90deg, #152d56 0%, #349bfd 100%);
-  border-radius: 0 30% 0 30% !important;
+  border-radius: 4px 30% 4px 30% !important;
   height: 350px;
   width: 350px;
 }
 .home-about-container-inner{
   border-radius: 30%;
+  box-shadow: 0 0 30px #87fbff;
 }
 .home-about-img{
   width: 200px;
   height: 250px;
   object-fit: cover;
   object-position: top;
+  position: absolute;
+  border-radius: 4px;
 }
 
+.home-about-img-a{
+  top: 0;
+  left: 0;
+}
+.home-about-img-b{
+  bottom: 0;
+  right: 0;
+}
 
+.home-about-container:hover .home-about-img-a{
+  cursor: pointer;
+  top: -28px;
+  left: -28px;
+  transition: 1s ease-in-out;
+  box-shadow: 6px 6px 12px #152d56;
+}
+.home-about-container:hover .home-about-img-b{
+  cursor: pointer;
+  bottom: -28px;
+  right: -28px;
+  transition: 1s ease-in-out;
+  box-shadow: -6px -6px 12px #152d56;
+}
 
 
 
@@ -255,14 +394,17 @@
   }
 }
 
-@media (max-width: 830px){
+@media (max-width: 992px){
+  .header-translation{
+    display: none !important;
+  }
   .header-cta{
     display: none !important;
   }
   .header-ham{
     display: inline !important;
   }
-  .header-menulist{
+  .header-menu-list{
     display: none !important;
   }
   .header-side-blocks{
@@ -283,14 +425,19 @@
   }
 }
 
-@media (min-width: 830px){
+@media (min-width: 992px){
+  .header-translation{
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+  }
   .header-cta{
     display: inline !important;
   }
   .header-ham{
     display: none !important;
   }
-  .header-menulist{
+  .header-menu-list{
     display: flex !important;
   }
   .header-side-blocks{

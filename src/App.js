@@ -1,9 +1,12 @@
-import { Route, Routes, useNavigate } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import i18n from './i18n';
 import { useState, useEffect } from 'react';
 import Header from './components/blocks/Header';
 import './css/App.css';
 import './css/main.css';
+
+import * as bootstrap from 'bootstrap';
+
 import Logo from './assets/SAN Planners Logo cropped.png'
 import Home from './components/pages/Home';
 import Services from './components/pages/Services';
@@ -12,13 +15,28 @@ import Projects from './components/pages/Projects';
 import Contact from './components/pages/Contact';
 import NotFound from './components/pages/NotFound';
 import Footer from './components/blocks/Footer';
+import Careers from './components/pages/Careers';
+import HeaderAccordion from './components/blocks/CustomAccordion'
 
 function App() {
 
-  const navigatePage = useNavigate()
 
   const [modelBox, setModelBox] = useState(null)
   const [ln, setLn] = useState('en')
+
+  const closeOffcanvas = () => {
+    const offcanvasElement = document.getElementById('offcanvasExample');
+    const offcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement); // Get the existing instance
+    if (offcanvas) {
+      offcanvas.hide(); // Close it
+    }
+
+    const backdrop = document.querySelector('.offcanvas-backdrop');
+    if (backdrop) {
+      backdrop.remove();
+    }
+
+  };
 
   const changeLanguage = (lng) => {
       setLn(lng)
@@ -31,12 +49,12 @@ function App() {
           backdrop: 'static'
       });
       setModelBox(modal)
-      modal.show();
+      // modal.show();
   },[])
 
   return (
-    <div className='container-fluid p-0 bg-white'>
-      <Header/>
+    <div className='container-fluid p-0 bg-white position-relative'>
+      <Header ln={ln} changeLanguage={changeLanguage} />
 
       <Routes>
         <Route path='/' element={<Home/>} />
@@ -44,13 +62,20 @@ function App() {
         <Route path='/about' element={<About/>} />
         <Route path='/projects' element={<Projects/>} />
         <Route path='/contact' element={<Contact/>} />
+        <Route path='/career' element={<Careers/>} />
         <Route path='*' element={<NotFound/>} />
       </Routes>
 
       <Footer/>
 
+      <div className='header-translation p-2 rounded-start position-fixed bottom-0 end-0 bg-light' style={{zIndex: '1001'}}>
+            <h5>Translate page/ மொழிபெயர்க்க?</h5>
+            <button className={`btn fw-bold ${ln==='en'?'btn-dark':'btn-outline-dark'}`} onClick={()=>changeLanguage('en')}><i className='bi bi-translate'></i> English</button>
+            <button className={`btn fw-bold ${ln==='tn'?'btn-dark':'btn-outline-dark'}`} onClick={()=>changeLanguage('tn')}><i className='bi bi-translate'></i> தமிழ்</button>
+        </div>
 
-      <div className="offcanvas offcanvas-start" tabIndex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+
+      <div className="offcanvas offcanvas-start" tabIndex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel" data-bs-backdrop="static" data-bs-scroll="true">
         <div className="offcanvas-header">
         <h5 className="offcanvas-title" id="offcanvasExampleLabel">
         <div className='text-center' style={{width: 'fit-content'}}>
@@ -60,13 +85,7 @@ function App() {
         <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
         <div className="offcanvas-body">
-        <ul className='m-0' style={{listStyleType: 'none'}}>
-            <li className='p-2 m-1 d-flex align-items-center justify-content-center gap-2' role='button' onClick={()=>navigatePage('/')}><span className="material-symbols-outlined fs-1">home</span>Home</li>
-            <li className='p-2 m-1 d-flex align-items-center justify-content-center gap-2' role='button' onClick={()=>navigatePage('/services')}><span className="material-symbols-outlined fs-1">linked_services</span>Services</li>
-            <li className='p-2 m-1 d-flex align-items-center justify-content-center gap-2' role='button' onClick={()=>navigatePage('/about')}><span className="material-symbols-outlined fs-1">source_environment</span>About Us</li>
-            <li className='p-2 m-1 d-flex align-items-center justify-content-center gap-2' role='button' onClick={()=>navigatePage('/projects')}><span className="material-symbols-outlined fs-1">View_comfy_alt</span>Projects</li>
-            <li className='p-2 m-1 d-flex align-items-center justify-content-center gap-2 btn btn-primary rounded-pill' role='button' onClick={()=>navigatePage('/contact')}><span className="material-symbols-outlined fs-1">contacts_product</span>Contact Us</li>
-        </ul>
+          <HeaderAccordion closeFunc={closeOffcanvas} ln={ln} changeLanguage={changeLanguage}/>
         </div>
       </div>
 

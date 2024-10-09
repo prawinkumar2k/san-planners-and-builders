@@ -1,11 +1,9 @@
 import React from 'react'
 import Team1 from '../../assets/team1.jpg'
 import Team2 from '../../assets/team2.jpg'
-import { useTranslation } from 'react-i18next'
 
 const History = () => {
 
-    const { t } = useTranslation()
 
   return (
     <div className='pt-5 d-flex flex-wrap gap-5 justify-content-center align-items-center'>
@@ -13,8 +11,8 @@ const History = () => {
             <div className='d-flex justify-content-center align-items-center w-100 h-100'>
                 <div className='w-75 h-75 bg-light home-about-container-inner'></div>
             </div>
-            <img className='position-absolute top-0 start-0 home-about-img' src={Team1} alt='Our Team A' />
-            <img className='position-absolute bottom-0 end-0 home-about-img' src={Team2} alt='Our Team B' />
+            <img className=' home-about-img home-about-img-a' src={Team1} alt='Our Team A' />
+            <img className=' home-about-img home-about-img-b' src={Team2} alt='Our Team B' />
         </div>
         <div className='col-11 col-md-10 col-lg-6 col-xl-5'>
             <h2 className='fs-1 text-primary my-3' style={{fontWeight: '900'}}>About Us</h2>
