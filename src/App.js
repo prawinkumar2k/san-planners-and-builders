@@ -17,6 +17,15 @@ import NotFound from './components/pages/NotFound';
 import Footer from './components/blocks/Footer';
 import Careers from './components/pages/Careers';
 import HeaderAccordion from './components/blocks/CustomAccordion'
+import Blueprint from './components/pages/services/Blueprint';
+import DTCP from './components/pages/services/DTCPLayout';
+import Design3D from './components/pages/services/Design3D';
+import Design2D from './components/pages/services/Design2D';
+import StructuralDesign from './components/pages/services/StructuralDesign';
+import Construction from './components/pages/services/Construction';
+import Estimation from './components/pages/services/Estimation';
+import Documentation from './components/pages/services/Documentation';
+import FMB from './components/pages/services/FMB';
 
 function App() {
 
@@ -50,7 +59,7 @@ function App() {
           backdrop: 'static'
       });
       setModelBox(modal)
-      // modal.show();
+      modal.show();
   },[])
 
   return (
@@ -65,6 +74,19 @@ function App() {
         <Route path='/contact' element={<Contact/>} />
         <Route path='/career' element={<Careers/>} />
         <Route path='*' element={<NotFound/>} />
+
+
+        <Route path='/blueprint-approvals' element={<Blueprint/>} />
+        <Route path='/dtcp-layout' element={<DTCP/>} />
+        <Route path='/design-3d' element={<Design3D/>} />
+        <Route path='/design-2d' element={<Design2D/>} />
+        <Route path='/structural-design' element={<StructuralDesign/>} />
+        <Route path='/construction' element={<Construction/>} />
+        <Route path='/estimation' element={<Estimation/>} />
+        <Route path='/documentation' element={<Documentation/>} />
+        <Route path='/fmb' element={<FMB/>} />
+
+
       </Routes>
 
       <Footer/>

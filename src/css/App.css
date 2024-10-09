@@ -361,6 +361,16 @@
   text-align: justify;
 }
 
+
+
+.service-img{
+  height: 400px;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+
+
 @media (max-width: 347px) {
   .service-card-img-layer3{
     -webkit-mask-image: url('../assets/SAN\ Planners\ -\ Service\ card\ mask\ 300.png') !important;

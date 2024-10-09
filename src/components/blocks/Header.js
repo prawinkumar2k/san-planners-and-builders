@@ -17,80 +17,80 @@ const Header = (props) => {
         </div>
         <ul className='m-0 header-menu-list'>
             <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/')}>Home</li>
-            <li className='p-2 m-1 fs-5 service-menu' role='button' onClick={()=>navigatePage('/services')}>
+            <li className='p-2 m-1 fs-5 service-menu' role='button'>
                 <span className='d-flex align-items-center'>Services <span className="material-symbols-outlined">Arrow_Drop_Down</span></span>
                 <ul className='submenu'>
-                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/about')}>
+                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/blueprint-approvals')}>
                         <span className=' d-flex align-items-center'>Blueprint Approvals <span className="material-symbols-outlined">Arrow_Right</span></span>
                         <ul className='p-0 submenu' >
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Building Plan Approval</li>
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Online Blueprint</li>
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Building & Industry Layout</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/blueprint-approvals')}>Building Plan Approval</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/blueprint-approvals')}>Online Blueprint</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/blueprint-approvals')}>Building & Industry Layout</li>
                         </ul>
                     </li>
-                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/about')}>
+                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/dtcp-layout')}>
                         <span className='d-flex align-items-center'>DTCP Layouts & Approvals <span className="material-symbols-outlined">Arrow_Right</span></span>
                         <ul className='p-0 submenu' >
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>DTCP Layout Plan Approval</li>
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>DTCP Unapproved Layout Plan Approval</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/dtcp-layout')}>DTCP Layout Plan Approval</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/dtcp-layout')}>DTCP Unapproved Layout Plan Approval</li>
                         </ul>
                     </li>
-                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/about')}>
+                    <li className='p-2 m-1 fs-5 has-submenu' role='button'>
                         <span className='d-flex align-items-center'>Designs <span className="material-symbols-outlined">Arrow_Right</span></span>
                         <ul className='p-0 submenu' >
-                            <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/about')}>
+                            <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/design-3d')}>
                                 <span>3D Design <span className="material-symbols-outlined">Arrow_Right</span></span>
                                 <ul className='p-0 submenu' >
-                                    <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Architectural Design</li>
-                                    <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>3D Elevation Design & Walkthrough</li>
-                                    <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Interior</li>
-                                    <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Exterior</li>
+                                    <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/design-3d')}>Architectural Design</li>
+                                    <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/design-3d')}>3D Elevation Design & Walkthrough</li>
+                                    <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/design-3d')}>Interior</li>
+                                    <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/design-3d')}>Exterior</li>
                                 </ul>
                             </li>
-                            <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/about')}>
+                            <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/design-2d')}>
                                 <span>2D Design <span className="material-symbols-outlined">Arrow_Right</span></span>
                                 <ul className='p-0 submenu' >
-                                    <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Vastu Plan</li>
-                                    <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Plumbing and Electrical Design</li>
+                                    <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/design-2d')}>Vastu Plan</li>
+                                    <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/design-2d')}>Plumbing and Electrical Design</li>
                                 </ul>
                             </li>
                         </ul>
                     </li>
-                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/about')}>
+                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/structural-design')}>
                         Structural Design
                     </li>
-                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/about')}>
+                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/construction')}>
                         <span className='d-flex align-items-center'>Construction <span className="material-symbols-outlined">Arrow_Right</span></span>
                         <ul className='p-0 submenu' >
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Project Management</li>
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Construction Consulting</li>
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Consultations</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/construction')}>Project Management</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/construction')}>Construction Consulting</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/construction')}>Consultations</li>
                         </ul>
                     </li>
-                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/about')}>
+                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/estimation')}>
                         <span className='d-flex align-items-center'>Estimating & Costing <span className="material-symbols-outlined">Arrow_Right</span></span>
                         <ul className='p-0 submenu' >
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Building Valuation</li>
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Bank Estimations</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/estimation')}>Building Valuation</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/estimation')}>Bank Estimations</li>
                         </ul>
                     </li>
-                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/about')}>
+                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/documentation')}>
                         <span className='d-flex align-items-center'>Document <span className="material-symbols-outlined">Arrow_Right</span></span>
                         <ul className='p-0 submenu' >
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Online EC, SRO EC (Encumbrance Certificate)</li>
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Topo Sketch (Topographical Sketch)</li>
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Patta Name Transfer</li>
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>SRO Deed Copy</li>
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Non-Encumbrance Certificate (NEC)</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/documentation')}>Online EC, SRO EC (Encumbrance Certificate)</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/documentation')}>Topo Sketch (Topographical Sketch)</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/documentation')}>Patta Name Transfer</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/documentation')}>SRO Deed Copy</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/documentation')}>Non-Encumbrance Certificate (NEC)</li>
                         </ul>
                     </li>
-                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/about')}>
+                    <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/fmb')}>
                         <span className='d-flex align-items-center'>FMB <span className="material-symbols-outlined">Arrow_Right</span></span>
                         <ul className='p-0 submenu' >
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Land Subdivision</li>
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Land Surveying</li>
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Surveyor Map - FMB (Field Measurement Book)</li>
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/about')}>Survey Plan</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/fmbt')}>Land Subdivision</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/fmb')}>Land Surveying</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/fmb')}>Surveyor Map - FMB (Field Measurement Book)</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/fmb')}>Survey Plan</li>
                         </ul>
                     </li>
                 </ul>

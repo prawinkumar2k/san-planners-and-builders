@@ -25,17 +25,19 @@ const CustomAccordion = (props) => {
             {
               title: 'Blueprint Approvals',
               subMenu: [
-                { title: 'Building Plan Approval', path: '/about' },
-                { title: 'Online Blueprint', path: '/about' },
-                { title: 'Building & Industry Layout', path: '/about' },
+                { title: 'Building Plan Approval', path: '/blueprint-approvals' },
+                { title: 'Online Blueprint', path: '/blueprint-approvals' },
+                { title: 'Building & Industry Layout', path: '/blueprint-approvals' },
               ],
+              path: '/blueprint-approvals'
             },
             {
               title: 'DTCP Layouts & Approvals',
               subMenu: [
-                { title: 'DTCP Layout Plan Approval', path: '/about' },
-                { title: 'DTCP Unapproved Layout Plan Approval', path: '/about' },
+                { title: 'DTCP Layout Plan Approval', path: '/dtcp-layout' },
+                { title: 'DTCP Unapproved Layout Plan Approval', path: '/dtcp-layout' },
               ],
+              path: "/dtcp-layout"
             },
             {
               title: 'Designs',
@@ -43,55 +45,61 @@ const CustomAccordion = (props) => {
                 {
                   title: '3D Design',
                   subMenu: [
-                    { title: 'Architectural Design', path: '/about' },
-                    { title: '3D Elevation Design & Walkthrough', path: '/about' },
-                    { title: 'Interior', path: '/about' },
-                    { title: 'Exterior', path: '/about' },
+                    { title: 'Architectural Design', path: '/design-3d' },
+                    { title: '3D Elevation Design & Walkthrough', path: '/design-3d' },
+                    { title: 'Interior', path: '/design-3d' },
+                    { title: 'Exterior', path: '/design-3d' },
                   ],
+                  path: "/design-3d"
                 },
                 {
                   title: '2D Design',
                   subMenu: [
-                    { title: 'Vastu Plan', path: '/about' },
-                    { title: 'Plumbing and Electrical Design', path: '/about' },
+                    { title: 'Vastu Plan', path: '/design-2d' },
+                    { title: 'Plumbing and Electrical Design', path: '/design-2d' },
                   ],
+                  path: "/design-2d"
                 },
               ],
             },
-            { title: 'Structural Design' },
+            { title: 'Structural Design', path: "/structural-design" },
             {
               title: 'Construction',
               subMenu: [
-                { title: 'Project Management', path: '/about' },
-                { title: 'Construction Consulting', path: '/about' },
-                { title: 'Consultations', path: '/about' },
+                { title: 'Project Management', path: '/construction' },
+                { title: 'Construction Consulting', path: '/construction' },
+                { title: 'Consultations', path: '/construction' },
               ],
+              path: "/construction"
             },
             {
               title: 'Estimating & Costing',
               subMenu: [
-                { title: 'Building Valuation', path: '/about' },
-                { title: 'Bank Estimations', path: '/about' },
+                { title: 'Building Valuation', path: '/estimation' },
+                { title: 'Bank Estimations', path: '/estimation' },
               ],
+              path: "/estimation"
             },
             {
               title: 'Document',
               subMenu: [
-                { title: 'Online EC, SRO EC (Encumbrance Certificate)', path: '/about' },
-                { title: 'Topo Sketch (Topographical Sketch)', path: '/about' },
-                { title: 'Patta Name Transfer', path: '/about' },
-                { title: 'SRO Deed Copy', path: '/about' },
-                { title: 'Non-Encumbrance Certificate (NEC)', path: '/about' },
+                { title: 'Online EC, SRO EC (Encumbrance Certificate)', path: '/documentation' },
+                { title: 'Topo Sketch (Topographical Sketch)', path: '/documentation' },
+                { title: 'Patta Name Transfer', path: '/documentation' },
+                { title: 'SRO Deed Copy', path: '/documentation' },
+                { title: 'Non-Encumbrance Certificate (NEC)', path: '/documentation' },
               ],
+              path: "/documentation"
             },
             {
               title: 'FMB',
               subMenu: [
-                { title: 'Land Subdivision', path: '/about' },
-                { title: 'Land Surveying', path: '/about' },
-                { title: 'Surveyor Map - FMB (Field Measurement Book)', path: '/about' },
-                { title: 'Survey Plan', path: '/about' },
+                { title: 'Land Subdivision', path: '/fmb' },
+                { title: 'Land Surveying', path: '/fmb' },
+                { title: 'Surveyor Map - FMB (Field Measurement Book)', path: '/fmb' },
+                { title: 'Survey Plan', path: '/fmb' },
               ],
+              path: "/fmb"
             },
           ],
           icon: 'linked_services',
