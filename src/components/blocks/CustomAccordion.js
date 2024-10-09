@@ -1,9 +1,17 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 
 const CustomAccordion = (props) => {
 
     const navigatePage = useNavigate()
+
+    useEffect(()=>{
+        return()=>{
+            setExpandedMenu(null)
+            setExpandedSubMenu(null)
+            setExpandedChildSubMenu(null)
+        }
+    },[])
 
     const menuItems = [
         {
@@ -160,12 +168,18 @@ const CustomAccordion = (props) => {
 
     const handlePageNavigation = (path) => {
         navigatePage(path)
+        setExpandedMenu(null)
+        setExpandedSubMenu(null)
+        setExpandedChildSubMenu(null)
         props.closeFunc()
     }
 
     const handleTranslation = (ln) => {
         props.changeLanguage(ln)
         navigatePage('/')
+        setExpandedMenu(null)
+        setExpandedSubMenu(null)
+        setExpandedChildSubMenu(null)
         props.closeFunc()
     }
 

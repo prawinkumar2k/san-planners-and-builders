@@ -102,7 +102,7 @@ const Header = (props) => {
         </ul>
         <div className='header-side-blocks text-end'>
             <button className='btn btn-primary rounded-pill header-cta'>Contact Us</button>
-        <span className="material-symbols-outlined header-ham display-1 fw-bold border border-4 text-primary p-0 px-1 rounded" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
+        <span className="material-symbols-outlined header-ham display-1 fw-bold border border-4 text-primary p-0 px-1 rounded" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample" onClick={()=>props.setMountAccordion(true)}>
         menu
         </span>
         </div>

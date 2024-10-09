@@ -23,6 +23,7 @@ function App() {
 
   const [modelBox, setModelBox] = useState(null)
   const [ln, setLn] = useState('en')
+  const [mountAccordion, setMountAccordion] = useState(true)
 
   const closeOffcanvas = () => {
     const offcanvasElement = document.getElementById('offcanvasExample');
@@ -54,7 +55,7 @@ function App() {
 
   return (
     <div className='container-fluid p-0 bg-white position-relative'>
-      <Header ln={ln} changeLanguage={changeLanguage} />
+      <Header ln={ln} changeLanguage={changeLanguage} setMountAccordion={setMountAccordion} />
 
       <Routes>
         <Route path='/' element={<Home/>} />
@@ -82,10 +83,10 @@ function App() {
             <img src={Logo} alt='SAN' style={{height: '60px'}} />
             </div>
         </h5>
-        <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        <button type="button" className="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" onClick={()=>setMountAccordion(false)}></button>
         </div>
         <div className="offcanvas-body">
-          <HeaderAccordion closeFunc={closeOffcanvas} ln={ln} changeLanguage={changeLanguage}/>
+          {mountAccordion&&<HeaderAccordion closeFunc={closeOffcanvas} ln={ln} changeLanguage={changeLanguage}/>}
         </div>
       </div>
 
