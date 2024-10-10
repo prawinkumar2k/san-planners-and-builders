@@ -333,6 +333,22 @@
 
   /* opacity: 0; */
 }
+.service-card-img-layer4{
+  width: 100%;
+  height: 250px;
+  border: 1px solid rgb(207, 207, 207);
+  height: 250px;
+  border-radius: 12px 12px 26px 26px;
+  position: absolute;
+  z-index: 1000;
+  top: 20px;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  background-size: cover !important;
+  filter: brightness(80%);
+}
 
 
 
@@ -370,6 +386,32 @@
 }
 
 
+.about-history-container{
+  background: #F8F8F8;
+}
+
+.about-sections{
+  margin: 50px 5px;
+}
+
+.why-choose-img{
+  box-shadow: 2px 2px 24px #c2c2c2;
+  padding: 50px;
+}
+
+.about-offers-card{
+  border-radius: 26px;
+  box-shadow: 2px 2px 24px #dad8d8;
+  background: #f9fbff;
+}
+
+
+.about-offers-card-icon{
+  background: white !important;
+  box-shadow: 2px 2px 24px #c2c2c2 !important;
+  padding: 20px;
+  border-radius: 26px;
+}
 
 @media (max-width: 347px) {
   .service-card-img-layer3{
@@ -427,6 +469,10 @@
   .landing-icons{
     padding: 4.5px 8px;
   }
+  .about-history-desc{
+    font-size: 32px;
+  }
+  
 }
 
 @media (max-width: 1199px){
@@ -459,6 +505,9 @@
   }
   .landing-desc{
     line-height: 38px;
+  }
+  .about-history-desc{
+    font-size: 5vw;
   }
 }
 
