@@ -7,6 +7,7 @@ const Contact = () => {
   const emailRef = useRef('')
   const contactRef = useRef('')
   const cityRef = useRef('')
+  const villageRef = useRef('')
   const messageRef = useRef('')
 
   const handleSubmission = (e) => {
@@ -15,7 +16,7 @@ const Contact = () => {
 
     formRef.current.classList.add("was-validated")
 
-    if(nameRef.current!==''&&emailRef.current!==''&&contactRef!==''&&cityRef.current!==''){
+    if(nameRef.current.value!==''&&emailRef.current.value!==''&&contactRef.value!==''&&cityRef.current.value!==''){
       console.log(nameRef.current.value, emailRef.current.value, contactRef.current.value, cityRef.current.value, messageRef.current.value)
     }
 
@@ -32,18 +33,17 @@ const Contact = () => {
           <div className='col-12 col-md-12 col-lg-6 col-xl-6 bg-primary contact-card' style={{color: 'white'}}>
             <div className=''>
               <h3 className='mt-2 fw-bold text-center fs-2'><u>Get In Touch</u></h3>
-              <p className='fs-6'>Feel free to reach out to us through any of the following methods. We’ll get back to you as soon as possible.</p>
-              <ul className='fs-6' style={{listStyleType: 'none'}}>
-                <li role='button' onClick={()=>window.location.href="tel:+917305469679"}><u><b><i className='bi bi-telephone'></i> Phone:</b></u> +91 73054 69679</li>
-                <li><u><b><i className='bi bi-envelope'></i> Email:</b></u> contact@sanplanners.com</li>
-                <li><u><b><i className='bi bi-geo'></i> Address:</b></u> SAN Planners & Designers, No.9, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</li>
+              <p className='fs-normal' style={{textAlign: 'justify'}}>Feel free to reach out to us through any of the following methods. We’ll get back to you as soon as possible.</p>
+              <ul className='fs-normal' style={{listStyleType: 'none'}}>
+                <li className='my-3' role='button' onClick={()=>window.location.href="tel:+917305469679"}><b><i className='bi bi-telephone bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Phone:</b> +91 73054 69679</li>
+                <li className='my-3'><b><i className='bi bi-envelope bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Email:</b> contact@sanplanners.com</li>
+                <li className='my-3' style={{textAlign: 'justify'}}><b><i className='bi bi-geo bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Address:</b> SAN Planners & Designers, No.9, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</li>
               </ul>
             </div>
             <div>
               <h3 className='mt-4 fw-bold text-center fs-2'><u>Our Office Hours</u></h3>
-              <ul className='fs-6'>
-                <li>Monday to Friday: 9:00 AM – 6:00 PM</li>
-                <li>Saturday: 9:00 AM – 1:00 PM</li>
+              <ul className='fs-normal'>
+                <li>Monday to Saturday: 9:30 AM – 6:30 PM</li>
                 <li>Sunday: Closed</li>
               </ul>
             </div>
@@ -80,6 +80,13 @@ const Contact = () => {
               <input ref={cityRef} type="text" className="form-control" id="Input4" placeholder="Eg: Perundurai" required/>
               <div className="invalid-feedback">
                 Please enter your City.
+              </div>
+            </div>
+            <div className="mb-3">
+              <label htmlFor="Input5" className="form-label" name="village">Village</label>
+              <input ref={villageRef} type="text" className="form-control" id="Input5" placeholder="Your Village" required/>
+              <div className="invalid-feedback">
+                Please enter your Village.
               </div>
             </div>
             <div className="mb-3">

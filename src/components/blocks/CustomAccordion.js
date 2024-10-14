@@ -94,6 +94,7 @@ const CustomAccordion = (props) => {
             {
               title: 'FMB',
               subMenu: [
+                { title: 'FMB Drafting', path: '/fmb' },
                 { title: 'Land Subdivision', path: '/fmb' },
                 { title: 'Land Surveying', path: '/fmb' },
                 { title: 'Surveyor Map - FMB (Field Measurement Book)', path: '/fmb' },

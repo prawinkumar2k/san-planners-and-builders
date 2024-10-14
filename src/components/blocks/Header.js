@@ -87,7 +87,8 @@ const Header = (props) => {
                     <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/fmb')}>
                         <span className='d-flex align-items-center'>FMB <span className="material-symbols-outlined">Arrow_Right</span></span>
                         <ul className='p-0 submenu' >
-                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/fmbt')}>Land Subdivision</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/fmb')}>FMB Drafting</li>
+                            <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/fmb')}>Land Subdivision</li>
                             <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/fmb')}>Land Surveying</li>
                             <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/fmb')}>Surveyor Map - FMB (Field Measurement Book)</li>
                             <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/fmb')}>Survey Plan</li>
