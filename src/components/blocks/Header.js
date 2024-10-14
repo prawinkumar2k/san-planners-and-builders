@@ -101,7 +101,7 @@ const Header = (props) => {
             <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/contact')}>Contact Us</li>
         </ul>
         <div className='header-side-blocks text-end'>
-            <button className='btn btn-primary rounded-pill header-cta'>Contact Us</button>
+            <button className='btn btn-primary rounded-pill header-cta fs-5 px-4'>Contact Us</button>
         <span className="material-symbols-outlined header-ham display-1 fw-bold border border-4 text-primary p-0 px-1 rounded" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample" onClick={()=>props.setMountAccordion(true)}>
         menu
         </span>

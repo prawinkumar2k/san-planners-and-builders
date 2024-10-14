@@ -98,7 +98,7 @@ const About = () => {
       <div className='about-sections'>
         <h2 className="text-primary text-center fw-bolder fs-1 my-3">About Us</h2>
         <div className='d-flex flex-wrap gap-3 justify-content-center align-items-top'>
-          <img className='rounded' src={Logo} alt='san planners logo' style={{maxWidth: '500px', minWidth: '100%',objectFit: 'contain'}} />
+          <img className='rounded col-11 col-md-10' src={Logo} alt='san planners logo' style={{maxWidth: '500px', objectFit: 'contain'}} />
           <div className='col-11 col-md-10 col-lg-7 col-xl-5'>
             <p className='fs-5' style={{textAlign: 'justify'}}>{Content.about[0]}</p>
             <p className='fs-5' style={{textAlign: 'justify'}}>{Content.about[1]}</p>

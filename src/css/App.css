@@ -413,6 +413,14 @@
   border-radius: 26px;
 }
 
+.contact-card-container{
+  border-radius: 26px;
+  box-shadow: 0 0 24px #c2c2c2;
+}
+
+
+
+
 @media (max-width: 347px) {
   .service-card-img-layer3{
     -webkit-mask-image: url('../assets/SAN\ Planners\ -\ Service\ card\ mask\ 300.png') !important;
@@ -472,6 +480,14 @@
   .about-history-desc{
     font-size: 32px;
   }
+  .contact-card{
+    border-radius: 26px 26px 0 0;
+    padding: 18px;
+  }
+  .contact-form-card{
+    border-radius: 0 0 26px 26px;
+    padding: 18px;
+  }
   
 }
 
@@ -508,6 +524,14 @@
   }
   .about-history-desc{
     font-size: 5vw;
+  }
+  .contact-card{
+    border-radius: 26px 0 0 26px;
+    padding: 38px;
+  }
+  .contact-form-card{
+    border-radius: 0 26px 26px 0;
+    padding: 38px;
   }
 }
 
