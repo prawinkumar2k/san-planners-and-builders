@@ -30,10 +30,16 @@ const Projects = () => {
       path: '/project-exterior'
     },
     {
-      title: "3D Visualization",
-      description: "High-quality 3D models and visualizations that bring design concepts to life, allowing clients to envision the final outcome.",
-      icon: `3d_rotation`,
+      title: "2D Design",
+      description: "High-quality 2D models and visualizations that bring design concepts to life, allowing clients to envision the final outcome.",
+      icon: `2d`,
       path: '/project-3d'
+    },
+    {
+      title: "FMD",
+      description: "Precise and official land measurement records to support legal, regulatory, and planning processes.",
+      icon: `article`,
+      path: '/project-fmb'
     }
   ];
   

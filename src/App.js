@@ -1,6 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import i18n from './i18n';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import Header from './components/blocks/Header';
 import './css/App.css';
 import './css/main.css';
@@ -32,10 +32,13 @@ import BlueprintProjects from './components/pages/projects/Blueprint';
 import DtcpProjects from './components/pages/projects/Dtcp';
 import InteriorProjects from './components/pages/projects/Interior';
 import ExteriorProjects from './components/pages/projects/Exterior';
-import Design3DProjects from './components/pages/projects/Design3D';
+import Design2DProjects from './components/pages/projects/Design2D';
+import FMBProjects from './components/pages/projects/Fmb';
+import { Dcontext } from './context/DataContext';
 
 function App() {
 
+  const {modalRef, renderImage, closeRenderedImg} = useContext(Dcontext)
 
   const [modelBox, setModelBox] = useState(null)
   const [ln, setLn] = useState('en')
@@ -56,17 +59,23 @@ function App() {
   };
 
   const changeLanguage = (lng) => {
-      setLn(lng)
+    setLn(lng)
     i18n.changeLanguage(lng);
     modelBox.hide()
   };
 
   useEffect(()=>{
-      const modal = new window.bootstrap.Modal(document.getElementById('myModal'), {
-          backdrop: 'static'
-      });
-      setModelBox(modal)
-      // modal.show();
+    const modal = new window.bootstrap.Modal(document.getElementById('myModal'), {
+        backdrop: 'static'
+    });
+    setModelBox(modal)
+    modal.show();
+  },[])
+
+  useEffect(()=>{
+    if(modalRef.current){
+        modalRef.current.classList.add('d-none')
+    }
   },[])
 
   return (
@@ -98,7 +107,8 @@ function App() {
         <Route path='/project-dtcp' element={<DtcpProjects/>} />
         <Route path='/project-interior' element={<InteriorProjects/>} />
         <Route path='/project-exterior' element={<ExteriorProjects/>} />
-        <Route path='/project-3d' element={<Design3DProjects/>} />
+        <Route path='/project-3d' element={<Design2DProjects/>} />
+        <Route path='/project-fmb' element={<FMBProjects/>} />
 
 
 
@@ -143,6 +153,24 @@ function App() {
                 </div>
             </div>
         </div>
+
+
+
+
+        <div ref={modalRef} className="p-0 position-absolute modal-container top-0 w-100">
+          <div className='h-80'>
+            {
+              renderImage!==null?
+              <img className='w-100 object-fit-cover' src={renderImage} alt='Project Image' />
+              :<p>Loading...</p>
+            }
+          </div>
+          <i className='bi bi-x-circle position-absolute top-0 end-0 m-3 fs-3 bg-light text-dark rounded-circle px-2' onClick={closeRenderedImg}></i>
+          <div className='text-center h-20'>
+            <button className='btn btn-light fs-5 px-4 rounded-pill m-2' onClick={closeRenderedImg}>Close</button>
+          </div>
+      </div>
+
 
     </div>
   );

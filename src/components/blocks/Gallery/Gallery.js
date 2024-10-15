@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import Img1 from '../../../assets/gallery1.jpg'
 import Img2 from '../../../assets/gallery2.jpg'
 import Img3 from '../../../assets/gallery3.jpg'
@@ -8,10 +8,19 @@ import Img6 from '../../../assets/gallery6.jpg'
 import Img7 from '../../../assets/gallery7.jpg'
 import Img8 from '../../../assets/residential.jpg'
 import Img9 from '../../../assets/gallery8.jpg'
+import { Dcontext } from '../../../context/DataContext'
 
-const WovenImageList = () => {
+const WovenImageList = (props) => {
 
-    const itemData = [
+  const {renderImg} = useContext(Dcontext)
+
+    let itemData;
+
+    if(props.Images){
+      itemData=props.Images
+    }
+    else{
+      itemData = [
         {
             img: Img1,
             title: 'Image 1',
@@ -49,19 +58,28 @@ const WovenImageList = () => {
             title: 'Image 9',
         },
         // Add more items as needed
-    ];
+      ];
+    }
+
+      
 
   return (
     <div className='d-flex flex-wrap justify-content-center'>
       {
         itemData.map((imgData, i)=>{
           return(
-            <div className='mx-3 my-2 col-12 col-md-5 col-lg-5 col-xl-4' key={i}>
-              <img className={`border border-light border-5 w-100 ${i%2===0?`gallery-img-l`:`gallery-img-r`}`} src={imgData.img} alt={imgData.img} />
+            <div className='m-2 col-12 col-md-4 col-lg-3 col-xl-2' key={i}>
+              <img onClick={()=>renderImg(imgData.img)} className={`border border-secondary rounded w-100 ${i%2===0?`gallery-img-l`:`gallery-img-r`}`} src={imgData.img} alt={imgData.img} loading='lazy' role='button' />
             </div>
           )
         })
       }
+
+
+      
+
+
+
     </div>
   )
 }
