@@ -1,5 +1,6 @@
 import React, {useRef} from 'react'
-import jobIllus from '../../assets/interview.svg'
+// import jobIllus from '../../assets/interview.svg'
+import jobIllus from '../../assets/cartoon-business.png'
 
 const Careers = () => {
 
@@ -39,53 +40,54 @@ const Careers = () => {
     }
   ];
 
-  const handleSubmission = (e) => {
+  // const handleSubmission = (e) => {
 
-    e.preventDefault()
+  //   e.preventDefault()
 
-    formRef.current.classList.add("was-validated")
+  //   formRef.current.classList.add("was-validated")
 
-    if(nameRef.current.value!==''&&emailRef.current.value!==''&&contactRef.value!==''&&positionRef.current.value!==''){
-      console.log(nameRef.current.value, emailRef.current.value, contactRef.current.value, positionRef.current.value, coverRef.current.value)
-    }
+  //   if(nameRef.current.value!==''&&emailRef.current.value!==''&&contactRef.value!==''&&positionRef.current.value!==''){
+  //     console.log(nameRef.current.value, emailRef.current.value, contactRef.current.value, positionRef.current.value, coverRef.current.value)
+  //   }
 
     
-  }
+  // }
 
 
   
 
   return (
-    <div>
-      <h2 className='text-primary fs-1 fw-bolder mt-5 text-center'>Career Opportunities at SAN Planners & Designers</h2>
+    <div className='my-3'>
+      <h2 className='text-primary fs-1 fw-bolder mt-5 text-center'>Internship Opportunities at SAN Planners & Designers</h2>
       <p className='fs-5 col-11 col-md-10 col-lg-8 col-xl-6 mx-auto' style={{textAlign: 'justify'}}>At SAN Planners & Designers, our areas of expertise include innovative design solutions in</p>
       <div className='d-flex flex-wrap gap-3 justify-content-evenly align-items-center my-5'>
         <div className='col-11 col-md-10 col-lg-5 col-xl-4'>
           {
             jobs.map((job, i)=>{
               return(
-                <div className='m-2 job-card p-3' key={i}>
+                <div className='m-2 job-card p-3' key={i} role='button' onClick={()=>window.open("https://docs.google.com/forms/d/e/1FAIpQLScOSNg4whxnXf5HhH_7yGjMOhdVQxn6juOYxWX6iUzi9LC8GA/viewform?usp=sf_link", "_blank")}>
                   <span className='fs-3 m-2'>{job.icon}</span>
                   <div>
                     <h3 className='text-primary fs-4'>{job.title}</h3>
-                    <p className='m-0' style={{textAlign: 'justify'}}>{job.description}</p>
+                    <p className='m-0 fs-5' style={{textAlign: 'justify'}}>{job.description}</p>
                   </div>
                 </div>
               )
             })
           }
         </div>
-        <img className='col-10 col-md-7 col-lg-5 col-xl-3 m-5' src={jobIllus} alt='Interviewing Illustration' />
+        <img className='col-10 col-md-7 col-lg-5 col-xl-4 m-5 career-img' src={jobIllus} alt='Interviewing Illustration' />
       </div>
 
 
       <div className='text-center'>
         <button className='btn btn-primary fs-5 px-4 rounded-pill' onClick={()=>window.open("https://docs.google.com/forms/d/e/1FAIpQLScOSNg4whxnXf5HhH_7yGjMOhdVQxn6juOYxWX6iUzi9LC8GA/viewform?usp=sf_link", "_blank")}>Apply here</button>
       </div>
-      <hr/>
 
 
-      <div>
+
+      {/* <div>
+        <hr/>
         <h3 className='text-primary text-center fw-bolder'>Apply now</h3>
         <p className='fs-5 col-11 col-md-10 col-lg-8 col-xl-6 mx-auto' style={{textAlign: 'justify'}}>Passionate about architecture and design? Fill out the form below to apply for internships or jobs. We’ll reach you out if an opportunity arises.</p>
         <form ref={formRef} className='needs-validation col-12 col-md-12 col-lg-6 col-xl-6 mx-auto p-2 m-2 border rounded' noValidate onSubmit={(e)=>{handleSubmission(e)}}>
@@ -130,7 +132,7 @@ const Careers = () => {
             </div>
             <button type='submit' className='btn btn-primary px-4 fs-5 rounded-pill m-2'>Submit</button>
           </form>
-      </div>
+      </div> */}
     </div>
   )
 }

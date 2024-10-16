@@ -16,7 +16,7 @@ const AboutTestimonials = (props) => {
                 <div className='p-4'>
                     <h3 className='service-card-title text-primary fw-bolder fs-3'>{content.name}</h3>
                     <p className='my-2'>{content.project}</p>
-                    <p className='service-card-desc m-0' style={{textAlign: 'justify'}}>{content.desc}</p>
+                    <p className='service-card-desc m-0 fs-5' style={{textAlign: 'justify'}}>{content.desc}</p>
                 </div>
                 <div className='w-100 service-card-img-layer-container'>
                     <div className='service-card-img-layer1'></div>

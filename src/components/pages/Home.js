@@ -1,13 +1,17 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import ContainerImg from '../../assets/landing-removebg-large.png'
+// import ContainerImg from '../../assets/house model bg.png'
 import ServiceBlock from '../blocks/ServiceBlock'
 import Testimonials from '../blocks/Testimonials'
 import History from '../blocks/History'
+import { useNavigate } from 'react-router-dom'
 
 const Home = () => {
 
     const { t } = useTranslation()
+
+    const navPage = useNavigate()
 
   return (
     <div>
@@ -17,11 +21,11 @@ const Home = () => {
                     <h2 className='mb-4 landing-title text-primary'>SAN <span className='landing-text-secondary'>Planners & Designers</span></h2>
                     <p className='p-0 my-4 fs-4 landing-desc'>{t('landing_desc')}</p>
                     <div className='d-flex flex-wrap gap-5 align-items-center'>
-                        <button className='landing-btn fs-3 px-4 py-1 rounded-pill'>{t('landing_cta')}</button>
+                        <button className='landing-btn fs-3 px-4 py-1 rounded-pill' onClick={()=>navPage('/projects')}>{t('landing_cta')}</button>
                         <div>
-                            <i className='bi bi-whatsapp landing-icons m-2 rounded-circle'></i>
-                            <i className='bi bi-instagram landing-icons m-2 rounded-circle'></i>
-                            <i className='bi bi-facebook landing-icons m-2 rounded-circle'></i>
+                            <i className='bi bi-whatsapp landing-icons m-2 rounded-circle' role='button' onClick={()=>window.open('https://wa.me/+917305469679','_blank')}></i>
+                            <i className='bi bi-instagram landing-icons m-2 rounded-circle' role='button' onClick={()=>window.open('https://www.instagram.com/san_planners/','_blank')}></i>
+                            <i className='bi bi-facebook landing-icons m-2 rounded-circle' role='button' onClick={()=>window.open('https://www.facebook.com/people/Sanplanners-Buildingdesigner/pfbid02vtP4jk9R4V3w5BUnSNZ5JxqfN5J7npzJNcZuJrmUVkFywsxn9QDe2yXKHkRKkpRGl/?ref=xav_ig_profile_web','_blank')}></i>
                         </div>
                     </div>
                 </div>
@@ -29,14 +33,14 @@ const Home = () => {
                     <img className='container-img rounded' src={ContainerImg} alt='SAN Planners & Designers'/>
                 </div>
             </div>
-            <div className='text-light landing-footer-container' style={{background: '#606B7F'}}>
+            <div className='text-light landing-footer-container'>
                 <div className='d-flex align-items-center my-2'>
                     <i className='bi bi-geo-alt-fill fs-5 landing-footer-icon'></i>
-                    <p className='m-0'> <b className='text-info'>{t('address_title')}: </b>{t('address')}</p>
+                    <p className='m-0'> <b className='text'>{t('address_title')}: </b>{t('address')}</p>
                 </div>
                 <div className='d-flex align-items-center my-2'>
                     <i className='bi bi-telephone-fill fs-5 landing-footer-icon'></i>
-                    <p className='m-0'> <b className='text-info'>{t('contact_title')}: </b>+91 73054 69679</p>
+                    <p className='m-0'> <b className='text'>{t('contact_title')}: </b>+91 73054 69679</p>
                 </div>
             </div>
             

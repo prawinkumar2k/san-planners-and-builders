@@ -15,6 +15,7 @@ function DataContext(props) {
         if(modalRef.current){
             modalRef.current.classList.remove('d-none')
             modalRef.current.classList.add('d-block')
+            document.body.classList.add("overflow-hidden")
         }
     }
 
@@ -22,6 +23,7 @@ function DataContext(props) {
         if(modalRef.current){
             modalRef.current.classList.remove('d-block')
             modalRef.current.classList.add('d-none')
+            document.body.classList.remove("overflow-hidden")
         }
         setRenderImage(null)
     }

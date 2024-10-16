@@ -35,6 +35,7 @@ import ExteriorProjects from './components/pages/projects/Exterior';
 import Design2DProjects from './components/pages/projects/Design2D';
 import FMBProjects from './components/pages/projects/Fmb';
 import { Dcontext } from './context/DataContext';
+import Design from './components/pages/services/Design';
 
 function App() {
 
@@ -94,6 +95,7 @@ function App() {
 
         <Route path='/blueprint-approvals' element={<Blueprint/>} />
         <Route path='/dtcp-layout' element={<DTCP/>} />
+        <Route path='/design' element={<Design/>} />
         <Route path='/design-3d' element={<Design3D/>} />
         <Route path='/design-2d' element={<Design2D/>} />
         <Route path='/structural-design' element={<StructuralDesign/>} />
@@ -157,17 +159,19 @@ function App() {
 
 
 
-        <div ref={modalRef} className="p-0 position-absolute modal-container top-0 w-100">
-          <div className='h-80'>
+        <div ref={modalRef} className="p-0 position-fixed modal-container top-0 w-100">
+          <div className='d-flex align-items-center justify-content-center h-100 w-100'>
             {
               renderImage!==null?
-              <img className='w-100 object-fit-cover' src={renderImage} alt='Project Image' />
+              <img className='w-100 h-100 object-fit-contain' src={renderImage} alt='Project Image'/>
               :<p>Loading...</p>
             }
           </div>
-          <i className='bi bi-x-circle position-absolute top-0 end-0 m-3 fs-3 bg-light text-dark rounded-circle px-2' onClick={closeRenderedImg}></i>
-          <div className='text-center h-20'>
-            <button className='btn btn-light fs-5 px-4 rounded-pill m-2' onClick={closeRenderedImg}>Close</button>
+          <span className="material-symbols-outlined fs-1 m-3 text-light position-absolute top-0 end-0 bg-dark rounded-circle" onClick={closeRenderedImg}>
+            cancel
+            </span>
+          <div className='text-center h-20 position-fixed bottom-0 start-50 translate-middle'>
+            <button className='btn btn-light fs-5 px-4 rounded-pill m-2 border border-dark' onClick={closeRenderedImg}>Close</button>
           </div>
       </div>
 

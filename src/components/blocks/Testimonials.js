@@ -9,7 +9,7 @@ const Testimonials = () => {
         {
           name: "John Doe",
           title: "Exceptional Service!",
-          desc: "SAN Planners & Designers exceeded our expectations with their creativity and attention to detail.",
+          desc: "SAN have exceeded our expectations with their creativity and attention to detail.",
           rating: 5,
           img: JohnImg
         },
@@ -39,7 +39,10 @@ const Testimonials = () => {
                 testimonial.map((data, i)=>{
                     return(
                             <div className='testimonial-card' key={i}>
-                            <img className='testimonial-img' src={data.img} alt={data.title}/>
+                              <div className='testimonial-img-container d-flex justify-content-center align-items-stretch'>
+                                <img className='testimonial-img' src={data.img} alt={data.title}/>
+                              </div>
+                              <div className='p-4'>
                                 <div className='d-flex flex-wrap gap-2 align-items-center mb-2'>
                                     <h3 className='text-primary m-0'>{data.name}</h3>
                                     <span className='text-warning fs-4'>
@@ -59,7 +62,8 @@ const Testimonials = () => {
                                     </span>
 
                                 </div>
-                                <p>{data.desc}</p>
+                                <p className='fs-5'>{data.desc}</p>
+                              </div>
                             </div>
                     )
                 })

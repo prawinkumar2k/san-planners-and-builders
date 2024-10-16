@@ -1,8 +1,11 @@
 import React from 'react'
 import Team1 from '../../assets/team1.jpg'
 import Team2 from '../../assets/team2.jpg'
+import { useNavigate } from 'react-router-dom'
 
 const History = () => {
+
+  const navPage = useNavigate()
 
 
   return (
@@ -18,7 +21,7 @@ const History = () => {
             <h2 className='fs-1 text-primary my-3' style={{fontWeight: '900'}}>About Us</h2>
             <p className='fw-bold fs-4'>Crafting Dreams into Reality with Precision and Innovation</p>
             <p className='fs-4' style={{textAlign: 'justify'}}>At SAN Planners & Designers, we are dedicated to providing exceptional planning, designing, and construction services. With a commitment to quality and creativity, we transform your vision into functional and aesthetically pleasing spaces. From DTCP layouts to architectural designs, we bring expertise and passion to every project, ensuring seamless execution and customer satisfaction.</p>
-            <button className='btn btn-secondary fs-4 px-4 rounded-pill'>Read more</button>
+            <button className='btn btn-secondary fs-4 px-4 rounded-pill' onClick={()=>navPage('/about')}>Read more</button>
             <div className='my-3 p-2 d-flex flex-wrap justify-content-center'>
                 
             </div>

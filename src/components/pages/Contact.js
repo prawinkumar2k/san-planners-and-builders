@@ -1,4 +1,5 @@
-import React, { useRef } from 'react'
+import React, { useRef, useState } from 'react'
+import emailjs from '@emailjs/browser'
 
 const Contact = () => {
 
@@ -10,14 +11,29 @@ const Contact = () => {
   const villageRef = useRef('')
   const messageRef = useRef('')
 
+  const [mailStatus, setMailStatus] = useState(false)
+
   const handleSubmission = (e) => {
+
+    setMailStatus(true)
 
     e.preventDefault()
 
     formRef.current.classList.add("was-validated")
 
     if(nameRef.current.value!==''&&emailRef.current.value!==''&&contactRef.value!==''&&cityRef.current.value!==''){
-      console.log(nameRef.current.value, emailRef.current.value, contactRef.current.value, cityRef.current.value, messageRef.current.value)
+      const enquiry = {name: nameRef.current.value, email: emailRef.current.value, contact: contactRef.current.value, city: cityRef.current.value, message: messageRef.current.value}
+      emailjs
+      // .send('service_xgkvdwg', 'template_hzf5e3s', { enquiry }, 'w_RKjl_R5DObNXSFt')
+        .send('service_vtnso4q', 'template_we8r3jt', { enquiry }, 'Ktdi4jeOFhEwtID7Z')
+        .then(() => {
+          alert('Enquiry sent successfully!')
+          setMailStatus(false)
+        })
+        .catch((error) => {
+          setMailStatus(false)
+            console.log('FAILED to sent Enquiry: ', error);
+        })
     }
 
     
@@ -33,18 +49,18 @@ const Contact = () => {
           <div className='col-12 col-md-12 col-lg-6 col-xl-6 bg-primary contact-card' style={{color: 'white'}}>
             <div className=''>
               <h3 className='mt-2 fw-bold text-center fs-2'><u>Get In Touch</u></h3>
-              <p className='fs-normal' style={{textAlign: 'justify'}}>Feel free to reach out to us through any of the following methods. We’ll get back to you as soon as possible.</p>
+              <p className='fs-normal gray-font' style={{textAlign: 'justify'}}>Feel free to reach out to us through any of the following methods. We’ll get back to you as soon as possible.</p>
               <ul className='fs-normal' style={{listStyleType: 'none'}}>
-                <li className='my-3' role='button' onClick={()=>window.location.href="tel:+917305469679"}><b><i className='bi bi-telephone bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Phone:</b> +91 73054 69679</li>
-                <li className='my-3'><b><i className='bi bi-envelope bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Email:</b> contact@sanplanners.com</li>
-                <li className='my-3' style={{textAlign: 'justify'}}><b><i className='bi bi-geo bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Address:</b> SAN Planners & Designers, No.9, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</li>
+                <li className='my-3 gray-font' role='button' onClick={()=>window.location.href="tel:+917305469679"}><b className='text-light'><i className='bi bi-telephone bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Phone:</b> +91 73054 69679</li>
+                <li className='my-3 gray-font'><b className='text-light'><i className='bi bi-envelope bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Email:</b> contact@sanplanners.com</li>
+                <li className='my-3 gray-font' style={{textAlign: 'justify'}}><b className='text-light'><i className='bi bi-geo bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Address:</b> SAN Planners & Designers, No.9, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</li>
               </ul>
             </div>
             <div>
               <h3 className='mt-4 fw-bold text-center fs-2'><u>Our Office Hours</u></h3>
               <ul className='fs-normal'>
-                <li>Monday to Saturday: 9:30 AM – 6:30 PM</li>
-                <li>Sunday: Closed</li>
+                <li className=' gray-font'>Monday to Saturday: 9:30 AM – 6:30 PM</li>
+                <li className=' gray-font'>Sunday: Closed</li>
               </ul>
             </div>
             <div>
@@ -55,45 +71,52 @@ const Contact = () => {
           <form ref={formRef} className='contact-form-card needs-validation col-12 col-md-12 col-lg-6 col-xl-6' noValidate onSubmit={(e)=>{handleSubmission(e)}}>
             <p className='fs-4 fw-bold text-primary'>Fill out the form below, and we’ll get in touch with you</p>
             <div className="mb-3">
-              <label htmlFor="Input1" className="form-label" name="fullname">Full Name</label>
+              <label htmlFor="Input1" className="form-label fs-5" name="fullname">Full Name</label>
               <input ref={nameRef} type="text" className="form-control" id="Input1" placeholder="Enter your Name" required/>
               <div className="invalid-feedback">
                 Please enter your Fullname.
               </div>
             </div>
             <div className="mb-3">
-              <label htmlFor="Input2" className="form-label" name="email">Email address</label>
+              <label htmlFor="Input2" className="form-label fs-5" name="email">Email address</label>
               <input ref={emailRef} type="email" className="form-control" id="Input2" placeholder="yourname@mail.com" required/>
               <div className="invalid-feedback">
                 Please enter your Email.
               </div>
             </div>
             <div className="mb-3">
-              <label htmlFor="Input3" className="form-label" name="contact">Contact Number</label>
+              <label htmlFor="Input3" className="form-label fs-5" name="contact">Contact Number</label>
               <input ref={contactRef} type="tel" className="form-control" id="Input3" placeholder="98765 43210" required/>
               <div className="invalid-feedback">
               Please enter your contact Number.
               </div>
             </div>
             <div className="mb-3">
-              <label htmlFor="Input4" className="form-label" name="city">City</label>
+              <label htmlFor="Input4" className="form-label fs-5" name="city">City</label>
               <input ref={cityRef} type="text" className="form-control" id="Input4" placeholder="Eg: Perundurai" required/>
               <div className="invalid-feedback">
                 Please enter your City.
               </div>
             </div>
             <div className="mb-3">
-              <label htmlFor="Input5" className="form-label" name="village">Village</label>
+              <label htmlFor="Input5" className="form-label fs-5" name="village">Village</label>
               <input ref={villageRef} type="text" className="form-control" id="Input5" placeholder="Your Village" required/>
               <div className="invalid-feedback">
                 Please enter your Village.
               </div>
             </div>
             <div className="mb-3">
-              <label htmlFor="Textarea1" className="form-label" name="message">Message</label>
+              <label htmlFor="Textarea1" className="form-label fs-5" name="message">Message</label>
               <textarea ref={messageRef} className="form-control" id="Textarea1" rows="3" placeholder='Your message'></textarea>
             </div>
-            <button type='submit' className='btn btn-primary px-4 fs-5 rounded-pill m-2'>Submit</button>
+            <div className='d-flex gap-3 align-items-center'>
+              {!mailStatus?
+                <button type='submit' className='btn btn-primary px-4 fs-5 rounded-pill m-2'>Submit</button>: 
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              }
+            </div>
           </form>
         </div>
       </div>

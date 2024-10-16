@@ -9,18 +9,20 @@
   border: 1px solid #e6e6e6;
   padding: 0;
   border-radius: 4px;
+  z-index: 1005;
 }
 
 
 /* Positioning for the list */
-.service-menu:hover > .submenu {
+/* .service-menu:hover > .submenu {
   display: block;
-}
+} */
 
 .service-menu > .submenu {
   top: 45px;
   left: 0;
 }
+
 
 /* Show the submenu when the parent is hovered */
 .has-submenu:hover > .submenu {
@@ -152,19 +154,26 @@
 .container-img{
   box-sizing: border-box !important;
   width: 100%;
-  margin-bottom: -100px;
-  filter: drop-shadow(12px 12px 12px #606B7F) !important;
+  margin-bottom: -120px;
+  /* filter: drop-shadow(12px 12px 12px #36BCFA) !important; */
+  filter: drop-shadow(4px 4px 8px #4b547e) !important;
 }
 
 .landing-footer-container{
   padding: 10px;
+  background: #454D21;
 }
 
 .landing-footer-icon{
-  background: #36bcfa;
+  background: #e1e6b0;
+  color: #301f0d;
   padding: 3px 8px;
   border-radius: 50%;
   margin-right: 10px;
+}
+
+.landing-footer-container b{
+  color: #e1e6b0;
 }
 
 
@@ -327,6 +336,7 @@
   width: 100%;
   height: 100%;
   mix-blend-mode: screen;
+  object-fit: cover;
 
   -webkit-filter: brightness(80%);
   filter: brightness(80%);
@@ -354,23 +364,26 @@
 
 .testimonial-card-container{
 }
+.testimonial-img-container{
+  position: relative;
+  width: 100%;
+  height: calc(250px - 120px);
+}
 .testimonial-img{
-  width: 90%;
+  position: absolute;
+  top: -120px;
+  width: 80%;
   height: 250px;
   border-radius: 50% 50% 50% 0;
   filter: drop-shadow(-10px 10px 0 #CFCECD);
+  margin-left: 10px;
 
-  position: absolute;
-  top: -120px;
-  left: 40px;
 }
 .testimonial-card{
   width: 350px;
   position: relative;
   border: 2px solid #8d8b8a;
   border-radius: 50% 50% 26px 26px;
-  padding: 30px;
-  padding-top: 150px;
   margin: 130px 10px 10px 10px;
 }
 .testimonial-card p{
@@ -394,9 +407,23 @@
   margin: 50px 5px;
 }
 
+
+.count-card-container{
+}
+
+.count-card{
+  color: #065886;
+  /* background: #f0f9ff; */
+  border-radius: 26px;
+  box-shadow: 0 0 12px #d2d8db;
+}
+
 .why-choose-img{
-  box-shadow: 2px 2px 24px #c2c2c2;
-  padding: 50px;
+  /* box-shadow: 2px 2px 24px #c2c2c2; */
+}
+
+.why-choose-list li::marker{
+  content: url(../assets/right-arrow\ \(1\).png)' ';
 }
 
 .about-offers-card{
@@ -405,6 +432,9 @@
   background: #f9fbff;
 }
 
+.career-img{
+  filter: drop-shadow(0 0 4px #44527e);
+}
 
 .about-offers-card-icon{
   background: white !important;
@@ -429,7 +459,12 @@
 }
 
 .modal-container{
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: rgba(0, 0, 0, 0.85);
+  height: 100vh;
+}
+
+.gray-font{
+  color: #d3e2eb;
 }
 
 

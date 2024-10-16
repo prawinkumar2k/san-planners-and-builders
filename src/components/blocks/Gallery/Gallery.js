@@ -64,12 +64,12 @@ const WovenImageList = (props) => {
       
 
   return (
-    <div className='d-flex flex-wrap justify-content-center'>
+    <div className='d-flex gap-2 flex-wrap justify-content-center py-3 m-2 rounded rounded-5' style={{background: '#b9e5fe'}}>
       {
         itemData.map((imgData, i)=>{
           return(
-            <div className='m-2 col-12 col-md-4 col-lg-3 col-xl-2' key={i}>
-              <img onClick={()=>renderImg(imgData.img)} className={`border border-secondary rounded w-100 ${i%2===0?`gallery-img-l`:`gallery-img-r`}`} src={imgData.img} alt={imgData.img} loading='lazy' role='button' />
+            <div className='col-11 col-md-4 col-lg-3 col-xl-2' key={i}>
+              <img onClick={()=>renderImg(imgData.img)} className={`col-12 object-fit-cover border border-light border-5 ${i%2===0?`gallery-img-l`:`gallery-img-r`}`} src={imgData.img} alt={imgData.img} loading='lazy' role='button' style={{height: '250px'}} />
             </div>
           )
         })

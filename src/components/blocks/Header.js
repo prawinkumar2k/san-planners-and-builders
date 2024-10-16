@@ -1,25 +1,47 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import Logo from '../../assets/SAN Planners Logo cropped.png'
 import { useNavigate } from 'react-router-dom'
 
 const Header = (props) => {
 
-    const navigatePage = useNavigate()
+    const navPage = useNavigate()
 
+    const menuRef = useRef()
 
+    const handleDropdownEnter = () => {
+        menuRef.current.classList.remove('d-none')
+        menuRef.current.classList.add('d-block')
+    }
+
+    const handleDropdownExit = () => {
+        menuRef.current.classList.remove('d-block')
+        menuRef.current.classList.add('d-none')
+    }
+
+    useEffect(()=>{
+        if(menuRef.current){
+            menuRef.current.classList.add('d-none')
+        }
+    },[])
+
+    const navigatePage = (path) => {
+        menuRef.current.classList.remove('d-block')
+        menuRef.current.classList.add('d-none')
+        navPage(path)
+    }
 
   return (
     <nav className="p-3 navbar navbar-expand-lg bg-body-tertiary d-flex justify-content-between align-items-center position-relative">
         <div className='header-side-blocks'>
-            <div className='text-center' style={{width: 'fit-content'}}>
-                <img src={Logo} alt='SAN' style={{height: '100px'}} />
+            <div className='text-center' style={{width: 'fit-content'}} onClick={()=>navPage('/')}>
+                <img src={Logo} alt='SAN' style={{height: '100px'}} role='button' />
             </div>
         </div>
         <ul className='m-0 header-menu-list'>
             <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/')}>Home</li>
-            <li className='p-2 m-1 fs-5 service-menu' role='button'>
+            <li className='p-2 m-1 fs-5 service-menu' role='button' onMouseOver={handleDropdownEnter} onMouseOut={handleDropdownExit}>
                 <span className='d-flex align-items-center'>Services <span className="material-symbols-outlined">Arrow_Drop_Down</span></span>
-                <ul className='submenu'>
+                <ul ref={menuRef} className='submenu'>
                     <li className='p-2 m-1 fs-5 has-submenu' role='button' onClick={()=>navigatePage('/blueprint-approvals')}>
                         <span className=' d-flex align-items-center'>Blueprint Approvals <span className="material-symbols-outlined">Arrow_Right</span></span>
                         <ul className='p-0 submenu' >
@@ -102,7 +124,7 @@ const Header = (props) => {
             <li className='p-2 m-1 fs-5' role='button' onClick={()=>navigatePage('/contact')}>Contact Us</li>
         </ul>
         <div className='header-side-blocks text-end'>
-            <button className='btn btn-primary rounded-pill header-cta fs-5 px-4'>Contact Us</button>
+            <button className='btn btn-primary rounded-pill header-cta fs-5 px-4' onClick={()=>navPage('/contact')}>Contact Us</button>
         <span className="material-symbols-outlined header-ham display-1 fw-bold border border-4 text-primary p-0 px-1 rounded" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample" onClick={()=>props.setMountAccordion(true)}>
         menu
         </span>
