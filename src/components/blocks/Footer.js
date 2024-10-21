@@ -10,7 +10,7 @@ const Footer = () => {
         <div className='d-flex flex-wrap justify-content-evenly align-items-top mt-3'>
             <div className='my-3' style={{maxWidth: '300px'}}>
                 <h2 className='text-light text-center'><i className='bi bi-building'></i> Office</h2>
-                <p className='gray-font' style={{textAlign: 'justify'}}>SAN Planners & Designers, No.9, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</p>
+                <p className='gray-font' style={{textAlign: 'justify'}}>SAN Planners & Designers, No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</p>
             </div>
             <div className='my-3' style={{maxWidth: '300px'}}>
                 <h2 className='text-light text-center'><i className='bi bi-link-45deg'></i> Quick Links</h2>
