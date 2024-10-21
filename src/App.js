@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import i18n from './i18n';
 import { useState, useEffect, useContext } from 'react';
-import Header from './components/blocks/Headercopy';
+import Header from './components/blocks/Headercopy copy';
 import './css/App.css';
 import './css/main.css';
 
