@@ -164,7 +164,7 @@ const Header = (props) => {
     if(renderingMenu===menuItem.title){
       return(
         <div className='h-trend-menulist-categories'>
-          <div className='mx-auto bg-light border p-5 d-flex flex-wrap' onMouseOver={()=>setRenderingMenu(menuItem.title)} onMouseOut={()=>setRenderingMenu(null)} >
+          <div className='mx-auto bg-light border p-5 d-flex' onMouseOver={()=>setRenderingMenu(menuItem.title)} onMouseOut={()=>setRenderingMenu(null)} >
             <div className='m-2' style={{width: 'max-content'}}>
               {
                 menuItem.subMenu.map((subSubMenu, subSubmenuI)=>{
@@ -325,8 +325,8 @@ const Header = (props) => {
                 <li className='fs-5 p-2 h-trend-menulist-item' key={i}>
                   {
                     menuItem.subMenu
-                    ?<span onMouseOver={()=>setRenderingMenu(menuItem.title)} onMouseOut={()=>setRenderingMenu(null)} onClick={()=>navPage(menuItem.path)} role='button' className='header-menu-items d-flex  align-items-center justify-content-center '><span>{menuItem.title}</span><i className='ms-1 mt-1 bi bi-caret-down-fill' style={{fontSize: '14px'}}></i></span>
-                    :<span onMouseOver={()=>setRenderingMenu(menuItem.title)} onMouseOut={()=>setRenderingMenu(null)} onClick={()=>navPage(menuItem.path)} role='button' className='header-menu-items '>{menuItem.title}</span>
+                    ?<span onMouseOver={()=>setRenderingMenu(menuItem.title)} onMouseOut={()=>setRenderingMenu(null)} onClick={()=>navPage(menuItem.path)} role='button' className='header-menu-items d-flex  align-items-center justify-content-center ' style={{width: 'max-content'}}><span>{menuItem.title}</span><i className='ms-1 mt-1 bi bi-caret-down-fill' style={{fontSize: '14px'}}></i></span>
+                    :<span onMouseOver={()=>setRenderingMenu(menuItem.title)} onMouseOut={()=>setRenderingMenu(null)} onClick={()=>navPage(menuItem.path)} role='button' className='header-menu-items ' style={{width: 'max-content'}}>{menuItem.title}</span>
                   }
                   {
                     (menuItem.subMenu)&&renderMenu(menuItem)

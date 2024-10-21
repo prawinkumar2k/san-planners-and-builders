@@ -18,6 +18,7 @@ const Home = () => {
         <div className='landing-container' style={{minHeight: '80vh'}}>
             <div className='d-flex flex-wrap align-items-center justify-content-center'>
                 <div className='mx-3 my-5 col-11 col-md-10 col-lg-6 col-xl-6'>
+                    <p className='m-0 fs-5 fw-bold'><em>{t("landing_tagline")}</em></p>
                     <h2 className='mb-4 landing-title text-primary'>SAN <span className='landing-text-secondary'>Planners & Designers</span></h2>
                     <p className='p-0 my-4 fs-4 landing-desc'>{t('landing_desc')}</p>
                     <div className='d-flex flex-wrap gap-5 align-items-center'>

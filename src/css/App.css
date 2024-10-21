@@ -460,7 +460,7 @@
 
 .modal-container{
   background-color: rgba(0, 0, 0, 0.85);
-  height: 100vh;
+  height: 90vh;
 }
 
 .gray-font{
@@ -487,18 +487,21 @@
   position: fixed;
   width: 100vw;
   height: 100vh;
-  top: 100;
+  top: 115px;
   left: 0;
   z-index: 1003;
   box-sizing: border-box;
-  /* backdrop-filter: blur(2px); */
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(1px);
 }
 .h-trend-menulist-categories>div{
+  margin-top: -50px;
   width: fit-content;
   height: fit-content;
   border-radius: 26px;
   backdrop-filter: brightness(90%);
-
+  backdrop-filter: blur(30px) !important;
+  box-shadow: 2px 2px 4px #abb3b8;
 }
 
 .h-trend-menulist-ul > li{
@@ -543,6 +546,30 @@
   display: flex;
 }
 
+.app-container{
+  position: relative;
+}
+.whatsapp-container{
+  position: fixed;
+  top: 85vh;
+  right: 0;
+  filter: drop-shadow(0 0 4px #0d1733);
+  aspect-ratio: 1/1;
+  width: 70px;
+  cursor: pointer;
+}
+
+.carousel-btn{
+  filter: drop-shadow(0 0 12px #2b3038);
+  padding: 4px;
+}
+
+.carousel-img{
+  object-fit: contain;
+  width: 100%;
+  height: 100vh;
+}
+
 
 @media (max-width: 347px) {
   .service-card-img-layer3{
@@ -577,7 +604,7 @@
   }
 }
 
-@media (max-width: 992px){
+@media (max-width: 1050px){
   .header-translation{
     display: none !important;
   }
@@ -630,7 +657,7 @@
   }
 }
 
-@media (min-width: 992px){
+@media (min-width: 1050px){
   .header-translation{
     display: flex !important;
     align-items: center;

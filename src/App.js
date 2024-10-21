@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useNavigate } from 'react-router-dom';
 import i18n from './i18n';
 import { useState, useEffect, useContext } from 'react';
 import Header from './components/blocks/Headercopy copy';
@@ -36,16 +36,17 @@ import Design2DProjects from './components/pages/projects/Design2D';
 import FMBProjects from './components/pages/projects/Fmb';
 import { Dcontext } from './context/DataContext';
 import Design from './components/pages/services/Design';
+import Carousel from './components/blocks/Carousel';
 
 function App() {
 
+  const navPage = useNavigate()
   const {modalRef, renderImage, closeRenderedImg} = useContext(Dcontext)
 
   const [modelBox, setModelBox] = useState(null)
   const [ln, setLn] = useState('en')
   const [mountAccordion, setMountAccordion] = useState(true)
 
-  const [dialogStatus, setDialogStatus] = useState(false)
 
   const closeOffcanvas = () => {
     const offcanvasElement = document.getElementById('offcanvasExample');
@@ -84,7 +85,7 @@ function App() {
 
 
   return (
-    <div className='container-fluid p-0 bg-white position-relative'>
+    <div className='container-fluid p-0 bg-white position-relative app-container'>
       <div className='position-sticky top-0 w-100' style={{zIndex: '1004'}}>
         <Header ln={ln} changeLanguage={changeLanguage} setMountAccordion={setMountAccordion} />
       </div>
@@ -168,26 +169,28 @@ function App() {
 
 
 
-        <div ref={modalRef} className="p-0 position-fixed modal-container top-0 w-100">
+        <div ref={modalRef} className="p-0 position-fixed modal-container top-0 w-100" style={{zIndex: '1008'}}>
           <div className='d-flex align-items-center justify-content-center h-100 w-100'>
             {
               renderImage!==null?
-              <img className='w-100 h-100 object-fit-contain' src={renderImage} alt='Project Image'/>
+              // <img className='w-100 h-100 object-fit-contain' src={renderImage} alt='Project Image'/>
+              <div className='w-100 h-100'>
+                <Carousel/>
+              </div>
               :<p>Loading...</p>
             }
           </div>
-          <span className="material-symbols-outlined fs-1 m-3 text-light position-absolute top-0 end-0 bg-dark rounded-circle" onClick={closeRenderedImg}>
+          <span className="material-symbols-outlined fs-1 m-3 text-light position-absolute top-0 end-0 bg-primary rounded-circle" onClick={closeRenderedImg} style={{zIndex: '1008'}} role='button'>
             cancel
             </span>
           <div className='text-center h-20 position-fixed bottom-0 start-50 translate-middle'>
-            <button className='btn btn-light fs-5 px-4 rounded-pill m-2 border border-dark' onClick={closeRenderedImg}>Close</button>
+            <button className='btn btn-light border-dark fs-5 px-4 rounded-pill m-2 border' onClick={closeRenderedImg}>Close</button>
           </div>
       </div>
 
-
-      <dialog open={dialogStatus}>
-
-      </dialog>
+      <div className='bg-light rounded-circle whatsapp-container me-3 d-flex justify-content-center align-items-center' onClick={()=>window.open('https://wa.me/+917305469679','_blank')}>
+        <i className='bi bi-whatsapp fs-1 text-success mx-2'></i>
+      </div>
 
 
     </div>

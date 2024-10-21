@@ -7,11 +7,13 @@ export const Dcontext = createContext(null)
 function DataContext(props) {
 
     const modalRef = useRef(null)
-    const [renderImage, setRenderImage] = useState(Img1)
+    const [renderImages, setRenderImages] = useState(Img1)
+    const [renderImageIndex, setRenderImageIndex] = useState(0)
 
 
-    const renderImg = (img) => {
-        setRenderImage(img)
+    const renderImg = (imgData, i) => {
+        setRenderImageIndex(i)
+        setRenderImages(imgData)
         if(modalRef.current){
             modalRef.current.classList.remove('d-none')
             modalRef.current.classList.add('d-block')
@@ -25,11 +27,11 @@ function DataContext(props) {
             modalRef.current.classList.add('d-none')
             document.body.classList.remove("overflow-hidden")
         }
-        setRenderImage(null)
+        setRenderImages(null)
     }
   
   
-    const data = {modalRef, renderImage, setRenderImage, renderImg, closeRenderedImg}
+    const data = {modalRef, renderImages, setRenderImages, renderImg, closeRenderedImg, renderImageIndex, setRenderImageIndex}
 
 
   return (
