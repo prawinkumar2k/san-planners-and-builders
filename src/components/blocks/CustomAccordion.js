@@ -62,7 +62,16 @@ const CustomAccordion = (props) => {
                 },
               ],
             },
-            { title: 'Structural Design', path: "/structural-design" },
+            {
+              title: 'Structural Design',
+              path: "/structural-design",
+              subMenu: [
+                { title: 'Residential/ Commercial Structures', path: '/structural-design' },
+                { title: 'Industrial/ Steel Structures', path: '/structural-design' },
+                { title: 'Reinforced Concrete Structures', path: '/structural-design' },
+                { title: 'Green Certification Building Structures', path: '/structural-design' }
+              ], 
+            },
             {
               title: 'Construction',
               subMenu: [
