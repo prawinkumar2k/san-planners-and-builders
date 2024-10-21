@@ -8,6 +8,122 @@ const Header = (props) => {
 
     const menuRef = useRef()
 
+    const menuItems = [
+        {
+          title: 'Home',
+          path: '/',
+          icon: 'home',
+        },
+        {
+          title: 'Services',
+          subMenu: [
+            {
+              title: 'Blueprint Approvals',
+              subMenu: [
+                { title: 'Building Plan Approval', path: '/blueprint-approvals' },
+                { title: 'Online Blueprint', path: '/blueprint-approvals' },
+                { title: 'Building & Industry Layout', path: '/blueprint-approvals' },
+              ],
+              path: '/blueprint-approvals'
+            },
+            {
+              title: 'DTCP Layouts & Approvals',
+              subMenu: [
+                { title: 'DTCP Layout Plan Approval', path: '/dtcp-layout' },
+                { title: 'DTCP Unapproved Layout Plan Approval', path: '/dtcp-layout' },
+              ],
+              path: "/dtcp-layout"
+            },
+            {
+              title: 'Designs',
+              subMenu: [
+                {
+                  title: '3D Design',
+                  subMenu: [
+                    { title: 'Architectural Design', path: '/design-3d' },
+                    { title: '3D Elevation Design & Walkthrough', path: '/design-3d' },
+                    { title: 'Interior', path: '/design-3d' },
+                    { title: 'Exterior', path: '/design-3d' },
+                  ],
+                  path: "/design-3d"
+                },
+                {
+                  title: '2D Design',
+                  subMenu: [
+                    { title: 'Vastu Plan', path: '/design-2d' },
+                    { title: 'Plumbing and Electrical Design', path: '/design-2d' },
+                  ],
+                  path: "/design-2d"
+                },
+              ],
+            },
+            { title: 'Structural Design', path: "/structural-design" },
+            {
+              title: 'Construction',
+              subMenu: [
+                { title: 'Project Management', path: '/construction' },
+                { title: 'Construction Consulting', path: '/construction' },
+                { title: 'Consultations', path: '/construction' },
+              ],
+              path: "/construction"
+            },
+            {
+              title: 'Estimating & Costing',
+              subMenu: [
+                { title: 'Building Valuation', path: '/estimation' },
+                { title: 'Bank Estimations', path: '/estimation' },
+              ],
+              path: "/estimation"
+            },
+            {
+              title: 'Document',
+              subMenu: [
+                { title: 'Online EC, SRO EC (Encumbrance Certificate)', path: '/documentation' },
+                { title: 'Topo Sketch (Topographical Sketch)', path: '/documentation' },
+                { title: 'Patta Name Transfer', path: '/documentation' },
+                { title: 'SRO Deed Copy', path: '/documentation' },
+                { title: 'Non-Encumbrance Certificate (NEC)', path: '/documentation' },
+              ],
+              path: "/documentation"
+            },
+            {
+              title: 'FMB',
+              subMenu: [
+                { title: 'FMB Drafting', path: '/fmb' },
+                { title: 'Land Subdivision', path: '/fmb' },
+                { title: 'Land Surveying', path: '/fmb' },
+                { title: 'Surveyor Map - FMB (Field Measurement Book)', path: '/fmb' },
+                { title: 'Survey Plan', path: '/fmb' },
+              ],
+              path: "/fmb"
+            },
+          ],
+          icon: 'linked_services',
+          path: '/services'
+        },
+        {
+          title: 'About Us',
+          path: '/about',
+          icon: 'source_environment',
+        },
+        {
+          title: 'Projects',
+          path: '/projects',
+          icon: 'view_comfy_alt',
+        },
+        {
+          title: 'Career',
+          path: '/career',
+          icon: 'work',
+        },
+        {
+          title: 'Contact Us',
+          path: '/contact',
+          icon: 'contacts_product',
+        },
+    ];
+
+
     const handleDropdownEnter = () => {
         menuRef.current.classList.remove('d-none')
         menuRef.current.classList.add('d-block')

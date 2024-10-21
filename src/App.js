@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import i18n from './i18n';
 import { useState, useEffect, useContext } from 'react';
-import Header from './components/blocks/Header';
+import Header from './components/blocks/Headercopy';
 import './css/App.css';
 import './css/main.css';
 
@@ -45,6 +45,8 @@ function App() {
   const [ln, setLn] = useState('en')
   const [mountAccordion, setMountAccordion] = useState(true)
 
+  const [dialogStatus, setDialogStatus] = useState(false)
+
   const closeOffcanvas = () => {
     const offcanvasElement = document.getElementById('offcanvasExample');
     const offcanvas = bootstrap.Offcanvas.getInstance(offcanvasElement); // Get the existing instance
@@ -70,7 +72,7 @@ function App() {
         backdrop: 'static'
     });
     setModelBox(modal)
-    modal.show();
+    // modal.show();
   },[])
 
   useEffect(()=>{
@@ -79,9 +81,13 @@ function App() {
     }
   },[])
 
+
+
   return (
     <div className='container-fluid p-0 bg-white position-relative'>
-      <Header ln={ln} changeLanguage={changeLanguage} setMountAccordion={setMountAccordion} />
+      <div className='position-sticky top-0 w-100' style={{zIndex: '1004'}}>
+        <Header ln={ln} changeLanguage={changeLanguage} setMountAccordion={setMountAccordion} />
+      </div>
 
       <Routes>
         <Route path='/' element={<Home/>} />
@@ -109,8 +115,11 @@ function App() {
         <Route path='/project-dtcp' element={<DtcpProjects/>} />
         <Route path='/project-interior' element={<InteriorProjects/>} />
         <Route path='/project-exterior' element={<ExteriorProjects/>} />
-        <Route path='/project-3d' element={<Design2DProjects/>} />
+        <Route path='/project-2d' element={<Design2DProjects/>} />
         <Route path='/project-fmb' element={<FMBProjects/>} />
+
+
+
 
 
 
@@ -174,6 +183,11 @@ function App() {
             <button className='btn btn-light fs-5 px-4 rounded-pill m-2 border border-dark' onClick={closeRenderedImg}>Close</button>
           </div>
       </div>
+
+
+      <dialog open={dialogStatus}>
+
+      </dialog>
 
 
     </div>

@@ -468,6 +468,81 @@
 }
 
 
+.navbar{
+  position: relative;
+}
+
+.h-trend-menulist{
+  list-style-type: none;
+  font-weight: 600;
+}
+
+.h-trend-menulist-item{
+  position: relative;
+}
+
+
+.h-trend-menulist-categories{
+  display: none;
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  top: 100;
+  left: 0;
+  z-index: 1003;
+  box-sizing: border-box;
+  /* backdrop-filter: blur(2px); */
+}
+.h-trend-menulist-categories>div{
+  width: fit-content;
+  height: fit-content;
+  border-radius: 26px;
+  backdrop-filter: brightness(90%);
+
+}
+
+.h-trend-menulist-ul > li{
+  list-style-image: url(../assets/tick-inside-circle.png);
+  font-size: 14.5px;
+  line-height: 24px;
+  color: #052130;
+}
+.h-trend-menulist-ul ul {
+  list-style-image: none;
+  font-size: inherit; /* Use if you want to keep the font size same as the parent */
+  line-height: inherit; /* Keeps line height same as parent */
+  color: inherit; /* Keeps text color same as parent */
+}
+.h-trend-sub-menulist-ul{
+  list-style-type: circle;
+}
+
+.sub-menu-items{
+  text-wrap: wrap !important;
+  box-sizing: border-box !important;
+}
+.header-menu-items:hover{
+  color: #1C4D98;
+}
+.menu-items:hover{
+  text-decoration: underline;
+  text-underline-offset: 2px !important;
+  transition: 200 ease-in-out;
+}
+.sub-menu-items:hover{
+  display: inline-block;
+  transform: scale(102%);
+  transition: 100 transform ease-in-out;
+}
+.child-submenu-items:hover{
+  color: #2f7ca0;
+  transition: 100 ease-in-out;
+}
+
+.h-trend-menulist-item:hover > .h-trend-menulist-categories{
+  display: flex;
+}
+
 
 @media (max-width: 347px) {
   .service-card-img-layer3{
@@ -511,6 +586,9 @@
   }
   .header-ham{
     display: inline !important;
+  }
+  .h-trend-menulist{
+    display: none !important;
   }
   .header-menu-list{
     display: none !important;
@@ -563,6 +641,11 @@
   }
   .header-ham{
     display: none !important;
+  }
+  .h-trend-menulist{
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
   .header-menu-list{
     display: flex !important;
