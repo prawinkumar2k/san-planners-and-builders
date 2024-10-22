@@ -604,7 +604,6 @@
 .layer-c-img{
   border-radius: 12px;
   object-fit: cover;
-  filter: brightness(40%);
 }
 
 .layer-c-outer{
@@ -616,6 +615,7 @@
   position: absolute;
   bottom: 0;
   border-radius: 0 0 12px 12px;
+  background: linear-gradient(-180deg, transparent 0%, #000000 100%);
 }
 .layer-c-inner h3{
   color: #77d4ff;
@@ -627,6 +627,10 @@
 
 .projects-galler-card:hover .layer-c-inner p{
   display: block;
+}
+
+.projects-galler-card:hover .layer-c-img{
+  filter: brightness(40%);
 }
 
 
