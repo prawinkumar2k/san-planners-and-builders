@@ -148,8 +148,8 @@ const Header = (props) => {
         ]
       },
       {
-        title: 'Career',
-        path: '/career',
+        title: 'Internship',
+        path: '/internship',
         icon: 'work',
       },
       {

@@ -126,8 +126,8 @@ const CustomAccordion = (props) => {
           icon: 'view_comfy_alt',
         },
         {
-          title: 'Career',
-          path: '/career',
+          title: 'Internship',
+          path: '/internship',
           icon: 'work',
         },
         {
