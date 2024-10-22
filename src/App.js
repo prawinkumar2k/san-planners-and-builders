@@ -73,7 +73,7 @@ function App() {
         backdrop: 'static'
     });
     setModelBox(modal)
-    modal.show();
+    // modal.show();
   },[])
 
   useEffect(()=>{

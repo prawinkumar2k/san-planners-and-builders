@@ -571,6 +571,65 @@
 }
 
 
+.projects-galler-card{
+  position: relative;
+  width: 320px;
+  height: 245px;
+}
+
+.layer-a, .layer-b, .layer-c{
+  position: absolute;
+  width: 300px;
+  height: calc(300px * 0.75);
+  border-radius: 12px;
+}
+
+.layer-a{
+  z-index: 1000;
+  background-color: #7CD2FD;
+  top: 0;
+  left: 0;
+}
+.layer-b{
+  z-index: 1001;
+  background-color: #EEEEEE;
+  top: 10px;
+  left: 10px;
+}
+.layer-c{
+  z-index: 1002;
+  top: 20px;
+  left: 20px;
+}
+.layer-c-img{
+  border-radius: 12px;
+  object-fit: cover;
+  filter: brightness(40%);
+}
+
+.layer-c-outer{
+  position: relative;
+  border-radius: 12px;
+}
+.layer-c-inner{
+  padding-top: 20px;
+  position: absolute;
+  bottom: 0;
+  border-radius: 0 0 12px 12px;
+}
+.layer-c-inner h3{
+  color: #77d4ff;
+}
+.layer-c-inner p{
+  font-weight: 600;
+  display: none;
+}
+
+.projects-galler-card:hover .layer-c-inner p{
+  display: block;
+}
+
+
 @media (max-width: 347px) {
   .service-card-img-layer3{
     -webkit-mask-image: url('../assets/SAN\ Planners\ -\ Service\ card\ mask\ 300.png') !important;

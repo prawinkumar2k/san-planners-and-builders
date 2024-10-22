@@ -6,6 +6,7 @@ import ServiceBlock from '../blocks/ServiceBlock'
 import Testimonials from '../blocks/Testimonials'
 import History from '../blocks/History'
 import { useNavigate } from 'react-router-dom'
+import ProjectsBlock from '../blocks/ProjectsBlock'
 
 const Home = () => {
 
@@ -48,8 +49,8 @@ const Home = () => {
         </div>
         <History/>
         <ServiceBlock/>
+        <ProjectsBlock/>
         <Testimonials/>
-
 
 
 
