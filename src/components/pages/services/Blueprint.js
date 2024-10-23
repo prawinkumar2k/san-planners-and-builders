@@ -5,7 +5,7 @@ const Blueprint = () => {
     
     const blueprintApprovals = {
         title: "Blueprint Approvals",
-        desc: "At San Planners & Designers, we simplify the complex process of obtaining document approvals and preparing blueprints for your land's regulatory compliance. Our online blueprint services ensure that your project’s architectural and design plans meet all legal requirements, allowing you to navigate building approvals, zoning regulations, and related documentation with ease. We pride ourselves on our thorough understanding of local regulations and the nuances of the approval process, making it easier for our clients to focus on their vision.",
+        desc: "At SAN Planners & Designers, we simplify the complex process of obtaining document approvals and preparing blueprints for your land's regulatory compliance. Our online blueprint services ensure that your project’s architectural and design plans meet all legal requirements, allowing you to navigate building approvals, zoning regulations, and related documentation with ease. We pride ourselves on our thorough understanding of local regulations and the nuances of the approval process, making it easier for our clients to focus on their vision.",
         features: [
             "Government Blueprint Approvals: Navigate the complexities of government regulations with our expert guidance.",
             "Building Plan Approvals: Ensure your construction plans are compliant with local building codes.",

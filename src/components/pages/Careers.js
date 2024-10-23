@@ -5,12 +5,12 @@ import jobIllus from '../../assets/cartoon-business.png'
 const Careers = () => {
 
 
-  const formRef = useRef('')
-  const nameRef = useRef('')
-  const emailRef = useRef('')
-  const contactRef = useRef('')
-  const positionRef = useRef('')
-  const coverRef = useRef('')
+  // const formRef = useRef('')
+  // const nameRef = useRef('')
+  // const emailRef = useRef('')
+  // const contactRef = useRef('')
+  // const positionRef = useRef('')
+  // const coverRef = useRef('')
 
   const jobs = [
     {
@@ -32,12 +32,12 @@ const Careers = () => {
       title: "Structural Engineer",
       icon: "🔧",
       description: "Design and oversee the construction of safe structures, collaborating with architects and contractors."
-    },
-    {
-      title: "Landscape Architect",
-      icon: "🌳",
-      description: "Design outdoor spaces like parks and gardens, balancing environmental sustainability with aesthetic appeal."
     }
+    // {
+    //   title: "Landscape Architect",
+    //   icon: "🌳",
+    //   description: "Design outdoor spaces like parks and gardens, balancing environmental sustainability with aesthetic appeal."
+    // }
   ];
 
   // const handleSubmission = (e) => {

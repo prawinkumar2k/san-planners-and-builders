@@ -5,7 +5,7 @@ const Design2D = () => {
     
     const design2D = {
         title: "2D Design",
-        desc: "At San Planners & Designers, our 2D design services encompass a range of architectural drawings and visualizations to aid in the planning and execution of your construction projects. We specialize in creating detailed floor plans, elevations, and technical drawings that are essential for both project approvals and contractor guidance. Our experienced designers ensure that every detail is accurately represented, facilitating seamless communication between stakeholders.",
+        desc: "At SAN Planners & Designers, our 2D design services encompass a range of architectural drawings and visualizations to aid in the planning and execution of your construction projects. We specialize in creating detailed floor plans, elevations, and technical drawings that are essential for both project approvals and contractor guidance. Our experienced designers ensure that every detail is accurately represented, facilitating seamless communication between stakeholders.",
         features: [
             "Architectural Floor Plans: Comprehensive plans that detail the layout of spaces.",
             "Elevations & Sections: Accurate elevations and cross-sections for complete project understanding.",

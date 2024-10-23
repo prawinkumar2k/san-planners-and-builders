@@ -5,7 +5,7 @@ const Design3D = () => {
     
     const design3D = {
         title: "3D Design",
-        desc: "At San Planners & Designers, we believe that every space tells a story. Our mission is to craft unique and inspiring interiors that reflect your personality, enhance functionality, and elevate the aesthetics of your home or office. Our 3D rendering and visualization services bring your designs to life, ensuring every detail is captured with precision. We collaborate closely with clients to tailor solutions that align with their vision, budget, and lifestyle.",
+        desc: "At SAN Planners & Designers, we believe that every space tells a story. Our mission is to craft unique and inspiring interiors that reflect your personality, enhance functionality, and elevate the aesthetics of your home or office. Our 3D rendering and visualization services bring your designs to life, ensuring every detail is captured with precision. We collaborate closely with clients to tailor solutions that align with their vision, budget, and lifestyle.",
         features: [
             "Residential & Commercial Buildings: Comprehensive design solutions for various building types.",
             "Customized Interior Design Solutions: Tailored designs that reflect your personal style and needs.",

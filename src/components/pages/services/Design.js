@@ -30,7 +30,7 @@ const Design = () => {
             {
                 designs.map((service, i)=>{
                     return(
-                        <div className='service-card m-3' key={i}>
+                        <div className='service-card m-3' key={i} onClick={()=>navigatePage(service.path)} role='button'>
                             <div className='p-4'>
                               <h3 className='service-card-title text-primary fw-bolder fs-3'>{service.title}</h3>
                               <p className='service-card-desc m-0' style={{textAlign: 'justify'}}>{service.desc}</p>

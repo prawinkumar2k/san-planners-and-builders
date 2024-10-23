@@ -5,7 +5,7 @@ const Documentation = () => {
     
     const documentServices = {
         title: "Document Services",
-        desc: "San Planners & Designers streamline all document-related services for your land and construction projects, ensuring compliance with legal requirements and providing official documentation to support your project goals. Our dedicated team ensures that every document is accurate, complete, and delivered on time.",
+        desc: "SAN Planners & Designers streamline all document-related services for your land and construction projects, ensuring compliance with legal requirements and providing official documentation to support your project goals. Our dedicated team ensures that every document is accurate, complete, and delivered on time.",
         features: [
             "Online EC (Encumbrance Certificate): Easy access to encumbrance certificates for property transactions.",
             "Patta Name Transfer: Efficient transfer of property rights and documentation.",

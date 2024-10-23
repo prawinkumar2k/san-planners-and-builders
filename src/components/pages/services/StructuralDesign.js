@@ -5,7 +5,7 @@ const StructuralDesign = () => {
     
     const structuralDesign = {
         title: "Structural Design",
-        desc: "At San Planners & Designers, we provide comprehensive structural design services that ensure the stability and integrity of your building. Whether for residential, commercial, or industrial purposes, our expert team ensures that the foundation and framework are designed to meet industry standards and client requirements. Our approach combines innovative design with practical engineering solutions to deliver robust structures.",
+        desc: "At SAN Planners & Designers, we provide comprehensive structural design services that ensure the stability and integrity of your building. Whether for residential, commercial, or industrial purposes, our expert team ensures that the foundation and framework are designed to meet industry standards and client requirements. Our approach combines innovative design with practical engineering solutions to deliver robust structures.",
         features: [
             "Structural Integrity Assessment: Comprehensive assessments to ensure your building's safety.",
             "3D Structural Modeling: Advanced modeling techniques for accurate structural representation.",

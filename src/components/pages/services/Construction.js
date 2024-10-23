@@ -5,7 +5,7 @@ const Construction = () => {
     
     const constructionManagement = {
         title: "Construction Management",
-        desc: "From planning to execution, San Planners & Designers manage your construction projects to ensure they are completed on time, within budget, and with the highest quality standards. We handle everything from procurement to project supervision, so you can focus on your vision. Our team brings extensive experience in managing diverse projects, ensuring effective communication and coordination among all stakeholders.",
+        desc: "From planning to execution, SAN Planners & Designers manage your construction projects to ensure they are completed on time, within budget, and with the highest quality standards. We handle everything from procurement to project supervision, so you can focus on your vision. Our team brings extensive experience in managing diverse projects, ensuring effective communication and coordination among all stakeholders.",
         features: [
             "Project Planning & Scheduling: Comprehensive planning to keep your project on track.",
             "Procurement & Material Management: Efficient procurement strategies for timely delivery of materials.",

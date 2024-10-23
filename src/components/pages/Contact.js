@@ -51,7 +51,7 @@ const Contact = () => {
               <h3 className='mt-2 fw-bold text-center fs-2'><u>Get In Touch</u></h3>
               <p className='fs-normal gray-font' style={{textAlign: 'justify'}}>Feel free to reach out to us through any of the following methods. We’ll get back to you as soon as possible.</p>
               <ul className='fs-normal' style={{listStyleType: 'none'}}>
-                <li className='my-3 gray-font' role='button'><b className='text-light'><i className='bi bi-telephone bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Phone:</b> <span onClick={()=>window.location.href="tel:+916382269679"}>+91 63822 69679</span> | <span onClick={()=>window.location.href="tel:+917305469679"}>73054 69679</span> | <span onClick={()=>window.location.href="tel:+918072540319"}> 80725 40319</span></li>
+                <li className='my-3 gray-font' role='button'><b className='text-light'><i className='bi bi-telephone bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Phone:</b> <span onClick={()=>window.location.href="tel:+917305469679"}>73054 69679</span> | <span onClick={()=>window.location.href="tel:+918072540319"}> 80725 40319</span> | <span onClick={()=>window.location.href="tel:+916382269679"}>+91 63822 69679</span></li>
                 <li className='my-3 gray-font'><b className='text-light'><i className='bi bi-envelope bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Email:</b> contact@sanplanners.com</li>
                 <li className='my-3 gray-font' style={{textAlign: 'justify'}}><b className='text-light'><i className='bi bi-geo bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Address:</b> SAN Planners & Designers, No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</li>
               </ul>
@@ -61,6 +61,7 @@ const Contact = () => {
               <ul className='fs-normal'>
                 <li className=' gray-font'>Monday to Saturday: 9:30 AM – 6:30 PM</li>
                 <li className=' gray-font'>Sunday: Closed</li>
+                <li className=' gray-font'>Enquiry: 24/7 Available</li>
               </ul>
             </div>
             <div>

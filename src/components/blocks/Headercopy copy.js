@@ -94,7 +94,6 @@ const Header = (props) => {
             title: 'Document',
             subMenu: [
               { title: 'Online EC, SRO EC (Encumbrance Certificate)', path: '/documentation' },
-              { title: 'Topo Sketch (Topographical Sketch)', path: '/documentation' },
               { title: 'Patta Name Transfer', path: '/documentation' },
               { title: 'SRO Deed Copy', path: '/documentation' },
               { title: 'Non-Encumbrance Certificate (NEC)', path: '/documentation' },
@@ -105,6 +104,7 @@ const Header = (props) => {
             title: 'FMB',
             subMenu: [
               { title: 'FMB Drafting', path: '/fmb' },
+              { title: 'Topo Sketch (Topographical Sketch)', path: '/fmb' },
               { title: 'Land Subdivision', path: '/fmb' },
               { title: 'Land Surveying', path: '/fmb' },
               { title: 'Surveyor Map - FMB (Field Measurement Book)', path: '/fmb' },

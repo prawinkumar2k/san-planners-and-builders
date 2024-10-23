@@ -15,15 +15,15 @@ const About = () => {
 
   const Content = {
     about: [
-      'Welcome to San Planners & Designers, where your vision comes to life through innovation, precision, and creativity. With a deep commitment to delivering high-quality architectural and design solutions, we ensure that every project we undertake is a testament to our expertise, professionalism, and passion for excellence.',
+      'Welcome to SAN Planners & Designers, where your vision comes to life through innovation, precision, and creativity. With a deep commitment to delivering high-quality architectural and design solutions, we ensure that every project we undertake is a testament to our expertise, professionalism, and passion for excellence.',
       `Our agency takes pride in being a trusted partner in the field of architectural planning, structural design, and civil engineering services. Whether you're seeking blueprint approvals, 3D designs, or detailed development plans, we bring a unique approach to every project, ensuring that your space not only meets but exceeds your expectations.`
     ],
     story: [
-      `Founded with the goal of simplifying the architectural and construction process, San Planners & Designers has grown into a leading agency known for its innovative solutions and client-centered approach. Over the years, we’ve worked with a wide range of clients, from individuals to businesses, offering customized services to meet their specific needs. Our team of professionals brings together expertise from different disciplines, making us a one-stop solution for all your planning and design needs.`,
+      `Founded with the goal of simplifying the architectural and construction process, SAN Planners & Designers has grown into a leading agency known for its innovative solutions and client-centered approach. Over the years, we’ve worked with a wide range of clients, from individuals to businesses, offering customized services to meet their specific needs. Our team of professionals brings together expertise from different disciplines, making us a one-stop solution for all your planning and design needs.`,
       `From the moment we started, our focus has been on providing top-tier services that ensure client satisfaction. With years of experience under our belt, we've refined our processes and adapted to modern technologies, always staying ahead of the curve in the architectural world. Our portfolio showcases our ability to handle diverse and complex projects while maintaining high standards.`
     ],
     whyChoose: {
-      desc: `At San Planners & Designers, we believe in creating value through quality and innovation. Here’s why we stand out:`,
+      desc: `At SAN Planners & Designers, we believe in creating value through quality and innovation. Here’s why we stand out:`,
       features: [
         {
           title: "Expertise Across Categories:",
@@ -77,7 +77,7 @@ const About = () => {
       desc: `Our clients’ satisfaction is our top priority. Here’s what some of them have to say about working with us:`,
       feedback: [
         {
-          desc: "San Planners & Designers transformed my ideas into a practical and beautiful design. Their professionalism and attention to detail were impressive.",
+          desc: "SAN Planners & Designers transformed my ideas into a practical and beautiful design. Their professionalism and attention to detail were impressive.",
           name: "John Doe",
           project: "Residential Project Client",
           img: ResidentialImg
@@ -90,7 +90,7 @@ const About = () => {
         }
       ]
     },
-    join: `At San Planners & Designers, we’re not just about delivering a service; we’re about creating an experience that lasts. Partner with us today and see how we can help bring your vision to life. Our team is ready to assist you in making your project a success from start to finish.`
+    join: `At SAN Planners & Designers, we’re not just about delivering a service; we’re about creating an experience that lasts. Partner with us today and see how we can help bring your vision to life. Our team is ready to assist you in making your project a success from start to finish.`
   }
 
   return (
@@ -98,7 +98,7 @@ const About = () => {
       <div className='about-sections'>
         <h2 className="text-primary text-center fw-bolder fs-1 my-3">About Us</h2>
         <div className='d-flex flex-wrap gap-3 justify-content-center align-items-top'>
-          <img className='rounded col-11 col-md-10' src={Logo} alt='san planners logo' style={{maxWidth: '500px', objectFit: 'contain'}} />
+          <img className='rounded col-11 col-md-10' src={Logo} alt='SAN planners logo' style={{maxWidth: '500px', objectFit: 'contain'}} />
           <div className='col-11 col-md-10 col-lg-7 col-xl-5'>
             <p className='fs-5' style={{textAlign: 'justify'}}>{Content.about[0]}</p>
             <p className='fs-5' style={{textAlign: 'justify'}}>{Content.about[1]}</p>

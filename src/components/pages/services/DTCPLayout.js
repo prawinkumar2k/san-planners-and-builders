@@ -5,7 +5,7 @@ const DTCP = () => {
     
     const dtcpLayouts = {
         title: "DTCP Layouts & Approvals",
-        desc: "San Planners & Designers ensure that your residential and industrial layouts comply with DTCP (Directorate of Town and Country Planning) regulations, ensuring access to roads, proper subdivision, and the necessary amenities for a well-planned environment. We handle every step of the approval process to make it easy for you. Our experienced team is well-versed in local regulations and can help you avoid common pitfalls in the layout approval process.",
+        desc: "SAN Planners & Designers ensure that your residential and industrial layouts comply with DTCP (Directorate of Town and Country Planning) regulations, ensuring access to roads, proper subdivision, and the necessary amenities for a well-planned environment. We handle every step of the approval process to make it easy for you. Our experienced team is well-versed in local regulations and can help you avoid common pitfalls in the layout approval process.",
         features: [
             "Residential & Industrial DTCP Layout Approval: Comprehensive services for both residential and industrial developments.",
             "Road Width Guidelines and Hierarchy: Expert advice on road widths and layouts based on DTCP standards.",

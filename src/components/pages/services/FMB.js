@@ -5,7 +5,7 @@ const FMB = () => {
     
     const fmbDetailedServices = {
         title: "FMB Services",
-        desc: "San Planners & Designers offer precise and reliable FMB (Field Measurement Book) services that document land details, ensuring accurate records for legal, civil, and construction processes. We prioritize accuracy and attention to detail to provide you with the best documentation for your project.",
+        desc: "SAN Planners & Designers offer precise and reliable FMB (Field Measurement Book) services that document land details, ensuring accurate records for legal, civil, and construction processes. We prioritize accuracy and attention to detail to provide you with the best documentation for your project.",
         features: [
             "Land Subdivision Services: Expert assistance with subdividing land for various uses.",
             "Surveying & Mapping: Comprehensive surveying services to capture all land features.",

@@ -1,7 +1,9 @@
 import React from 'react'
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Projects = () => {
+
+  const navPage = useNavigate()
 
 
   const projectCategories = [
@@ -52,7 +54,7 @@ const Projects = () => {
         {
           projectCategories.map((project, i)=>{
             return(
-              <div className='about-offers-card p-5 col-11 col-md-10 col-lg-4 col-xl-3' key={i}>
+              <div className='about-offers-card p-5 col-11 col-md-10 col-lg-4 col-xl-3' key={i} role='button' onClick={()=>navPage(project.path)}>
                   <div className='d-flex justify-content-center align-items-center'>
                       <span className='about-offers-card-icon d-flex justify-content-center align-items-center'>
                           <span className="material-symbols-outlined fs-1 text-primary">
