@@ -14,7 +14,7 @@ import About from './components/pages/About';
 import Projects from './components/pages/Projects';
 import Contact from './components/pages/Contact';
 import NotFound from './components/pages/NotFound';
-import Footer from './components/blocks/Footer';
+import Footer from './components/blocks/Footer copy';
 import Careers from './components/pages/Careers';
 import HeaderAccordion from './components/blocks/CustomAccordion'
 
@@ -128,7 +128,7 @@ function App() {
 
       <Footer/>
 
-      <div className='header-translation p-2 rounded-start position-fixed bottom-0 end-0 bg-light' style={{zIndex: '1001'}}>
+      <div className='header-translation p-2 rounded-start position-fixed bottom-0 end-0 bg-light opacity-80' style={{zIndex: '1002'}}>
             <h5>Translate page/ மொழிபெயர்க்க?</h5>
             <button className={`btn fw-bold ${ln==='en'?'btn-dark':'btn-outline-dark'}`} onClick={()=>changeLanguage('en')}><i className='bi bi-translate'></i> English</button>
             <button className={`btn fw-bold ${ln==='tn'?'btn-dark':'btn-outline-dark'}`} onClick={()=>changeLanguage('tn')}><i className='bi bi-translate'></i> தமிழ்</button>

@@ -85,18 +85,20 @@ const ProjectsBlock = () => {
         {
             projectCategories.map((project, i)=>{
                 return(
-                    <div className='projects-galler-card m-3' key={i} role='button' onClick={()=>navPage(project.path)}>
-                        <div className='layer-a'></div>
-                        <div className='layer-b'></div>
-                        <div className='layer-c'>
-                            <div className='layer-c-outer w-100 h-100'>
-                                <img className='w-100 h-100 layer-c-img' src={project.img} alt={project.title} />
-                                <div className='layer-c-inner text-end p-2 w-100'>
-                                    <h3 className='fw-bolder me-2'>{project.title}</h3>
-                                    <p className='text-light' style={{textAlign: 'justify'}}>{project.description}</p>
-                                </div>   
+                    <div className='m-3'>
+                        <div className='projects-galler-card' key={i} role='button' onClick={()=>navPage(project.path)}>
+                            <div className='layer-a'></div>
+                            <div className='layer-b'></div>
+                            <div className='layer-c'>
+                                <div className='layer-c-outer w-100 h-100'>
+                                    <img className='w-100 h-100 layer-c-img' src={project.img} alt={project.title} />
+                                    <div className='layer-c-inner text-end p-2 w-100'>
+                                        <p className='text-light' style={{textAlign: 'justify'}}>{project.description}</p>
+                                    </div>   
+                                </div>
                             </div>
                         </div>
+                        <h3 className='fw-bolder'>{project.title}</h3>
                     </div>
                 )
             })

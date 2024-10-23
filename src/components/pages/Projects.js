@@ -35,10 +35,10 @@ const Projects = () => {
       title: "2D Design",
       description: "High-quality 2D models and visualizations that bring design concepts to life, allowing clients to envision the final outcome.",
       icon: `2d`,
-      path: '/project-3d'
+      path: '/project-2d'
     },
     {
-      title: "FMD",
+      title: "FMB",
       description: "Precise and official land measurement records to support legal, regulatory, and planning processes.",
       icon: `article`,
       path: '/project-fmb'

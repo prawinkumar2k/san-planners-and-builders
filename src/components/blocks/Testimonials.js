@@ -2,8 +2,11 @@ import React from 'react'
 import JohnImg from '../../assets/john.jpg'
 import MichaelImg from '../../assets/michael.jpg'
 import EmilyImg from '../../assets/emily.jpg'
+import { useNavigate } from 'react-router-dom'
 
 const Testimonials = () => {
+
+  const navPage = useNavigate()
 
     const testimonial = [
         {
@@ -68,6 +71,10 @@ const Testimonials = () => {
                     )
                 })
             }
+        </div>
+        <div className='d-flex justify-content-center'>
+          
+        <button className='btn btn-primary fs-5 px-5 rounded-pill mb-5' onClick={()=>navPage('/projects')}>View Projects</button>
         </div>
     </div>
   )
