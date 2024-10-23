@@ -188,7 +188,7 @@ function App() {
           </div>
       </div>
 
-      <div className='bg-light rounded-circle whatsapp-container me-3 d-flex justify-content-center align-items-center' onClick={()=>window.open('https://wa.me/+917305469679','_blank')}>
+      <div className='bg-light rounded-circle whatsapp-container me-3' onClick={()=>window.open('https://wa.me/+917305469679','_blank')}>
         <i className='bi bi-whatsapp fs-1 text-success mx-2'></i>
       </div>
 

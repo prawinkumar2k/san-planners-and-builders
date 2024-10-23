@@ -183,16 +183,15 @@
   position: relative;
   background: linear-gradient(90deg, #152d56 0%, #349bfd 100%);
   border-radius: 4px 30% 4px 30% !important;
-  height: 350px;
-  width: 350px;
+  aspect-ratio: 1/1;
+  box-sizing: border-box;
 }
 .home-about-container-inner{
   border-radius: 30%;
   box-shadow: 0 0 30px #87fbff;
 }
 .home-about-img{
-  width: 200px;
-  height: 250px;
+  width: 60%;
   object-fit: cover;
   object-position: top;
   position: absolute;
@@ -551,12 +550,23 @@
 }
 .whatsapp-container{
   position: fixed;
-  top: 85vh;
+  top: 80vh;
   right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   filter: drop-shadow(0 0 4px #0d1733);
   aspect-ratio: 1/1;
   width: 70px;
   cursor: pointer;
+  animation: wtblink 2s infinite;
+  transition: 800 ease-in-out;
+}
+
+@keyframes wtblink {
+  50%{
+    opacity: 0;
+  }
 }
 
 .carousel-btn{
@@ -573,14 +583,13 @@
 
 .projects-galler-card{
   position: relative;
-  width: 320px;
   height: 245px;
 }
 
 .layer-a, .layer-b, .layer-c{
   position: absolute;
-  width: 300px;
-  height: calc(300px * 0.75);
+  width: 90%;
+  height: calc(90% * 0.75);
   border-radius: 12px;
 }
 
@@ -633,6 +642,9 @@
   filter: brightness(60%);
 }
 
+.footer-logo{
+  filter: drop-shadow(0 0 2px #ffffff);
+}
 
 @media (max-width: 347px) {
   .service-card-img-layer3{
@@ -664,6 +676,24 @@
     border-radius: 35px 0 35px 0;
     width: 101px;
     height: 96px;
+  }
+}
+
+@media (max-width: 400px){
+  .home-about-container{
+    width: 85%;
+  }
+  .projects-galler-card{
+    width: 95%;
+  }
+}
+
+@media (min-width: 400px){
+  .home-about-container{
+    width: 350px;
+  }
+  .projects-galler-card{
+    width: 320px;
   }
 }
 
