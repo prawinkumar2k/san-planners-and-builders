@@ -14,7 +14,7 @@ import About from './components/pages/About';
 import Projects from './components/pages/Projects';
 import Contact from './components/pages/Contact';
 import NotFound from './components/pages/NotFound';
-import Footer from './components/blocks/Footer copy';
+import Footer from './components/blocks/OldFooter';
 import Careers from './components/pages/Careers';
 import HeaderAccordion from './components/blocks/CustomAccordion'
 
