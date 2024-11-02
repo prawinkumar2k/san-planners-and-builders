@@ -60,7 +60,8 @@ const Careers = () => {
     <div className='my-3'>
       <h2 className='text-primary fs-1 fw-bolder mt-5 text-center'>Internship Opportunities at SAN Planners & Designers</h2>
       <p className='fs-5 col-11 col-md-10 col-lg-8 col-xl-6 mx-auto' style={{textAlign: 'justify'}}>At SAN Planners & Designers, our areas of expertise include innovative design solutions in</p>
-      <div className='d-flex flex-wrap gap-3 justify-content-evenly align-items-center my-5'>
+      <div className='d-flex flex-wrap gap-3 justify-content-evenly align-items-center my-2'>
+        <img className='col-10 col-md-7 col-lg-5 col-xl-4 m-5 career-img' src={jobIllus} alt='Interviewing Illustration' />
         <div className='col-11 col-md-10 col-lg-5 col-xl-4'>
           {
             jobs.map((job, i)=>{
@@ -76,7 +77,6 @@ const Careers = () => {
             })
           }
         </div>
-        <img className='col-10 col-md-7 col-lg-5 col-xl-4 m-5 career-img' src={jobIllus} alt='Interviewing Illustration' />
       </div>
 
 

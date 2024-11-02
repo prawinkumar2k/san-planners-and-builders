@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import ContainerImg from '../../assets/landing-removebg-large.png'
 // import ContainerImg from '../../assets/house model bg.png'
@@ -6,13 +6,13 @@ import ServiceBlock from '../blocks/ServiceBlock'
 import Testimonials from '../blocks/Testimonials'
 import History from '../blocks/History'
 import { useNavigate } from 'react-router-dom'
-import ProjectsBlock from '../blocks/ProjectsBlock'
 
 const Home = () => {
 
     const { t } = useTranslation()
 
     const navPage = useNavigate()
+
 
   return (
     <div>

@@ -1,4 +1,4 @@
-import { Route, Routes, useNavigate } from 'react-router-dom';
+import { Route, Routes, useNavigate, useLocation } from 'react-router-dom';
 import i18n from './i18n';
 import { useState, useEffect, useContext } from 'react';
 import Header from './components/blocks/Headercopy copy';
@@ -83,9 +83,23 @@ function App() {
   },[])
 
 
+  const location = useLocation();
+
+  useEffect(() => {
+    const containerElement = document.getElementById("app-container")
+
+
+    if(containerElement){
+      containerElement.scrollIntoView()
+    }
+  }, [location.pathname]);
+
+
+
+
 
   return (
-    <div className='container-fluid p-0 bg-white position-relative app-container'>
+    <div className='container-fluid p-0 bg-white position-relative app-container' id='app-container'>
       <div className='position-sticky top-0 w-100' style={{zIndex: '1004'}}>
         <Header ln={ln} changeLanguage={changeLanguage} setMountAccordion={setMountAccordion} />
       </div>
@@ -188,7 +202,7 @@ function App() {
           </div>
       </div>
 
-      <div className='bg-light rounded-circle whatsapp-container me-3' onClick={()=>window.open('https://wa.me/+917305469679','_blank')}>
+      <div className='bg-light rounded-circle whatsapp-container me-3' onClick={()=>window.open(`https://wa.me/917305469679?text=Hello%20SAN%20Planners%20%26%20Designers%20team!%20I%E2%80%99m%20interested%20in%20learning%20more%20about%20your%20services.%20Could%20you%20please%20provide%20me%20with%20more%20details%3F%20Thank%20you!`,'_blank')}>
         <i className='bi bi-whatsapp fs-1 text-success mx-2'></i>
       </div>
 

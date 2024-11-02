@@ -1,5 +1,5 @@
 import React from 'react'
-import DImg from '../../../assets/estimation.jpg'
+import DImg from '../../../assets/docs.jpg'
 
 const Documentation = () => {
     

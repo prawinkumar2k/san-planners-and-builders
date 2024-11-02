@@ -25,7 +25,7 @@ const Design2D = () => {
                 <img className='service-img' src={DImg} alt='DTCP Layouts' />
                 <div className='col-11 col-md-10 col-lg-8 col-xl-6'>
                     <p className='fs-5' style={{textAlign: 'justify'}}>{design2D.desc}</p>
-                    <ul className='text-start fs-5' style={{width: 'fit-content'}}>
+                    <ul className='text-start fs-5'>
                         {design2D.features.map((feature, i)=>{
                             return(
                                 <li key={i}>{feature}</li>

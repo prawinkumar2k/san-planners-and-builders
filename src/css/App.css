@@ -1,3 +1,22 @@
+/* Start of Header Logo */
+
+.logo-container{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-icon{
+  max-height: 80px;
+}
+.logo-text{
+  max-height: 70px;
+}
+
+/* End of Header Logo */
+
+
+
+
 /* Hide all submenus by default */
 .submenu {
   display: none;
@@ -101,7 +120,7 @@
 } */
 
 .accordion-items{
-  font-weight: 600;
+  font-weight: 500;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -111,9 +130,29 @@
   box-sizing: border-box;
   /* border: 1px solid #658aca; */
   /* color: #152d56; */
-  background: #bde4ff;
-  color: #152d56;
+
 }
+
+.accordion-items-parent{
+  background: #f0f9ff;
+  color: #072e4a;
+}
+
+.accordion-items-child{
+  background: #b9e5fe;
+  color: #072e4a;
+}
+
+.accordion-items-grandchild{
+  background: #0168a3;
+  color: #f0f9ff;
+}
+
+.accordion-items-grandchild-child{
+  background: #f0f0f0;
+  color: #072e4a;
+}
+
 /* End of Custom Accordion */
 
 
@@ -396,6 +435,7 @@
   height: 400px;
   aspect-ratio: 1/1;
   object-fit: cover;
+  max-width: 100%;
 }
 
 
@@ -487,7 +527,7 @@
   position: fixed;
   width: 100vw;
   height: 100vh;
-  top: 115px;
+  top: 95px;
   left: 0;
   z-index: 1003;
   box-sizing: border-box;
@@ -495,7 +535,7 @@
   backdrop-filter: blur(1px);
 }
 .h-trend-menulist-categories>div{
-  margin-top: -50px;
+  margin-top: -45px;
   width: fit-content;
   height: fit-content;
   border-radius: 26px;
@@ -653,6 +693,13 @@
   background: #ffffff;
 }
 
+
+@media (max-width: 285px){
+  .logo-text{
+    display: none;
+  }
+}
+
 @media (max-width: 347px) {
   .service-card-img-layer3{
     -webkit-mask-image: url('../assets/SAN\ Planners\ -\ Service\ card\ mask\ 300.png') !important;
@@ -704,7 +751,7 @@
   }
 }
 
-@media (max-width: 1050px){
+@media (max-width: 1100px){
   .header-translation{
     display: none !important;
   }
@@ -757,7 +804,7 @@
   }
 }
 
-@media (min-width: 1050px){
+@media (min-width: 1100px){
   .header-translation{
     display: flex !important;
     align-items: center;

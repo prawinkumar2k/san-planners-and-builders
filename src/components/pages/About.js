@@ -93,6 +93,8 @@ const About = () => {
     join: `At SAN Planners & Designers, we’re not just about delivering a service; we’re about creating an experience that lasts. Partner with us today and see how we can help bring your vision to life. Our team is ready to assist you in making your project a success from start to finish.`
   }
 
+
+
   return (
     <div>
       <div className='about-sections'>

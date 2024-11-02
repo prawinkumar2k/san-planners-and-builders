@@ -29,7 +29,6 @@ const CustomAccordion = (props) => {
                 { title: 'Online Blueprint', path: '/blueprint-approvals' },
                 { title: 'Building & Industry Layout', path: '/blueprint-approvals' },
               ],
-              path: '/blueprint-approvals'
             },
             {
               title: 'DTCP Layouts & Approvals',
@@ -37,7 +36,6 @@ const CustomAccordion = (props) => {
                 { title: 'DTCP Layout Plan Approval', path: '/dtcp-layout' },
                 { title: 'DTCP Unapproved Layout Plan Approval', path: '/dtcp-layout' },
               ],
-              path: "/dtcp-layout"
             },
             {
               title: 'Designs',
@@ -50,7 +48,6 @@ const CustomAccordion = (props) => {
                     { title: 'Interior', path: '/design-3d' },
                     { title: 'Exterior', path: '/design-3d' },
                   ],
-                  path: "/design-3d"
                 },
                 {
                   title: '2D Design',
@@ -58,13 +55,11 @@ const CustomAccordion = (props) => {
                     { title: 'Vastu Plan', path: '/design-2d' },
                     { title: 'Plumbing and Electrical Design', path: '/design-2d' },
                   ],
-                  path: "/design-2d"
                 },
               ],
             },
             {
               title: 'Structural Design',
-              path: "/structural-design",
               subMenu: [
                 { title: 'Residential/ Commercial Structures', path: '/structural-design' },
                 { title: 'Industrial/ Steel Structures', path: '/structural-design' },
@@ -79,7 +74,6 @@ const CustomAccordion = (props) => {
                 { title: 'Construction Consulting', path: '/construction' },
                 { title: 'Consultations', path: '/construction' },
               ],
-              path: "/construction"
             },
             {
               title: 'Estimating & Costing',
@@ -87,7 +81,6 @@ const CustomAccordion = (props) => {
                 { title: 'Building Valuation', path: '/estimation' },
                 { title: 'Bank Estimations', path: '/estimation' },
               ],
-              path: "/estimation"
             },
             {
               title: 'Document',
@@ -97,7 +90,6 @@ const CustomAccordion = (props) => {
                 { title: 'SRO Deed Copy', path: '/documentation' },
                 { title: 'Non-Encumbrance Certificate (NEC)', path: '/documentation' },
               ],
-              path: "/documentation"
             },
             {
               title: 'FMB',
@@ -109,7 +101,6 @@ const CustomAccordion = (props) => {
                 { title: 'Surveyor Map - FMB (Field Measurement Book)', path: '/fmb' },
                 { title: 'Survey Plan', path: '/fmb' },
               ],
-              path: "/fmb"
             },
           ],
           icon: 'linked_services',
@@ -124,6 +115,32 @@ const CustomAccordion = (props) => {
           title: 'Projects',
           path: '/projects',
           icon: 'view_comfy_alt',
+          subMenu: [
+            {
+              title: 'Blueprint',
+              path: '/project-blueprint'
+            },
+            {
+              title: 'DTCP',
+              path: '/project-dtcp'
+            },
+            {
+              title: 'Interior Designing',
+              path: '/project-interior'
+            },
+            {
+              title: 'Exterior Designing',
+              path: '/project-exterior'
+            },
+            {
+              title: '2D Design',
+              path: '/project-2d'
+            },
+            {
+              title: 'FMB',
+              path: '/project-fmb'
+            }
+          ]
         },
         {
           title: 'Internship',
@@ -153,22 +170,30 @@ const CustomAccordion = (props) => {
                 return menuIndex
             }
         })
-        if(menuItems[menuIndex].path!=='/services'){
+        if(menuItems[menuIndex].path!=='/services'&&menuItems[menuIndex].path!=='/projects'){
             navigatePage(menuItems[menuIndex].path)
             props.closeFunc()
         }
     }
 
-    const handleSubMenuExpansion = (submenuIndex) =>{
+    const handleSubMenuExpansion = (menu, submenuIndex) =>{
+      console.log('calledd',menu, submenuIndex)
+
+      if(menu.subMenu[submenuIndex].path){
+        navigatePage(menu.subMenu[submenuIndex].path)
+        props.closeFunc()
+      }
+      else{
         setExpandedSubMenu(prev=>{
-            const prevValue = prev
-            if(submenuIndex===prevValue){
-                return null
-            }
-            else{
-                return submenuIndex
-            }
+          const prevValue = prev
+          if(submenuIndex===prevValue){
+              return null
+          }
+          else{
+              return submenuIndex
+          }
         })
+      }
     }
 
     const handleChildSubMenuExpansion = (subsubmenuIndex) =>{
@@ -208,7 +233,7 @@ const CustomAccordion = (props) => {
             menuItems.map((menu, menuIndex)=>{
                 return(
                     <div key={menuIndex}>
-                        <div className='accordion-items rounded' onClick={()=>handleMenuExpansion(menuIndex)}>
+                        <div className='accordion-items accordion-items-parent rounded' onClick={()=>handleMenuExpansion(menuIndex)}>
                             <div className='d-flex align-items-center gap-3'>
                                 <span className="bg-light rounded-circle p-2 material-symbols-outlined fs-1">{menu.icon}</span>
                                 {menu.title}
@@ -219,7 +244,7 @@ const CustomAccordion = (props) => {
                             (ExpandedMenu===menuIndex&&menu.subMenu)&&menu.subMenu.map((submenu, submenuIndex)=>{
                                 return(
                                     <div className='ms-4' key={submenuIndex}>
-                                        <div className='rounded accordion-items' onClick={()=>handleSubMenuExpansion(submenuIndex)}>
+                                        <div className='rounded accordion-items accordion-items-child' onClick={()=>handleSubMenuExpansion(menu, submenuIndex)}>
                                             {submenu.title}
                                             {submenu.subMenu&&<span className="material-symbols-outlined ms-auto">{ExpandedSubMenu===submenuIndex?'arrow_drop_up':'arrow_drop_down'}</span>}
                                         </div>
@@ -227,14 +252,14 @@ const CustomAccordion = (props) => {
                                             (ExpandedSubMenu===submenuIndex&&submenu.subMenu)&&submenu.subMenu.map((subsubmenu, subsubmenuIndex)=>{
                                                 return(
                                                     <div className='ms-4' key={subsubmenuIndex}>
-                                                        <div className='rounded accordion-items' onClick={()=>handleChildSubMenuExpansion(subsubmenuIndex)}>
+                                                        <div className='rounded accordion-items accordion-items-grandchild' onClick={()=>handleChildSubMenuExpansion(subsubmenuIndex)}>
                                                             <span onClick={()=>{subsubmenu.path&&handlePageNavigation(subsubmenu.path)}}>{subsubmenu.title}</span>
                                                             {subsubmenu.subMenu&&<span className="material-symbols-outlined ms-auto">{ExpandedChildSubMenu===subsubmenuIndex?'arrow_drop_up':'arrow_drop_down'}</span>}
                                                         </div>
                                                         {
                                                             (ExpandedChildSubMenu===subsubmenuIndex&&subsubmenu.subMenu)&&subsubmenu.subMenu.map((childsubsubmenu, childsubsubmenuIndex)=>{
                                                                 return(
-                                                                    <div className='ms-4 rounded accordion-items' key={childsubsubmenuIndex}>
+                                                                    <div className='ms-4 rounded accordion-items accordion-items-grandchild-child' key={childsubsubmenuIndex}>
                                                                         <span onClick={()=>{childsubsubmenu.path&&handlePageNavigation(childsubsubmenu.path)}}>{childsubsubmenu.title}</span>
                                                                         {childsubsubmenu.subMenu&&<span className="material-symbols-outlined ms-auto">arrow_drop_down</span>}
                                                                     </div>

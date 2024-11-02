@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import Logo from '../../assets/SAN Planners Logo new.png'
+import LogoIcon from '../../assets/SAN Planners Icon new.png'
+import LogoText from '../../assets/SAN Planners Logo text new.png'
 import { useNavigate } from 'react-router-dom'
 
 const Header = (props) => {
@@ -313,8 +314,9 @@ const Header = (props) => {
   return (
     <nav className="p-2 navbar navbar-expand-lg bg-body-tertiary d-flex justify-content-between align-items-center">
         <div className='header-side-blocks'>
-            <div className='text-center' style={{width: 'fit-content'}} onClick={()=>navPage('/')}>
-                <img src={Logo} alt='SAN' style={{height: '100px'}} role='button' />
+            <div className='text-center logo-container' style={{width: 'fit-content'}} onClick={()=>navPage('/')}>
+                <img className='logo-icon' src={LogoIcon} alt='SAN Icon' role='button' />
+                <img className='logo-text' src={LogoText} alt='SAN Logo' role='button' />
             </div>
         </div>
 
