@@ -755,14 +755,14 @@
   .header-translation{
     display: none !important;
   }
+  .h-trend-menulist{
+    display: none !important;
+  }
   .header-cta{
     display: none !important;
   }
   .header-ham{
     display: inline !important;
-  }
-  .h-trend-menulist{
-    display: none !important;
   }
   .header-menu-list{
     display: none !important;
@@ -804,22 +804,22 @@
   }
 }
 
-@media (min-width: 1100px){
+@media (min-width: 1101px){
   .header-translation{
     display: flex !important;
     align-items: center;
     gap: 10px;
+  }
+  .h-trend-menulist{
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
   .header-cta{
     display: inline !important;
   }
   .header-ham{
     display: none !important;
-  }
-  .h-trend-menulist{
-    display: flex;
-    justify-content: center;
-    align-items: center;
   }
   .header-menu-list{
     display: flex !important;
