@@ -10,25 +10,25 @@ const Testimonials = () => {
 
     const testimonial = [
         {
-          name: "John Doe",
+          name: "Karthick R",
           title: "Exceptional Service!",
           desc: "SAN have exceeded our expectations with their creativity and attention to detail.",
           rating: 5,
-          img: JohnImg
+          img: `https://ui-avatars.com/api/?name=Karthick+R&background=36BCFA&color=072e4a`
         },
         {
-          name: "Emily Smith",
+          name: "Kiruthika M",
           title: "Highly Professional",
           desc: "The team handled every aspect with care, and we're very satisfied with the results.",
           rating: 4,
-          img: EmilyImg
+          img: `https://ui-avatars.com/api/?name=Kiruthika+M&background=36BCFA&color=072e4a`
         },
         {
-          name: "Michael Lee",
+          name: "Praveen R",
           title: "Creative & Reliable",
           desc: "Their innovative designs brought our vision to life. Highly recommended!",
           rating: 5,
-          img: MichaelImg
+          img: `https://ui-avatars.com/api/?name=Praveen+R&background=36BCFA&color=072e4a`
         }
     ];
       

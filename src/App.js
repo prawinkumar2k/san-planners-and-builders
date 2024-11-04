@@ -92,6 +92,7 @@ function App() {
     if(containerElement){
       containerElement.scrollIntoView()
     }
+
   }, [location.pathname]);
 
 

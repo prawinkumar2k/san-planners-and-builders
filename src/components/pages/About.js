@@ -78,13 +78,13 @@ const About = () => {
       feedback: [
         {
           desc: "SAN Planners & Designers transformed my ideas into a practical and beautiful design. Their professionalism and attention to detail were impressive.",
-          name: "John Doe",
+          name: "Karthick R",
           project: "Residential Project Client",
           img: ResidentialImg
         },
         {
           desc: "They made the whole process easy, from blueprint approvals to final design. I couldn’t have asked for a better experience.",
-          name: "Jane Smith",
+          name: "Kiruthika M",
           project: "Commercial Project Client",
           img: CommercialImg
         }
