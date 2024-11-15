@@ -20,6 +20,11 @@ const CustomAccordion = (props) => {
           icon: 'home',
         },
         {
+          title: 'About Us',
+          path: '/about',
+          icon: 'source_environment',
+        },
+        {
           title: 'Services',
           subMenu: [
             {
@@ -107,11 +112,6 @@ const CustomAccordion = (props) => {
           path: '/services'
         },
         {
-          title: 'About Us',
-          path: '/about',
-          icon: 'source_environment',
-        },
-        {
           title: 'Projects',
           path: '/projects',
           icon: 'view_comfy_alt',
@@ -143,6 +143,45 @@ const CustomAccordion = (props) => {
           ]
         },
         {
+          title: 'Service Zones',
+          subMenu: [
+            {
+              title: 'Corporation (1)',
+              path: '/service-zones',
+            },
+            {
+              title: 'Municipality (3+)',
+              path: '/service-zones',
+            },
+            {
+              title: 'DTCP - District Offices (5+)',
+              path: '/service-zones',
+            },
+            {
+              title: 'Taluka (7+)',
+              path: '/service-zones',
+            },
+            {
+              title: 'Union Offices (6+)',
+              path: '/service-zones',
+            },
+            {
+              title: 'Sub-Registrar Office (14+)',
+              path: '/service-zones',
+            },
+            {
+              title: 'Town Panchayat (14+)',
+              path: '/service-zones',
+            },
+            {
+              title: 'Villages (143+)',
+              path: '/service-zones',
+            }
+          ],
+          icon: 'activity_zone',
+          path: '/service-zones'
+        },
+        {
           title: 'Internship',
           path: '/internship',
           icon: 'work',
@@ -170,7 +209,7 @@ const CustomAccordion = (props) => {
                 return menuIndex
             }
         })
-        if(menuItems[menuIndex].path!=='/services'&&menuItems[menuIndex].path!=='/projects'){
+        if(menuItems[menuIndex].path!=='/services'&&menuItems[menuIndex].path!=='/projects'&&menuItems[menuIndex].path!=='/service-zones'){
             navigatePage(menuItems[menuIndex].path)
             props.closeFunc()
         }
