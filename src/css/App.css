@@ -805,9 +805,7 @@
   .h-trend-menulist{
     display: none !important;
   }
-  .header-cta{
-    display: none !important;
-  }
+
   .header-ham{
     display: inline !important;
   }
@@ -845,13 +843,19 @@
   
 }
 
-@media (max-width: 1199px){
+@media (max-width: 1349px){
+  .h-trend-menulist{
+    display: none !important;
+  }
+  .header-cta{
+    display: none !important;
+  }
   .landing-footer-container{
     padding-top: 100px !important;
   }
 }
 
-@media (min-width: 1101px){
+@media (min-width: 1349px){
   .header-translation{
     display: flex !important;
     align-items: center;
