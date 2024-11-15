@@ -183,7 +183,8 @@ const Header = (props) => {
             title: 'Villages (143+)',
             path: '/service-zones',
           }
-        ]
+        ],
+        path: '/service-zones'
       },
       {
         title: 'Internship',
