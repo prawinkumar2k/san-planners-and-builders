@@ -149,6 +149,43 @@ const Header = (props) => {
         ]
       },
       {
+        title: 'Service Zones',
+        subMenu: [
+          {
+            title: 'Corporation (1)',
+            path: '/service-zones',
+          },
+          {
+            title: 'Municipality (3+)',
+            path: '/service-zones',
+          },
+          {
+            title: 'DTCP - District Offices (5+)',
+            path: '/service-zones',
+          },
+          {
+            title: 'Taluka (7+)',
+            path: '/service-zones',
+          },
+          {
+            title: 'Union Offices (6+)',
+            path: '/service-zones',
+          },
+          {
+            title: 'Sub-Registrar Office (14+)',
+            path: '/service-zones',
+          },
+          {
+            title: 'Town Panchayat (14+)',
+            path: '/service-zones',
+          },
+          {
+            title: 'Villages (143+)',
+            path: '/service-zones',
+          }
+        ]
+      },
+      {
         title: 'Internship',
         path: '/internship',
         icon: 'work',

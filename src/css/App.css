@@ -174,6 +174,7 @@
   font-weight: 450;
 }
 .landing-btn:hover{
+  transition: all 1s;
   background: #36bcfa;
   filter: drop-shadow(0 0 4px #152d56) !important;
 }
@@ -184,6 +185,7 @@
   background: #edf8ff;
 }
 .landing-icons:hover{
+  transition: all 1s;
   background: #36bcfa;
   filter: drop-shadow(0 0 4px #152d56) !important;
   transform: scale(110%);
@@ -693,6 +695,33 @@
 }
 
 
+
+
+.lists-container{
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: top;
+
+}
+
+.list-container{
+  width: max-content;
+  height: max-content;
+  margin: 20px;
+}
+
+.list-container > h3{
+  font-weight: 600;
+  color: #1C4D98;
+}
+
+.list-container > ul{
+  font-size: 18px;
+}
+
+
 @media (max-width: 285px){
   .logo-text{
     display: none;
@@ -747,6 +776,25 @@
   }
   .projects-galler-card{
     width: 320px;
+  }
+}
+
+@media (max-width: 600px){
+  .lists-container-block{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center !important;
+  }
+}
+
+@media (min-width: 600px){
+  .lists-container{
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: top;
+  
   }
 }
 

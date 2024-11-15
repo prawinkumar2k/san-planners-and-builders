@@ -37,6 +37,7 @@ import FMBProjects from './components/pages/projects/Fmb';
 import { Dcontext } from './context/DataContext';
 import Design from './components/pages/services/Design';
 import Carousel from './components/blocks/Carousel';
+import ServiceZones from './components/ServiceZones';
 
 function App() {
 
@@ -108,6 +109,7 @@ function App() {
       <Routes>
         <Route path='/' element={<Home/>} />
         <Route path='/services' element={<Services/>} />
+        <Route path='/service-zones' element={<ServiceZones/>} />
         <Route path='/about' element={<About/>} />
         <Route path='/projects' element={<Projects/>} />
         <Route path='/contact' element={<Contact/>} />
