@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { useTranslation } from 'react-i18next'
 import ContainerImg from '../../assets/landing-removebg-large.png'
 // import ContainerImg from '../../assets/house model bg.png'
 import ServiceBlock from '../blocks/ServiceBlock'
-import Testimonials from '../blocks/Testimonials'
+import Testimonials from '../blocks/TestimonialsV2'
 import History from '../blocks/History'
 import { useNavigate } from 'react-router-dom'
 

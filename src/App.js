@@ -1,4 +1,4 @@
-import { Route, Routes, useNavigate, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import i18n from './i18n';
 import { useState, useEffect, useContext } from 'react';
 import Header from './components/blocks/Headercopy copy';
@@ -38,10 +38,10 @@ import { Dcontext } from './context/DataContext';
 import Design from './components/pages/services/Design';
 import Carousel from './components/blocks/Carousel';
 import ServiceZones from './components/ServiceZones';
+import TestSlider from './components/blocks/TestimonialsV2';
 
 function App() {
 
-  const navPage = useNavigate()
   const {modalRef, renderImage, closeRenderedImg} = useContext(Dcontext)
 
   const [modelBox, setModelBox] = useState(null)
@@ -127,6 +127,8 @@ function App() {
         <Route path='/estimation' element={<Estimation/>} />
         <Route path='/documentation' element={<Documentation/>} />
         <Route path='/fmb' element={<FMB/>} />
+
+        <Route path='/test' element={<TestSlider/>} />
 
 
         <Route path='/project-blueprint' element={<BlueprintProjects/>} />

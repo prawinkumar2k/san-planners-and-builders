@@ -1,36 +1,17 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import JohnImg from '../../assets/john.jpg'
 import MichaelImg from '../../assets/michael.jpg'
 import EmilyImg from '../../assets/emily.jpg'
 import { useNavigate } from 'react-router-dom'
+import { Dcontext } from '../../context/DataContext'
 
 const Testimonials = () => {
 
+  const {clientFeedback} = useContext(Dcontext)
+  console.log(clientFeedback)
+
   const navPage = useNavigate()
 
-    const testimonial = [
-        {
-          name: "Karthick R",
-          title: "Exceptional Service!",
-          desc: "SAN have exceeded our expectations with their creativity and attention to detail.",
-          rating: 5,
-          img: `https://ui-avatars.com/api/?name=Karthick+R&background=36BCFA&color=072e4a`
-        },
-        {
-          name: "Kiruthika M",
-          title: "Highly Professional",
-          desc: "The team handled every aspect with care, and we're very satisfied with the results.",
-          rating: 4,
-          img: `https://ui-avatars.com/api/?name=Kiruthika+M&background=36BCFA&color=072e4a`
-        },
-        {
-          name: "Praveen R",
-          title: "Creative & Reliable",
-          desc: "Their innovative designs brought our vision to life. Highly recommended!",
-          rating: 5,
-          img: `https://ui-avatars.com/api/?name=Praveen+R&background=36BCFA&color=072e4a`
-        }
-    ];
       
 
   return (
@@ -39,15 +20,16 @@ const Testimonials = () => {
         <p className='text-center fs-4 col-11 col-md-10 col-lg-9 col-xl-8 mx-auto' >At SAN Planners & Designers, our clients’ satisfaction is our top priority. Here’s what they have to say about their experience working with us.</p>
         <div className='my-3 d-flex flex-wrap justify-content-center align-items-center testimonial-card-container'>
             {
-                testimonial.map((data, i)=>{
+                clientFeedback.map((data, i)=>{
                     return(
                             <div className='testimonial-card' key={i}>
                               <div className='testimonial-img-container d-flex justify-content-center align-items-stretch'>
-                                <img className='testimonial-img' src={data.img} alt={data.title}/>
+                                <img className='testimonial-img' src={`https://ui-avatars.com/api/?name=${data.imgname}&background=36BCFA&color=072e4a`} alt={data.title}/>
                               </div>
                               <div className='p-4'>
                                 <div className='d-flex flex-wrap gap-2 align-items-center mb-2'>
                                     <h3 className='text-primary m-0'>{data.name}</h3>
+                                    <h4 className='display-6 fs-5'>{data.project}</h4>
                                     <span className='text-warning fs-4'>
                                     {
                                         (() => {
@@ -65,7 +47,7 @@ const Testimonials = () => {
                                     </span>
 
                                 </div>
-                                <p className='fs-5'>{data.desc}</p>
+                                <p className='fs-5'>{data.message}</p>
                               </div>
                             </div>
                     )

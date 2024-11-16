@@ -432,6 +432,58 @@
 
 
 
+
+/* Start of Testimonial Sliders */
+.slider-container {
+  width: 100%;
+  height: fit-content;
+  overflow: hidden;
+}
+
+.sliders {
+  display: flex;
+  animation: scroll 50s linear infinite;
+}
+
+.testimonials-img {
+  height: 70px;
+  border-radius: 50%;
+  object-fit: contain;
+  border: 1px solid #072e4a;
+}
+
+.testimonials-card {
+  flex: 0 0 300px; 
+  box-shadow: 0 0 8px #99a3aa;
+  border-radius: 26px;
+  margin: 10px;
+  padding: 10px;
+  max-height: 450px;
+}
+
+.testimonials-card p {
+  text-align: justify;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-320px*20));
+  }
+}
+
+/* End of Testimonial Sliders */
+
+
+
+
+
+
+
+
+
 .service-img{
   height: 400px;
   aspect-ratio: 1/1;

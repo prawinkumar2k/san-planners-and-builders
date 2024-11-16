@@ -1,4 +1,5 @@
 import React from 'react'
+import TestimonialsSliders from '../TestimonialsSliders'
 
 const AboutTestimonials = (props) => {
 
@@ -8,7 +9,7 @@ const AboutTestimonials = (props) => {
     <div className='about-sections'>
         <h3 className="text-primary text-center fw-bolder fs-2">What our Client say?</h3>
         <p className='text-center fs-5'>{Content.desc}</p>
-        <div className='d-flex flex-wrap justify-content-center align-items-center'>
+        {/* <div className='d-flex flex-wrap justify-content-center align-items-center'>
         {
             Content.feedback.map((content, i)=>{
             return(
@@ -28,7 +29,8 @@ const AboutTestimonials = (props) => {
             )
             })
         }
-        </div>
+        </div> */}
+        <TestimonialsSliders/>
     </div>
   )
 }
