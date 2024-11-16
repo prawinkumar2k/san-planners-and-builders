@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useEffect} from 'react'
 import Team1 from '../../assets/team1.jpg'
 import Team2 from '../../assets/team2.jpg'
 import { useNavigate } from 'react-router-dom'
@@ -8,14 +8,46 @@ const History = () => {
   const navPage = useNavigate()
 
 
+      useEffect(() => {
+        const handleScroll = () => {
+          const elements = document.querySelectorAll(".home-about-container");
+          const slideImgA = document.getElementById("home-about-img-a")
+          const slideImgB = document.getElementById("home-about-img-b")
+          const windowHeight = window.innerHeight;
+    
+          elements.forEach((element) => {
+            const { top } = element.getBoundingClientRect();
+    
+            // Check if the element is in the viewport
+            if (top < windowHeight){
+              if(!slideImgA.classList.contains("visible")) {
+                slideImgA.classList.add("visible");
+              }
+              if(!slideImgB.classList.contains("visible")) {
+                slideImgB.classList.add("visible");
+              }
+            }
+          });
+        };
+    
+        // Add scroll event listener
+        window.addEventListener("scroll", handleScroll);
+    
+        // Cleanup the event listener
+        return () => {
+          window.removeEventListener("scroll", handleScroll);
+        };
+      }, []);
+
+
   return (
     <div className='pt-5 d-flex flex-wrap gap-5 justify-content-center align-items-center'>
         <div className='home-about-container'>
             <div className='d-flex justify-content-center align-items-center w-100 h-100'>
                 <div className='w-75 h-75 bg-light home-about-container-inner'></div>
             </div>
-            <img className=' home-about-img home-about-img-a' src={Team1} alt='Our Team A' />
-            <img className=' home-about-img home-about-img-b' src={Team2} alt='Our Team B' />
+            <img id="home-about-img-a" className=' home-about-img home-about-img-a' src={Team1} alt='Our Team A' />
+            <img id="home-about-img-b" className=' home-about-img home-about-img-b' src={Team2} alt='Our Team B' />
         </div>
         <div className='col-11 col-md-10 col-lg-6 col-xl-5'>
             <h2 className='fs-1 text-primary my-3' style={{fontWeight: '900'}}>About Us</h2>

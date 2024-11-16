@@ -1,5 +1,4 @@
 import React from "react";
-import "../../css/Test.css";
 import { useNavigate } from "react-router-dom";
 import TestimonialsSlider from './TestimonialsSliders'
 

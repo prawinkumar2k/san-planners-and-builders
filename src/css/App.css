@@ -240,29 +240,7 @@
   border-radius: 4px;
 }
 
-.home-about-img-a{
-  top: 0;
-  left: 0;
-}
-.home-about-img-b{
-  bottom: 0;
-  right: 0;
-}
 
-.home-about-container:hover .home-about-img-a{
-  cursor: pointer;
-  top: -28px;
-  left: -28px;
-  transition: 1s ease-in-out;
-  box-shadow: 6px 6px 12px #152d56;
-}
-.home-about-container:hover .home-about-img-b{
-  cursor: pointer;
-  bottom: -28px;
-  right: -28px;
-  transition: 1s ease-in-out;
-  box-shadow: -6px -6px 12px #152d56;
-}
 
 
 

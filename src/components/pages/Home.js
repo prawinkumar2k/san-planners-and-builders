@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useEffect} from 'react'
 import { useTranslation } from 'react-i18next'
 import ContainerImg from '../../assets/landing-removebg-large.png'
 // import ContainerImg from '../../assets/house model bg.png'
@@ -6,6 +6,7 @@ import ServiceBlock from '../blocks/ServiceBlock'
 import Testimonials from '../blocks/TestimonialsV2'
 import History from '../blocks/History'
 import { useNavigate } from 'react-router-dom'
+import "../../css/Test.css"
 
 const Home = () => {
 
@@ -13,13 +14,56 @@ const Home = () => {
 
     const navPage = useNavigate()
 
+    // useEffect(() => {
+    //     const handleScroll = () => {
+    //       const elements = document.querySelectorAll(".landing-container");
+    //       const containerImg = document.querySelectorAll(".container-img")
+    //       const windowHeight = window.innerHeight;
+    
+    //       elements.forEach((element) => {
+    //         const { top } = element.getBoundingClientRect();
+    
+    //         // Check if the element is in the viewport
+    //         if (top < windowHeight && !containerImg.classList.contains("visible")) {
+    //             // if (top < windowHeight && !element.classList.contains("visible")) {
+    //             containerImg.classList.add("visible");
+    //         }
+    //       });
+    //     };
+    
+    //     // Add scroll event listener
+    //     window.addEventListener("scroll", handleScroll);
+    
+    //     // Cleanup the event listener
+    //     return () => {
+    //       window.removeEventListener("scroll", handleScroll);
+    //     };
+    //   }, []);
+
+
+      useEffect(()=>{
+        const containerImg = document.getElementsByClassName("container-img")
+        const tagLine = document.getElementById("landing-tagline")
+
+        if(containerImg){
+            console.log('c',containerImg)
+            setTimeout(() => {
+                containerImg[0].classList.add("visible")
+            }, 500);
+        }
+
+        if(tagLine){
+            tagLine.classList.add("tagline-visible")
+        }
+      },[])
+
 
   return (
     <div>
         <div className='landing-container' style={{minHeight: '80vh'}}>
             <div className='d-flex flex-wrap align-items-center justify-content-center'>
                 <div className='mx-3 my-5 col-11 col-md-10 col-lg-6 col-xl-6'>
-                    <p className='m-0 fs-5 fw-bold'><em>{t("landing_tagline")}</em></p>
+                    <p className='m-0 fs-5 fw-bold' id='landing-tagline'><em>{t("landing_tagline")}</em></p>
                     <h2 className='mb-4 landing-title text-primary'>SAN <span className='landing-text-secondary'>Planners & Designers</span></h2>
                     <p className='p-0 my-4 fs-4 landing-desc'>{t('landing_desc')}</p>
                     <div className='d-flex flex-wrap gap-5 align-items-center'>
