@@ -20,40 +20,42 @@ function TestSlider() {
   }, [clientFeedback]);
 
   return (
-      <div className="sliders" ref={sliderRef}>
-        {clientFeedback.map((review, i) => (
-          <div className="testimonials-card" key={i}>
-            <div className="testimonials-img-container d-flex justify-content-center align-items-center">
-              <img
-                className="testimonials-img"
-                src={`https://ui-avatars.com/api/?name=${review.imgname}&background=36BCFA&color=072e4a`}
-                alt={review.title}
-              />
-            </div>
-            <div className="mt-4">
-                <div className="mb-2 text-center">
-                    <h3 className="text-primary m-0">{review.name}</h3>
-                  <h4 className="display-6 fs-5">{review.project}</h4>
-                  <span className="text-warning fs-4">
-                    {(() => {
-                      let stars = [];
-                      for (let i = 1; i <= 5; i++) {
-                        if (review.rating >= i) {
-                          stars.push(
-                            <i key={i} className="bi bi-star-fill"></i>
-                          );
-                        } else {
-                          stars.push(<i key={i} className="bi bi-star"></i>);
-                        }
-                      }
-                      return stars;
-                    })()}
-                  </span>
+      <div className="slider-container">
+          <div className="sliders" ref={sliderRef}>
+          {clientFeedback.map((review, i) => (
+            <div className="testimonials-card" key={i}>
+              <div className="testimonials-img-container d-flex justify-content-center align-items-center">
+                <img
+                  className="testimonials-img"
+                  src={`https://ui-avatars.com/api/?name=${review.imgname}&background=36BCFA&color=072e4a`}
+                  alt={review.title}
+                />
               </div>
-              <p className="fs-5">{review.message}</p>
+              <div className="mt-4">
+                  <div className="mb-2 text-center">
+                      <h3 className="text-primary m-0">{review.name}</h3>
+                    <h4 className="display-6 fs-5">{review.project}</h4>
+                    {/* <span className="text-warning fs-4">
+                      {(() => {
+                        let stars = [];
+                        for (let i = 1; i <= 5; i++) {
+                          if (review.rating >= i) {
+                            stars.push(
+                              <i key={i} className="bi bi-star-fill"></i>
+                            );
+                          } else {
+                            stars.push(<i key={i} className="bi bi-star"></i>);
+                          }
+                        }
+                        return stars;
+                      })()}
+                    </span> */}
+                </div>
+                <p className="fs-5">{review.message}</p>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
   );
 }

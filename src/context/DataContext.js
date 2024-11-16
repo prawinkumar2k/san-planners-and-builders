@@ -131,7 +131,7 @@ function DataContext(props) {
             imgname: "Manikandan"
         },
         {
-            name: "Mrs. Kalyanisekar",
+            name: "Mrs. Kalyani Sekar",
             project: "Blueprint",
             title: "Impressed!",
             message: "Very impressed with their professionalism and attention to detail. The blueprint was exactly as I had hoped for.",

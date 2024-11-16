@@ -28,7 +28,7 @@ const Footer = () => {
             <i className='bi bi-instagram px-2 py-1 text-light rounded-circle m-2' role='button' onClick={()=>window.open('https://www.instagram.com/san_planners/','_blank')}></i>
             <i className='bi bi-facebook px-2 py-1 text-light rounded-circle m-2' role='button' onClick={()=>window.open('https://www.facebook.com/people/Sanplanners-Buildingdesigner/pfbid02vtP4jk9R4V3w5BUnSNZ5JxqfN5J7npzJNcZuJrmUVkFywsxn9QDe2yXKHkRKkpRGl/?ref=xav_ig_profile_web','_blank')}></i>
             <i className='bi bi-telephone px-2 py-1 text-light rounded-circle m-2' role='button' onClick={()=>window.open('tel:+917305469679','_blank')}></i>
-            <i className='bi bi-envelope px-2 py-1 text-light rounded-circle m-2' role='button' onClick={()=>window.open('','_blank')}></i>
+            <i className='bi bi-envelope px-2 py-1 text-light rounded-circle m-2' role='button' onClick={()=>window.open('mailto:sanplannersperundurai@gmail.com','_blank')}></i>
         </div>
         <p className='my-2 m-0 text-center gray-font'>© SAN Planners & Designers, All Rights reserved 2024</p>
     </div>

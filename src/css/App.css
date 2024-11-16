@@ -420,7 +420,7 @@
 
 .sliders {
   display: flex;
-  animation: scroll 60s linear infinite;
+  animation: scroll 10s linear infinite;
 }
 
 .testimonials-img {

@@ -54,7 +54,7 @@ function ServiceZones() {
 
     const townPanchayats = [
         'Perundurai',
-        'Karumandisellipalayam',
+        'Karumandi Chellipalayam',
         'Chennimalai',
         'Appakudal',
         'Kanjikoil',
@@ -186,7 +186,7 @@ function ServiceZones() {
                 <h3>Villages (143+)</h3>
                 <ul>
                     {
-                        townPanchayats.map((item, i)=>{
+                        villages.map((item, i)=>{
                             return(
                                 <li key={i}>{item}</li>
                             )

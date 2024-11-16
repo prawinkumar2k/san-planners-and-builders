@@ -5,7 +5,7 @@ const ProjectCounts = () => {
     const [expCount, setExpCount] = useState(0)
     const [prjCount, setPrjCount] = useState(0)
     const [cliCount, setCliCount] = useState(0)
-    const [brCount, setBrCount] = useState(0)
+    // const [brCount, setBrCount] = useState(0)
 
     const countProgress = (title, count, currentCount = 0) => {
         if(currentCount <= count){
@@ -19,9 +19,9 @@ const ProjectCounts = () => {
                 else if(title==='Clients'){
                     setCliCount(currentCount)
                 }
-                else if(title==='Branches'){
-                    setBrCount(currentCount)
-                }
+                // else if(title==='Branches'){
+                //     setBrCount(currentCount)
+                // }
                 countProgress(title, count, currentCount + 1)
             },20)
         }
@@ -30,7 +30,7 @@ const ProjectCounts = () => {
     const Counts = [
         {
             title: 'Experience',
-            count: 4,
+            count: 1,
             progess: expCount,
             icon: 'suitcase-lg'
         },
@@ -46,12 +46,12 @@ const ProjectCounts = () => {
             progess: cliCount,
             icon: 'people'
         },
-        {
-            title: 'Branches',
-            count: 3,
-            progess: brCount,
-            icon: 'diagram-2'
-        }
+        // {
+        //     title: 'Branches',
+        //     count: 3,
+        //     progess: brCount,
+        //     icon: 'diagram-2'
+        // }
     ]
 
     useEffect(()=>{
@@ -69,7 +69,7 @@ const ProjectCounts = () => {
                         <div className='count-card col-8 col-md-6 col-lg-4 col-xl-2 m-2 p-4 text-center d-flex justify-content-center align-items-center' key={i}>
                             <div>
                                 <i className={`bi bi-${item.icon} d-block text-primary display-3`}></i>
-                                <span className='fs-1 text-dark fw-bolder'>{item.progess}+</span>
+                                <span className='fs-1 text-dark fw-bolder'>{`${item.title==='Experience'?item.progess:item.progess+'+'}`}</span>
                                 <h4 className='fs-3'>{item.title.toUpperCase()}</h4>
                             </div>
                         </div>

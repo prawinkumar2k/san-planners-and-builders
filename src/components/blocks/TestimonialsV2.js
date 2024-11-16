@@ -8,7 +8,7 @@ function Testimonials() {
 
 
   return (
-    <div className="slider-container mt-5">
+    <div className=" mt-5">
         <h2 className='fs-1 text-center text-primary my-3' style={{fontWeight: '900'}}>What Our Clients Say</h2>
         <p className='text-center fs-4 col-11 col-md-10 col-lg-9 col-xl-8 mx-auto' >At SAN Planners & Designers, our clients’ satisfaction is our top priority. Here’s what they have to say about their experience working with us.</p>
         <TestimonialsSlider/>
