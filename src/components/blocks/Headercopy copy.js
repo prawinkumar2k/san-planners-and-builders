@@ -362,7 +362,7 @@ const Header = (props) => {
           {
             menuItems.map((menuItem, i)=>{
               return(
-                <li className='fs-5 p-2 h-trend-menulist-item' key={i}>
+                <li className='fs-5 p-2 mx-1 h-trend-menulist-item' key={i}>
                   {
                     menuItem.subMenu
                     ?<span onMouseOver={()=>setRenderingMenu(menuItem.title)} onMouseOut={()=>setRenderingMenu(null)} onClick={()=>navPage(menuItem.path)} role='button' className='header-menu-items d-flex  align-items-center justify-content-center ' style={{width: 'max-content'}}><span>{menuItem.title}</span><i className='ms-1 mt-1 bi bi-caret-down-fill' style={{fontSize: '14px'}}></i></span>

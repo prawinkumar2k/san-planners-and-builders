@@ -873,7 +873,7 @@
   
 }
 
-@media (max-width: 1349px){
+@media (max-width: 1457px){
   .h-trend-menulist{
     display: none !important;
   }
@@ -885,7 +885,7 @@
   }
 }
 
-@media (min-width: 1349px){
+@media (min-width: 1458px){
   .header-translation{
     display: flex !important;
     align-items: center;
