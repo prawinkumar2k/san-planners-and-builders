@@ -9,6 +9,7 @@ const Contact = () => {
   const contactRef = useRef('')
   const cityRef = useRef('')
   const villageRef = useRef('')
+  const selectRef = useRef('')
   const messageRef = useRef('')
 
   const [mailStatus, setMailStatus] = useState(false)
@@ -28,8 +29,8 @@ const Contact = () => {
 
     formRef.current.classList.add("was-validated")
 
-    if(nameRef.current.value!==''&&emailRef.current.value!==''&&contactRef.current.value!==''&&cityRef.current.value!==''&&villageRef.current.value!==''){
-      const enquiry = {name: nameRef.current.value, email: emailRef.current.value, contact: contactRef.current.value, city: cityRef.current.value,village: villageRef.current.value, message: messageRef.current.value}
+    if(nameRef.current.value!==''&&contactRef.current.value!==''&&cityRef.current.value!==''&&selectRef.current.value!==''){
+      const enquiry = {name: nameRef.current.value, email: emailRef.current.value, contact: contactRef.current.value, city: cityRef.current.value, village: villageRef.current.value, option: selectRef.current.value, message: messageRef.current.value}
       emailjs
         .send(servcieID, templateID, {enquiry}, Api)
         .then(() => {
@@ -40,9 +41,13 @@ const Contact = () => {
         })
         .catch((error) => {
           setMailStatus(false)
-            console.log('FAILED to sent Enquiry: ', error);
-            alert('Failed to sent Enquiry, please try again later or contact Admin.')
+          console.log('FAILED to sent Enquiry: ', error);
+          alert('Failed to sent Enquiry, please try again later or contact Admin.')
         })
+    }
+    else{
+      alert("Please Enter the required details!")
+      setMailStatus(false)
     }
 
     
@@ -61,16 +66,16 @@ const Contact = () => {
               <p className='fs-normal gray-font' style={{textAlign: 'justify'}}>Feel free to reach out to us through any of the following methods. We’ll get back to you as soon as possible.</p>
               <ul className='fs-normal' style={{listStyleType: 'none'}}>
                 <li className='my-3 gray-font' role='button'><b className='text-light'><i className='bi bi-telephone bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Phone:</b> <span onClick={()=>window.location.href="tel:+917305469679"}>+91 73054 69679</span> | <span onClick={()=>window.location.href="tel:+918072540319"}> 80725 40319</span> | <span onClick={()=>window.location.href="tel:+916382269679"}>63822 69679</span></li>
-                <li className='my-3 gray-font text-break' style={{boxSizing: 'border-box'}} onClick={()=>window.location.href="mailto:sanplannersperundurai@gmail.com"} role='button'><b className='text-light'><i className='bi bi-envelope bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Email:</b> <p className='text'>sanplannersperundurai@gmail.com</p></li>
+                <li className='my-3 gray-font text-break' style={{boxSizing: 'border-box'}} onClick={()=>window.location.href="mailto:sanplannersperundurai@gmail.com"} role='button'><b className='text-light'><i className='bi bi-envelope bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Email:</b> <p className='text d-inline'>sanplannersperundurai@gmail.com</p></li>
                 <li className='my-3 gray-font' style={{textAlign: 'justify'}}><b className='text-light'><i className='bi bi-geo bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Address:</b> SAN Planners & Designers, No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</li>
               </ul>
             </div>
             <div>
               <h3 className='mt-4 fw-bold text-center fs-2'><u>Our Office Hours</u></h3>
               <ul className='fs-normal'>
+                <li className='fw-bold'>Enquiry: 24/7 Available</li>
                 <li className=' gray-font'>Monday to Saturday: 9:30 AM – 6:30 PM</li>
                 <li className=' gray-font'>Sunday: Closed</li>
-                <li className=' gray-font'>Enquiry: 24/7 Available</li>
               </ul>
             </div>
             <div>
@@ -88,18 +93,15 @@ const Contact = () => {
               </div>
             </div>
             <div className="mb-3">
-              <label htmlFor="Input2" className="form-label fs-5" name="email">Email address</label>
-              <input ref={emailRef} type="email" className="form-control" id="Input2" placeholder="yourname@mail.com" required/>
-              <div className="invalid-feedback">
-                Please enter your Email.
-              </div>
-            </div>
-            <div className="mb-3">
               <label htmlFor="Input3" className="form-label fs-5" name="contact">Contact Number</label>
               <input ref={contactRef} type="tel" className="form-control" id="Input3" placeholder="98765 43210" required/>
               <div className="invalid-feedback">
               Please enter your contact Number.
               </div>
+            </div>
+            <div className="mb-3">
+              <label htmlFor="Input2" className="form-label fs-5" name="email">Email address</label>
+              <input ref={emailRef} type="email" className="form-control" id="Input2" placeholder="yourname@mail.com"/>
             </div>
             <div className="mb-3">
               <label htmlFor="Input4" className="form-label fs-5" name="city">City</label>
@@ -110,9 +112,23 @@ const Contact = () => {
             </div>
             <div className="mb-3">
               <label htmlFor="Input5" className="form-label fs-5" name="village">Village</label>
-              <input ref={villageRef} type="text" className="form-control" id="Input5" placeholder="Your Village" required/>
+              <input ref={villageRef} type="text" className="form-control" id="Input5" placeholder="Your Village"/>
+            </div>
+            <div className='mb-3'>
+              <label htmlFor='SelectOption' className="form-label fs-5" onClick={()=>console.log(selectRef.current.value)}>Select Category</label>
+              <select ref={selectRef} className='form-select' id='SelectOption' defaultValue='' required>
+                <option value='' disabled>Choose a category</option>
+                <option value='Blueprint Approvals'>Blueprint Approvals</option>
+                <option value="DTCP Layouts & Approvals">DTCP Layouts & Approvals</option>
+                <option value="3D & 2D Designs">3D & 2D Designs</option>
+                <option value="Structural Designs">Structural Designs</option>
+                <option value="Construction">Construction</option>
+                <option value="Estimation & Costing">Estimation & Costing</option>
+                <option value="Document">Document</option>
+                <option value="FMB (Sub Division)">FMB (Sub Division)</option>
+              </select>
               <div className="invalid-feedback">
-                Please enter your Village.
+                Please choose a category.
               </div>
             </div>
             <div className="mb-3">

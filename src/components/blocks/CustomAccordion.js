@@ -43,7 +43,7 @@ const CustomAccordion = (props) => {
               ],
             },
             {
-              title: 'Designs',
+              title: 'Designs (3D & 2D)',
               subMenu: [
                 {
                   title: '3D Design',
@@ -97,7 +97,7 @@ const CustomAccordion = (props) => {
               ],
             },
             {
-              title: 'FMB',
+              title: 'FMB (Sub division)',
               subMenu: [
                 { title: 'FMB Drafting', path: '/fmb' },
                 { title: 'Topo Sketch (Topographical Sketch)', path: '/fmb' },
@@ -146,7 +146,7 @@ const CustomAccordion = (props) => {
           title: 'Service Zones',
           subMenu: [
             {
-              title: 'Corporation (1)',
+              title: 'Corporation (1+)',
               path: '/service-zones',
             },
             {

@@ -102,7 +102,7 @@ const Header = (props) => {
             path: "/documentation"
           },
           {
-            title: 'FMB',
+            title: 'FMB (Sub Division)',
             subMenu: [
               { title: 'FMB Drafting', path: '/fmb' },
               { title: 'Topo Sketch (Topographical Sketch)', path: '/fmb' },
@@ -152,7 +152,7 @@ const Header = (props) => {
         title: 'Service Zones',
         subMenu: [
           {
-            title: 'Corporation (1)',
+            title: 'Corporation (1+)',
             path: '/service-zones',
           },
           {

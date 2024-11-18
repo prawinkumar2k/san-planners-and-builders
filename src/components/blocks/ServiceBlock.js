@@ -28,7 +28,7 @@ const ServiceBlock = () => {
           path: '/dtcp-layout'
         },
         {
-          title: "Design",
+          title: "Design (2D & 3D)",
           desc: "We offer innovative design solutions, including 3D and 2D designs, to create spaces that reflect your unique style and functionality.",
           img: DesignImg,
           path: '/design'
@@ -45,7 +45,7 @@ const ServiceBlock = () => {
           path: '/construction'
         },
         {
-          title: "Estimating Costing",
+          title: "Estimating & Costing",
           desc: "We provide accurate estimating and costing services to help you budget effectively for your construction and design projects.",
           img: EstimationImg,
           path: '/estimation'
@@ -57,7 +57,7 @@ const ServiceBlock = () => {
           path: '/documentation'
         },
         {
-          title: "FMB",
+          title: "FMB (Sub Division)",
           desc: "We offer precise Field Measurement Book (FMB) services to accurately document land measurements for construction and planning needs.",
           img: FmbImg,
           path: '/fmb'

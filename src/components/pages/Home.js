@@ -46,7 +46,6 @@ const Home = () => {
         const tagLine = document.getElementById("landing-tagline")
 
         if(containerImg){
-            console.log('c',containerImg)
             setTimeout(() => {
                 containerImg[0].classList.add("visible")
             }, 500);

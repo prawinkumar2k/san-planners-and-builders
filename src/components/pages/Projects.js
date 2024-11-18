@@ -38,7 +38,7 @@ const Projects = () => {
       path: '/project-2d'
     },
     {
-      title: "FMB",
+      title: "FMB (Sub Division)",
       description: "Precise and official land measurement records to support legal, regulatory, and planning processes.",
       icon: `article`,
       path: '/project-fmb'
