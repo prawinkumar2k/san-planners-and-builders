@@ -66,7 +66,7 @@ const ProjectCounts = () => {
             {
                 Counts.map((item, i)=>{
                     return(
-                        <div className='count-card col-8 col-md-6 col-lg-4 col-xl-2 m-2 p-4 text-center d-flex justify-content-center align-items-center' key={i}>
+                        <div className='count-card col-8 col-md-6 col-lg-4 col-xl-3 m-2 p-4 text-center d-flex justify-content-center align-items-center' key={i}>
                             <div>
                                 <i className={`bi bi-${item.icon} d-block text-primary display-3`}></i>
                                 <span className='fs-1 text-dark fw-bolder'>{`${item.title==='Experience'?item.progess:item.progess+'+'}`}</span>

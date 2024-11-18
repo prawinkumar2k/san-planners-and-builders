@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {useEffect} from 'react'
 import { Link, useNavigate } from 'react-router-dom';
 
 const Projects = () => {
@@ -44,6 +44,25 @@ const Projects = () => {
       path: '/project-fmb'
     }
   ];
+
+
+  // useEffect(()=>{
+  //   const Cards = document.getElementsByClassName("project-card")
+
+  //   if(Cards){
+
+  //     Cards.array.forEach(element => {
+        
+  //     });
+
+  //     Cards.classList.add("visible")
+  //     console.log(Card.classList)
+  //   }
+  //   else{
+  //     console.log('elsee')
+  //   }
+
+  // },[])
   
 
   return (
@@ -54,7 +73,7 @@ const Projects = () => {
         {
           projectCategories.map((project, i)=>{
             return(
-              <div className='about-offers-card p-5 col-11 col-md-10 col-lg-4 col-xl-3' key={i} role='button' onClick={()=>navPage(project.path)}>
+              <div id='project-card' className='about-offers-card p-5 col-11 col-md-10 col-lg-4 col-xl-3' key={i} role='button' onClick={()=>navPage(project.path)}>
                   <div className='d-flex justify-content-center align-items-center'>
                       <span className='about-offers-card-icon d-flex justify-content-center align-items-center'>
                           <span className="material-symbols-outlined fs-1 text-primary">

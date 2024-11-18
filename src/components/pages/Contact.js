@@ -41,18 +41,18 @@ const Contact = () => {
 
 
   return (
-    <div>
+    <div className='w-100'>
       <h2 className='text-primary fs-1 fw-bolder mt-5 text-center'>Contact Us</h2>
       <p className='fs-5 col-11 col-md-10 col-lg-8 col-xl-6 mx-auto' style={{textAlign: 'justify'}}>We’d love to hear from you! Whether you have a question about our services, need assistance, or want to schedule a consultation, our team is ready to help.</p>
       <div className='d-flex flex-wrap justify-content-center align-items-center'>
         <div className='contact-card-container d-flex flex-wrap col-11 col-md-10 col-lg-10 col-xl-8 my-3'>
           <div className='col-12 col-md-12 col-lg-6 col-xl-6 bg-primary contact-card' style={{color: 'white'}}>
-            <div className=''>
+            <div className='w-100'>
               <h3 className='mt-2 fw-bold text-center fs-2'><u>Get In Touch</u></h3>
               <p className='fs-normal gray-font' style={{textAlign: 'justify'}}>Feel free to reach out to us through any of the following methods. We’ll get back to you as soon as possible.</p>
               <ul className='fs-normal' style={{listStyleType: 'none'}}>
                 <li className='my-3 gray-font' role='button'><b className='text-light'><i className='bi bi-telephone bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Phone:</b> <span onClick={()=>window.location.href="tel:+917305469679"}>+91 73054 69679</span> | <span onClick={()=>window.location.href="tel:+918072540319"}> 80725 40319</span> | <span onClick={()=>window.location.href="tel:+916382269679"}>63822 69679</span></li>
-                <li className='my-3 gray-font'><b className='text-light'><i className='bi bi-envelope bg-light text-dark px-2 py-1 fs-5 rounded-circle' onClick={()=>window.location.href="mailto:sanplannersperundurai@gmail.com"}></i> Email:</b> sanplannersperundurai@gmail.com</li>
+                <li className='my-3 gray-font text-break' style={{boxSizing: 'border-box'}}><b className='text-light'><i className='bi bi-envelope bg-light text-dark px-2 py-1 fs-5 rounded-circle' onClick={()=>window.location.href="mailto:sanplannersperundurai@gmail.com"}></i> Email:</b> <p className='text'>sanplannersperundurai@gmail.com</p></li>
                 <li className='my-3 gray-font' style={{textAlign: 'justify'}}><b className='text-light'><i className='bi bi-geo bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Address:</b> SAN Planners & Designers, No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</li>
               </ul>
             </div>

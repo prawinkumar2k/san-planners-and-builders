@@ -479,8 +479,6 @@
 }
 
 
-.count-card-container{
-}
 
 .count-card{
   color: #065886;
@@ -489,9 +487,6 @@
   box-shadow: 0 0 12px #d2d8db;
 }
 
-.why-choose-img{
-  /* box-shadow: 2px 2px 24px #c2c2c2; */
-}
 
 .why-choose-list li::marker{
   content: url(../assets/right-arrow\ \(1\).png)' ';
@@ -528,6 +523,9 @@
   border-radius: 8px;
   box-shadow: 0 0 12px #c2c2c2;
 }
+
+
+
 
 .modal-container{
   background-color: rgba(0, 0, 0, 0.85);
@@ -623,7 +621,7 @@
 .whatsapp-container{
   position: fixed;
   top: 80vh;
-  right: 0;
+  right: 10px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -631,8 +629,9 @@
   aspect-ratio: 1/1;
   width: 70px;
   cursor: pointer;
-  animation: wtblink 2s infinite;
-  transition: 800 ease-in-out;
+  animation: wtblink 3s infinite;
+  transition: all 800 ease-in-out;
+  box-sizing: border-box !important;
 }
 
 @keyframes wtblink {
@@ -640,6 +639,26 @@
     opacity: 0;
   }
 }
+
+
+
+#Intern-img.visible{
+  animation: blink 1s forwards;
+}
+
+.project-card.visible{
+  animation: blink 1s forwards;
+}
+
+@keyframes blink{
+  0%{
+    transform: scale(50%);
+  }
+  100%{
+    transform: scale(100%);
+  }
+}
+
 
 .carousel-btn{
   filter: drop-shadow(0 0 12px #2b3038);
@@ -855,14 +874,7 @@
   .about-history-desc{
     font-size: 32px;
   }
-  .contact-card{
-    border-radius: 26px 26px 0 0;
-    padding: 18px;
-  }
-  .contact-form-card{
-    border-radius: 0 0 26px 26px;
-    padding: 18px;
-  }
+
   .job-card{
     display: flex;
     flex-wrap: wrap;
@@ -873,7 +885,7 @@
   
 }
 
-@media (max-width: 1457px){
+@media (max-width: 1258px){
   .h-trend-menulist{
     display: none !important;
   }
@@ -883,9 +895,17 @@
   .landing-footer-container{
     padding-top: 100px !important;
   }
+  .contact-card{
+    border-radius: 26px 0 0 26px;
+    padding: 18px;
+  }
+  .contact-form-card{
+    border-radius: 0 0 26px 26px;
+    padding: 18px;
+  }
 }
 
-@media (min-width: 1458px){
+@media (min-width: 1259px){
   .header-translation{
     display: flex !important;
     align-items: center;
@@ -943,6 +963,14 @@
   .footer-content-container{
     padding-left: 50px !important;
     padding: 10px;
+  }
+  .contact-card{
+    border-radius: 26px 26px 0 0;
+    padding: 18px;
+  }
+  .contact-form-card{
+    border-radius: 0 0 26px 26px;
+    padding: 18px;
   }
 }
 
