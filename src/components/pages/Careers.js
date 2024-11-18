@@ -77,7 +77,7 @@ const Careers = () => {
           {
             jobs.map((job, i)=>{
               return(
-                <div className='m-2 job-card p-3' key={i} role='button' onClick={()=>window.open("https://docs.google.com/forms/d/e/1FAIpQLScOSNg4whxnXf5HhH_7yGjMOhdVQxn6juOYxWX6iUzi9LC8GA/viewform?usp=sf_link", "_blank")}>
+                <div className='m-2 job-card p-3' key={i} role='button' onClick={()=>window.open("https://forms.gle/CSxui6r5mdM5NZKt7", "_blank")}>
                   <span className='fs-3 m-2'>{job.icon}</span>
                   <div>
                     <h3 className='text-primary fs-4'>{job.title}</h3>
@@ -92,7 +92,7 @@ const Careers = () => {
 
 
       <div className='text-center'>
-        <button className='btn btn-primary fs-5 px-4 rounded-pill' onClick={()=>window.open("https://docs.google.com/forms/d/e/1FAIpQLScOSNg4whxnXf5HhH_7yGjMOhdVQxn6juOYxWX6iUzi9LC8GA/viewform?usp=sf_link", "_blank")}>Apply here</button>
+        <button className='btn btn-primary fs-5 px-4 rounded-pill' onClick={()=>window.open("https://forms.gle/CSxui6r5mdM5NZKt7", "_blank")}>Apply here</button>
       </div>
 
 

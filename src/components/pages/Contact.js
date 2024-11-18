@@ -13,7 +13,14 @@ const Contact = () => {
 
   const [mailStatus, setMailStatus] = useState(false)
 
+  const servcieID = process.env.REACT_APP_SANServiceID
+  const templateID = process.env.REACT_APP_SANTemplateID
+  const Api = process.env.REACT_APP_SANAPI
+  
+
   const handleSubmission = (e) => {
+
+
 
     setMailStatus(true)
 
@@ -21,18 +28,20 @@ const Contact = () => {
 
     formRef.current.classList.add("was-validated")
 
-    if(nameRef.current.value!==''&&emailRef.current.value!==''&&contactRef.value!==''&&cityRef.current.value!==''){
-      const enquiry = {name: nameRef.current.value, email: emailRef.current.value, contact: contactRef.current.value, city: cityRef.current.value, message: messageRef.current.value}
+    if(nameRef.current.value!==''&&emailRef.current.value!==''&&contactRef.current.value!==''&&cityRef.current.value!==''&&villageRef.current.value!==''){
+      const enquiry = {name: nameRef.current.value, email: emailRef.current.value, contact: contactRef.current.value, city: cityRef.current.value,village: villageRef.current.value, message: messageRef.current.value}
       emailjs
-      // .send('service_xgkvdwg', 'template_hzf5e3s', { enquiry }, 'w_RKjl_R5DObNXSFt')
-        .send('service_vtnso4q', 'template_we8r3jt', { enquiry }, 'Ktdi4jeOFhEwtID7Z')
+        .send(servcieID, templateID, {enquiry}, Api)
         .then(() => {
           alert('Enquiry sent successfully!')
           setMailStatus(false)
+          formRef.current.classList.remove("was-validated")
+          formRef.current.reset()
         })
         .catch((error) => {
           setMailStatus(false)
             console.log('FAILED to sent Enquiry: ', error);
+            alert('Failed to sent Enquiry, please try again later or contact Admin.')
         })
     }
 
