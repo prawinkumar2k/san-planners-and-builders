@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react'
+import React from 'react'
 import { Link, useNavigate } from 'react-router-dom';
 
 const Projects = () => {
@@ -45,24 +45,6 @@ const Projects = () => {
     }
   ];
 
-
-  // useEffect(()=>{
-  //   const Cards = document.getElementsByClassName("project-card")
-
-  //   if(Cards){
-
-  //     Cards.array.forEach(element => {
-        
-  //     });
-
-  //     Cards.classList.add("visible")
-  //     console.log(Card.classList)
-  //   }
-  //   else{
-  //     console.log('elsee')
-  //   }
-
-  // },[])
   
 
   return (

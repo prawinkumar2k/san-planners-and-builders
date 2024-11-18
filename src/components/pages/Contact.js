@@ -61,7 +61,7 @@ const Contact = () => {
               <p className='fs-normal gray-font' style={{textAlign: 'justify'}}>Feel free to reach out to us through any of the following methods. We’ll get back to you as soon as possible.</p>
               <ul className='fs-normal' style={{listStyleType: 'none'}}>
                 <li className='my-3 gray-font' role='button'><b className='text-light'><i className='bi bi-telephone bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Phone:</b> <span onClick={()=>window.location.href="tel:+917305469679"}>+91 73054 69679</span> | <span onClick={()=>window.location.href="tel:+918072540319"}> 80725 40319</span> | <span onClick={()=>window.location.href="tel:+916382269679"}>63822 69679</span></li>
-                <li className='my-3 gray-font text-break' style={{boxSizing: 'border-box'}}><b className='text-light'><i className='bi bi-envelope bg-light text-dark px-2 py-1 fs-5 rounded-circle' onClick={()=>window.location.href="mailto:sanplannersperundurai@gmail.com"}></i> Email:</b> <p className='text'>sanplannersperundurai@gmail.com</p></li>
+                <li className='my-3 gray-font text-break' style={{boxSizing: 'border-box'}} onClick={()=>window.location.href="mailto:sanplannersperundurai@gmail.com"} role='button'><b className='text-light'><i className='bi bi-envelope bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Email:</b> <p className='text'>sanplannersperundurai@gmail.com</p></li>
                 <li className='my-3 gray-font' style={{textAlign: 'justify'}}><b className='text-light'><i className='bi bi-geo bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Address:</b> SAN Planners & Designers, No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</li>
               </ul>
             </div>
@@ -75,7 +75,7 @@ const Contact = () => {
             </div>
             <div>
               <h3 className='mt-4 fw-bold text-center fs-2'><u>Find Us on the Map</u></h3>
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d303.4549607007363!2d77.58468699240515!3d11.27948553680099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba96d880618826d%3A0x7b06a1c794d65962!2sSAN%20TECHNOVATION!5e1!3m2!1sen!2sin!4v1728883631596!5m2!1sen!2sin" height="200"  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style={{width: "100%"}}></iframe>
+              <iframe title='SAN Location' src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d303.4549607007363!2d77.58468699240515!3d11.27948553680099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba96d880618826d%3A0x7b06a1c794d65962!2sSAN%20TECHNOVATION!5e1!3m2!1sen!2sin!4v1728883631596!5m2!1sen!2sin" height="200"  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style={{width: "100%"}}></iframe>
             </div>
           </div>
           <form ref={formRef} className='contact-form-card needs-validation col-12 col-md-12 col-lg-6 col-xl-6' noValidate onSubmit={(e)=>{handleSubmission(e)}}>
