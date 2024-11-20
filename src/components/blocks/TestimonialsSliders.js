@@ -5,7 +5,6 @@ function TestSlider() {
 
   const { clientFeedback } = useContext(Dcontext);
 
-  console.log(clientFeedback)
 
   const sliderRef = useRef(null);
 
