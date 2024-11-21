@@ -25,15 +25,14 @@ function TestSlider() {
             <div className="testimonials-card" key={i}>
               <div className="testimonials-img-container d-flex justify-content-center align-items-center">
                 <img
-                  className="testimonials-img"
+                  className="testimonials-img my-3"
                   src={`https://ui-avatars.com/api/?name=${review.imgname}&background=36BCFA&color=072e4a`}
                   alt={review.title}
                 />
               </div>
-              <div className="mt-4">
-                  <div className="mb-2 text-center">
-                      <h3 className="text-primary m-0">{review.name}</h3>
-                    <h4 className="display-6 fs-5">{review.project}</h4>
+                  <div className="text-center">
+                      <h3 className="text-primary my-2">{review.name}</h3>
+                      <h4 className="display-6 fs-5 my-2">{review.project}</h4>
                     {/* <span className="text-warning fs-4">
                       {(() => {
                         let stars = [];
@@ -50,8 +49,7 @@ function TestSlider() {
                       })()}
                     </span> */}
                 </div>
-                <p className="fs-5">{review.message}</p>
-              </div>
+                <p className="fs-5 m-0">{review.message}</p>
             </div>
           ))}
         </div>
