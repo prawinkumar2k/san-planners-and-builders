@@ -36,7 +36,7 @@ const ProjectCounts = () => {
         },
         {
             title: 'Projects',
-            count: 100,
+            count: 200,
             progess: prjCount,
             icon: 'boxes'
         },

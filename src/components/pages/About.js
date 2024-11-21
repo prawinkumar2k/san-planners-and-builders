@@ -27,7 +27,7 @@ const About = () => {
       features: [
         {
           title: "Expertise Across Categories:",
-          desc: "Whether it’s Blueprint Approvals, 3D Design, DTCP Layouts, or FMB services, we cover all essential categories to guide your project to success."
+          desc: "Whether it’s Blueprint Approvals, 3D Design, DTCP Layouts, Structural designs, or FMB services, we cover all essential categories to guide your project to success."
         },
         {
           title: "Client-Focused Approach:",

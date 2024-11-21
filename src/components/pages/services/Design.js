@@ -25,7 +25,7 @@ const Design = () => {
   return (
     <div className='pt-5'>
         <h2 className='fs-1 text-center text-primary my-3' style={{fontWeight: '900'}}>Design Services</h2>
-        <p className='text-center fs-4 col-11 col-md-10 col-lg-9 col-xl-8 mx-auto'>Explore our comprehensive design services, tailored to bring your ideas to life with precision and creativity. Whether it's detailed 2D layouts or immersive 3D visualizations, we provide solutions that meet your project needs.</p>
+        <p className='text-center fs-5 col-11 col-md-10 col-lg-9 col-xl-8 mx-auto'>Explore our comprehensive design services, tailored to bring your ideas to life with precision and creativity. Whether it's detailed 2D layouts or immersive 3D visualizations, we provide solutions that meet your project needs.</p>
         <div className='my-3 p-2 d-flex flex-wrap justify-content-center'>
             {
                 designs.map((service, i)=>{

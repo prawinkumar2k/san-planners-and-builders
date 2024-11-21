@@ -85,7 +85,7 @@ const Home = () => {
                 </div>
                 <div className='d-flex align-items-center my-2'>
                     <i className='bi bi-telephone-fill fs-5 landing-footer-icon'></i>
-                    <p className='m-0'> <b className='text'>{t('contact_title')}: </b><span onClick={()=>window.location.href="tel:+917305469679"}>+91 73054 69679</span> | <span onClick={()=>window.location.href="tel:+918072540319"}> 80725 40319</span> | <span onClick={()=>window.location.href="tel:+916382269679"}>63822 69679</span></p>
+                    <p className='m-0'> <b className='text'>{t('contact_title')}: </b><span className='fw-bold' role='button' onClick={()=>window.location.href="tel:+917305469679"}>+91 73054 69679</span> | <span role='button' onClick={()=>window.location.href="tel:+918072540319"}> 80725 40319</span> | <span role='button' onClick={()=>window.location.href="tel:+916382269679"}>63822 69679</span></p>
                 </div>
             </div>
             

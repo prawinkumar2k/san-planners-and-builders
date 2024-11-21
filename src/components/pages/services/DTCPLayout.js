@@ -11,8 +11,7 @@ const DTCP = () => {
             "Road Width Guidelines and Hierarchy: Expert advice on road widths and layouts based on DTCP standards.",
             "Public and Private Passage Conditions: Guidance on the requirements for public and private roadways.",
             "Open Space Reservation (OSR) Management: Help with reserving land for public amenities and green spaces.",
-            "Compliance with Building & Layout Regulations: Assurance that all layouts meet current legal standards.",
-            "EWS (Economically Weaker Section) Plot Development: Support for developing plots aimed at economically weaker sections."
+            "Compliance with Building & Layout Regulations: Assurance that all layouts meet current legal standards."
         ]
     };
 
