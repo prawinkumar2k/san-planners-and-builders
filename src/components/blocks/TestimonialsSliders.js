@@ -32,7 +32,7 @@ function TestSlider() {
               </div>
                   <div className="text-center">
                       <h3 className="text-primary my-2">{review.name}</h3>
-                      <h4 className="display-6 fs-5 my-2">{review.project}</h4>
+                      <h4 className="display-6 fs-5 my-2 fw-bold">{review.project}</h4>
                     {/* <span className="text-warning fs-4">
                       {(() => {
                         let stars = [];
@@ -49,7 +49,7 @@ function TestSlider() {
                       })()}
                     </span> */}
                 </div>
-                <p className="fs-5 m-0">{review.message}</p>
+                <p className=" m-0"><i className="bi bi-quote"></i>{review.message}<i className="bi bi-quote quote-icon-end"></i></p>
             </div>
           ))}
         </div>

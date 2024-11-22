@@ -69,7 +69,7 @@ const WovenImageList = (props) => {
         itemData.map((imgData, i)=>{
           return(
             <div className='col-11 col-md-4 col-lg-3 col-xl-2' key={i}>
-              <img onClick={()=>renderImg(itemData, i)} className={`col-12 object-fit-cover border border-light border-5 ${i%2===0?`gallery-img-l`:`gallery-img-r`}`} src={imgData.img} alt={imgData.img} loading='lazy' role='button' style={{height: '250px'}} />
+              <img onClick={()=>renderImg(itemData, i)} className={`col-12 object-fit-cover gallery-img ${i%2===0?`gallery-img-l`:`gallery-img-r`}`} src={imgData.img} alt={imgData.img} loading='lazy' role='button' style={{height: '250px'}} />
             </div>
           )
         })

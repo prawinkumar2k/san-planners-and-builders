@@ -420,7 +420,7 @@
 
 .sliders {
   display: flex;
-  animation: scroll 60s linear infinite;
+  animation: scroll 80s linear infinite;
 }
 
 .testimonials-img {
@@ -436,11 +436,19 @@
   border-radius: 26px;
   margin: 10px;
   padding: 10px;
-  max-height: 450px;
+  font-size: 18px;
+  /* max-height: 450px; */
 }
 
 .testimonials-card p {
   text-align: justify;
+}
+.quote-icon-end{
+  display: inline-block;
+  transform: rotateY(150deg);
+}
+.gallery-img{
+  border: 3px solid rgb(170, 178, 184);
 }
 
 @keyframes scroll {
