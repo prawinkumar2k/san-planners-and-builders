@@ -69,7 +69,7 @@ const Home = () => {
                         <button className='landing-btn fs-3 px-4 py-1 rounded-pill' onClick={()=>navPage('/projects')}>{t('landing_cta')}</button>
                         <div>
                             <i className='bi bi-whatsapp landing-icons m-2 rounded-circle' role='button' onClick={()=>window.open('https://wa.me/+917305469679','_blank')}></i>
-                            <i className='bi bi-instagram landing-icons m-2 rounded-circle' role='button' onClick={()=>window.open('https://www.instagram.com/san_planners/','_blank')}></i>
+                            <i className='bi bi-instagram landing-icons m-2 rounded-circle' role='button' onClick={()=>window.open('https://www.instagram.com/san_planners?igsh=NmoxYnI0Y2VhOHQ0','_blank')}></i>
                             <i className='bi bi-facebook landing-icons m-2 rounded-circle' role='button' onClick={()=>window.open('https://www.facebook.com/people/Sanplanners-Buildingdesigner/pfbid02vtP4jk9R4V3w5BUnSNZ5JxqfN5J7npzJNcZuJrmUVkFywsxn9QDe2yXKHkRKkpRGl/?ref=xav_ig_profile_web','_blank')}></i>
                         </div>
                     </div>
