@@ -10,7 +10,7 @@ const teamMembers = [
   },
   {
     name: "Jeyalakshmi B",
-    designation: "3D Modeler",
+    designation: "3D Moduler",
     imgSrc: JeyaImg // Replace with actual image paths
   },
 ];

@@ -6,14 +6,14 @@ const PrivacyPolicy = () => {
       <h2 className="text-center mb-4 text-primary">Privacy Policy</h2>
       <p>Your privacy is important to us. This policy explains how we handle and protect your personal data.</p>
 
-      <h5>1. Information We Collect</h5>
+      <h5 className="text-primary">1. Information We Collect</h5>
       <p>
-        - <strong>Contact Form:</strong> Name, phone number, city, village, category, and message.
+        - <strong className="text-primary">Contact Form:</strong> Name, phone number, city, village, category, and message.
         <br />
-        - <strong>Internship Form:</strong> Redirects to Google Forms where we collect email, name, phone number, position, resume, and cover letter.
+        - <strong className="text-primary">Internship Form:</strong> Redirects to Google Forms where we collect email, name, phone number, position, resume, and cover letter.
       </p>
 
-      <h5>2. How We Use Your Information</h5>
+      <h5 className="text-primary">2. How We Use Your Information</h5>
       <p>
         We use the collected information to:
         <br />
@@ -24,19 +24,19 @@ const PrivacyPolicy = () => {
         - Improve our website and user experience.
       </p>
 
-      <h5>3. Data Protection</h5>
+      <h5 className="text-primary">3. Data Protection</h5>
       <p>
         - Your personal data is not shared with third parties without consent.
         <br />
         - We use industry-standard security measures to protect your information.
       </p>
 
-      {/* <h5>4. External Links</h5>
+      {/* <h5 className="text-primary">4. External Links</h5>
       <p>
         Our website may contain links to third-party websites (such as Google Forms). We are not responsible for their privacy policies.
       </p> */}
 
-      <h5>4. Updates to Policy</h5>
+      <h5 className="text-primary">4. Updates to Policy</h5>
       <p>
         We may update this privacy policy from time to time. Users are advised to check this page regularly for any changes.
       </p>

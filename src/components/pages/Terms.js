@@ -1,45 +1,56 @@
 import React from "react";
 
-const TermsConditions = () => {
+const PrivacyPolicy = () => {
   return (
     <div className="container my-5">
-      <h2 className="text-center mb-4">Terms & Conditions</h2>
-      <p>Welcome to SAN Planners & Designers. By using our website, you agree to the following terms and conditions:</p>
+      <h2 className="text-center mb-4 text-primary fw-bolder">Privacy Policy</h2>
+      <div className="card p-4">
+        <p>
+          At SAN Planners & Designers, we respect your privacy and are committed to protecting your personal data.
+        </p>
 
-      <h5>1. Website Usage</h5>
-      <p>
-        This website is intended to provide information about our services, projects, and business details. You may browse
-        the content, but unauthorized use, reproduction, or distribution of our materials is strictly prohibited.
-      </p>
+        <h5 className="text-primary">1. Information We Collect</h5>
+        <p>
+          We collect personal information such as your name, contact number, city, village, category, and message through our Contact Us form. For internship applications, we collect your email, name, contact, position applied for, resume, and cover letter.
+        </p>
 
-      <h5>2. User Responsibilities</h5>
-      <p>
-        - Users must provide accurate information when filling out forms on the website (e.g., Contact Us, Internship).
-        <br />
-        - We reserve the right to deny access to users who submit misleading or false information.
-      </p>
+        <h5 className="text-primary">2. How We Use Your Information</h5>
+        <p>
+          We use the collected information for communication, responding to inquiries, and processing internship applications. Your data is not shared with third parties without your consent.
+        </p>
 
-      <h5>3. Intellectual Property</h5>
-      <p>
-        All website content, including text, images, and graphics, is owned by SAN Planners & Designers and is protected under copyright laws.
-      </p>
+        <h5 className="text-primary">3. Third-Party Images</h5>
+        <p>
+          Our website contains images obtained from free licensed sources. Any third-party images displayed are owned by their respective owners. We do not claim ownership of any third-party images.
+        </p>
 
-      <h5>4. Liability Disclaimer</h5>
-      <p>
-        While we strive for accuracy, SAN Planners & Designers is not responsible for any errors, omissions, or outdated information on the website.
-      </p>
+        <h5 className="text-primary">4. Data Security</h5>
+        <p>
+          We take appropriate security measures to protect your personal data from unauthorized access, alteration, or disclosure.
+        </p>
 
-      <h5>5. Changes to Terms</h5>
-      <p>
-        We reserve the right to modify these terms at any time. Users are encouraged to review this page periodically.
-      </p>
+        <h5 className="text-primary">5. Cookies</h5>
+        <p>
+          Our website may use cookies to enhance user experience. You can disable cookies in your browser settings if you prefer not to allow them.
+        </p>
 
-      <p className="mt-4">
-        For any questions, please contact us at <strong>sanplannersperundurai@gmail.com</strong> or call us at
-        <strong> +91 73054 69679 | 80725 40319 | 63822 69679</strong>.
-      </p>
+        <h5 className="text-primary">6. Policy Updates</h5>
+        <p>
+          We may update this Privacy Policy from time to time. Any changes will be reflected on this page.
+        </p>
+
+        <h5 className="text-primary">7. Contact Us</h5>
+        <p>
+          If you have any questions regarding our Privacy Policy, please contact us at:
+        </p>
+        <p>
+          <strong className="text-primary">Email:</strong> sanplannersperundurai@gmail.com <br />
+          <strong className="text-primary">Phone:</strong> +91 73054 69679 | 80725 40319 | 63822 69679 <br />
+          <strong className="text-primary">Address:</strong> SAN Planners & Designers, No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.
+        </p>
+      </div>
     </div>
   );
 };
 
-export default TermsConditions;
+export default PrivacyPolicy;
