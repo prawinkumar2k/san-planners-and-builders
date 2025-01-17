@@ -1,9 +1,10 @@
-import React, { useContext, useEffect, useRef } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { Dcontext } from "../../context/DataContext";
 
 function TestSlider() {
 
   const { clientFeedback } = useContext(Dcontext);
+  const [sliderClick, setSliderClick] = useState(false)
 
 
   const sliderRef = useRef(null);
@@ -18,11 +19,21 @@ function TestSlider() {
     cloneSlides.forEach((slide) => slider.appendChild(slide));
   }, [clientFeedback]);
 
+
+  const toggleAnimation = () => {
+    const slider = sliderRef.current;
+    if (slider.style.animationPlayState === "running") {
+      slider.style.animationPlayState = "paused";
+    } else {
+      slider.style.animationPlayState = "running";
+    }
+  };
+
   return (
       <div className="slider-container">
-          <div className="sliders" ref={sliderRef}>
+          <div className="sliders" ref={sliderRef} onClick={toggleAnimation}>
           {clientFeedback.map((review, i) => (
-            <div className="testimonials-card" key={i}>
+            <div className="testimonials-card" key={i} onMouseOver={() => (sliderRef.current.style.animationPlayState = "paused")} onMouseOut={() => (sliderRef.current.style.animationPlayState = "running")}>
               <div className="testimonials-img-container d-flex justify-content-center align-items-center">
                 <img
                   className="testimonials-img my-3"

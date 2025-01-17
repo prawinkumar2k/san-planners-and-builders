@@ -421,8 +421,11 @@
 
 .sliders {
   display: flex;
-  animation: scroll 80s linear infinite;
+  animation: scroll linear infinite;
+  animation-play-state: running;
+  animation-duration: 80s;
 }
+
 
 .testimonials-img {
   height: 70px;
