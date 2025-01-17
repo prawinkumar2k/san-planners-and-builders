@@ -30,6 +30,9 @@ const Footer = () => {
             <i className='bi bi-telephone px-2 py-1 text-light rounded-circle m-2' role='button' onClick={()=>window.open('tel:+917305469679','_blank')}></i>
             <i className='bi bi-envelope px-2 py-1 text-light rounded-circle m-2' role='button' onClick={()=>window.open('mailto:sanplannersperundurai@gmail.com','_blank')}></i>
         </div>
+        <div className='d-flex justify-content-center align-items-center gap-2'>
+            <a className='text-light' href='/terms-condition'>Terms & Condition</a> | <a className='text-light' href='/privacy-policy'>Privacy & Policy</a>
+        </div>
         <p className='my-2 m-0 text-center gray-font'><a href="https://santechnovation.com/" className='text-light' style={{textDecoration: 'none'}}>© SAN Technovation</a>, All Rights reserved 2024</p>
     </div>
   )

@@ -628,7 +628,7 @@
 }
 .whatsapp-container{
   position: fixed;
-  top: 80vh;
+  top: 90vh;
   right: 10px;
   display: flex;
   justify-content: center;
@@ -777,6 +777,82 @@
 .list-container > ul{
   font-size: 18px;
 }
+
+
+/* Start of Team CSS */
+
+/* Team Member Card */
+.team-card {
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px;
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Circular Image Container */
+.team-img-container {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+  transition: all 0.3s ease-in-out;
+}
+
+.team-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease-in-out;
+}
+
+/* Name and Role */
+.team-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 15px;
+  transition: color 0.3s ease-in-out;
+}
+
+.team-role {
+  font-size: 1rem;
+  color: #666;
+  font-weight: 500;
+}
+
+/* Hover Effects */
+.team-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0, 123, 255, 0.2);
+}
+
+.team-card:hover .team-img-container {
+  box-shadow: 0 0 20px rgba(0, 123, 255, 0.7);
+}
+
+.team-card:hover .team-img {
+  transform: scale(1.1);
+}
+
+.team-card:hover .team-role {
+  color: rgb(14, 53, 95)
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* End of Team CSS */
 
 
 @media (max-width: 285px){
@@ -996,3 +1072,5 @@
   }
   
 }
+
+

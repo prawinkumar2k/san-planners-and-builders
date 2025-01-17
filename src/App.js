@@ -39,6 +39,8 @@ import Design from './components/pages/services/Design';
 import Carousel from './components/blocks/Carousel';
 import ServiceZones from './components/ServiceZones';
 import TestSlider from './components/blocks/TestimonialsV2';
+import Terms from './components/pages/Terms';
+import Privacy from './components/pages/Privacy';
 
 function App() {
 
@@ -74,7 +76,7 @@ function App() {
         backdrop: 'static'
     });
     setModelBox(modal)
-    modal.show();
+    // modal.show();
   },[])
 
   useEffect(()=>{
@@ -114,7 +116,6 @@ function App() {
         <Route path='/projects' element={<Projects/>} />
         <Route path='/contact' element={<Contact/>} />
         <Route path='/internship' element={<Careers/>} />
-        <Route path='*' element={<NotFound/>} />
 
 
         <Route path='/blueprint-approvals' element={<Blueprint/>} />
@@ -138,8 +139,11 @@ function App() {
         <Route path='/project-2d' element={<Design2DProjects/>} />
         <Route path='/project-fmb' element={<FMBProjects/>} />
 
+        <Route path='/terms-condition' element={<Terms/>} />
+        <Route path='/privacy-policy' element={<Privacy/>} />
 
 
+        <Route path='*' element={<NotFound/>} />
 
 
 
@@ -147,11 +151,11 @@ function App() {
 
       <Footer/>
 
-      <div className='header-translation p-2 rounded-start position-fixed bottom-0 end-0 bg-light opacity-80' style={{zIndex: '1002'}}>
-            <h5>Translate page/ மொழிபெயர்க்க?</h5>
-            <button className={`btn fw-bold ${ln==='en'?'btn-dark':'btn-outline-dark'}`} onClick={()=>changeLanguage('en')}><i className='bi bi-translate'></i> English</button>
-            <button className={`btn fw-bold ${ln==='tn'?'btn-dark':'btn-outline-dark'}`} onClick={()=>changeLanguage('tn')}><i className='bi bi-translate'></i> தமிழ்</button>
-        </div>
+      {/* <div className='header-translation p-2 rounded-start position-fixed bottom-0 end-0 bg-light opacity-80' style={{zIndex: '1002'}}>
+          <h5>Translate page/ மொழிபெயர்க்க?</h5>
+          <button className={`btn fw-bold ${ln==='en'?'btn-dark':'btn-outline-dark'}`} onClick={()=>changeLanguage('en')}><i className='bi bi-translate'></i> English</button>
+          <button className={`btn fw-bold ${ln==='tn'?'btn-dark':'btn-outline-dark'}`} onClick={()=>changeLanguage('tn')}><i className='bi bi-translate'></i> தமிழ்</button>
+      </div> */}
 
 
       <div className="offcanvas offcanvas-start" tabIndex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel" data-bs-backdrop="static" data-bs-scroll="true">

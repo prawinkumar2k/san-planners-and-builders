@@ -8,6 +8,7 @@ import AboutHistory from '../blocks/about/AboutHistory'
 import AboutChoose from '../blocks/about/AboutChoose'
 import AboutTestimonials from '../blocks/about/AboutTestimonials'
 import { useNavigate } from 'react-router-dom'
+import TeamMembers from '../blocks/Team'
 
 const About = () => {
 
@@ -111,6 +112,7 @@ const About = () => {
       <AboutOffers Categories={Content.categories} />
       <AboutChoose choose={Content.whyChoose} />
       <AboutHistory history={Content.story} />
+      <TeamMembers/>
       <AboutTestimonials testimonials={Content.testimonials}/>
       <div className='about-sections col-11 col-md-10 col-lg-8 col-xl-6 mx-auto'>
         <h3 className="text-primary text-center fw-bolder fs-2">Join Us on Our Journey</h3>

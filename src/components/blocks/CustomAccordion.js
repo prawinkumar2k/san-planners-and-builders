@@ -317,11 +317,11 @@ const CustomAccordion = (props) => {
                 )
             })
         }
-        <div className='border rounded p-2'>
+        {/* <div className='border rounded p-2'>
             <h5>Translate page/ மொழிபெயர்க்க?</h5>
             <button className={`btn m-2 fw-bold ${props.ln==='en'?'btn-dark':'btn-outline-dark'}`} onClick={()=>handleTranslation('en')}><i className='bi bi-translate'></i> English</button>
             <button className={`btn m-2 fw-bold ${props.ln==='tn'?'btn-dark':'btn-outline-dark'}`} onClick={()=>handleTranslation('tn')}><i className='bi bi-translate'></i> தமிழ்</button>
-        </div>
+        </div> */}
     </div>
   )
 }
