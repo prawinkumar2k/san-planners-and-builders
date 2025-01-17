@@ -41,7 +41,7 @@ const History = () => {
 
 
   return (
-    <div className='pt-5 d-flex flex-wrap gap-5 justify-content-center align-items-center'>
+    <div className='pt-5 d-flex flex-wrap gap-5 justify-content-center align-items-center' style={{overflow: 'hidden'}}>
         <div className='home-about-container'>
             <div className='d-flex justify-content-center align-items-center w-100 h-100'>
                 <div className='w-75 h-75 bg-light home-about-container-inner'></div>
