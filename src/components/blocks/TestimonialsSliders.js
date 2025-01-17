@@ -29,7 +29,7 @@ function TestSlider() {
 
   return (
       <div className="slider-container">
-          <div className="sliders" ref={sliderRef} onTouchStart={animationPause} onTouchEnd={runAnimation} onMouseOver={animationPause} onMouseOut={runAnimation}>
+          <div className="sliders" ref={sliderRef} onTouchStart={animationPause} onTouchCancel={runAnimation} onTouchEnd={runAnimation} onMouseOver={animationPause} onMouseOut={runAnimation}>
           {clientFeedback.map((review, i) => (
             <div className="testimonials-card" key={i}>
               <div className="testimonials-img-container d-flex justify-content-center align-items-center">
