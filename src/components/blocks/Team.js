@@ -1,6 +1,7 @@
 import React from "react";
 import GandhiImg from '../../assets/Gandhi Sir.jpeg'
 import JeyaImg from '../../assets/Jeyalakshmi.jpg'
+import KalaiImg from '../../assets/Kalaiarasan dp.png'
 
 const teamMembers = [
   {
@@ -13,6 +14,11 @@ const teamMembers = [
     designation: "3D Moduler",
     imgSrc: JeyaImg // Replace with actual image paths
   },
+  {
+    name: "M. Kalaiarasan ",
+    designation: "Planning Engineer",
+    imgSrc: KalaiImg // Replace with actual image paths
+  }
 ];
 
 const TeamMembers = () => {
