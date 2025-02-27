@@ -1,7 +1,7 @@
 import React from "react";
 import GandhiImg from '../../assets/Gandhi Sir.jpeg'
 import JeyaImg from '../../assets/Jeyalakshmi.jpg'
-import KalaiImg from '../../assets/Kalaiarasan dp.png'
+import KalaiImg from '../../assets/Kalaiarasan dp cropped.png'
 
 const teamMembers = [
   {
