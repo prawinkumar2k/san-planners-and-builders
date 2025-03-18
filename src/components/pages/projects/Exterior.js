@@ -10,6 +10,8 @@ import Img6 from '../../../assets/projects/exterior/Img6.jpg'
 import Img7 from '../../../assets/projects/exterior/Img7.jpg'
 import Img8 from '../../../assets/projects/exterior/Img8.jpg'
 import Img9 from '../../../assets/projects/exterior/Img9.jpg'
+import Img10 from '../../../assets/projects/exterior/Img10.jpg'
+import Img11 from '../../../assets/projects/exterior/Img11.jpg'
 
 const Exterior = () => {
 
@@ -49,6 +51,14 @@ const Exterior = () => {
     {
       img: Img9,
       title: 'Exterior Design Image 9',
+    },
+    {
+      img: Img10,
+      title: 'Exterior Design Image 10',
+    },
+    {
+      img: Img11,
+      title: 'Exterior Design Image 11',
     }
   ]
 
