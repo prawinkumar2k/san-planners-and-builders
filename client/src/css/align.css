@@ -1,0 +1,35 @@
+/* One layout system for every page: 1140px content, 760px reading width */
+
+/* Justified text leaves uneven gaps between words */
+[style*="justify"], .landing-desc { text-align: left !important; }
+
+/* Page introductions sit centred under their titles */
+.app-container p.mx-auto { max-width: 760px; text-align: center !important; }
+
+/* Titles share one spacing; the underline follows the title's own alignment */
+h2.text-center { margin-top: 3rem !important; margin-bottom: 1rem !important; }
+.journey h2.text-center, .hero h2 { margin-top: 0 !important; }
+h2[data-reveal]::after { margin-left: 0 !important; margin-right: 0 !important; }
+h2.text-center[data-reveal]::after, .text-center h2[data-reveal]::after { margin-left: auto !important; margin-right: auto !important; }
+
+/* Same content width everywhere */
+.hero > .container, .about-sections, .app-container dl { max-width: 1140px; margin-left: auto; margin-right: auto; }
+.about-sections { padding-left: 12px; padding-right: 12px; }
+.why-choose-img { max-width: 420px; }
+
+/* Service cards: equal columns (4, 2 or 1) and full titles */
+.card-grid { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(260px, 280px)); justify-content: center; gap: 1.5rem; max-width: 1220px; margin-left: auto; margin-right: auto; }
+.card-grid .service-card { margin: 0 !important; width: 100%; }
+.card-grid .service-card-title { -webkit-line-clamp: 2; line-clamp: 2; font-size: 1.35rem !important; min-height: 2.4em; }
+.card-grid .service-card-desc { font-size: 1rem !important; }
+
+/* Picture and text start on the same line */
+.app-container dd { align-items: flex-start; }
+#internship-career-content { align-items: flex-start !important; max-width: 1140px; margin-left: auto; margin-right: auto; }
+
+/* show photos in their real colour and brightness */
+.card-grid .service-card-img-layer3-inner, .card-grid .service-card:hover .service-card-img-layer3-inner { mix-blend-mode: normal; filter: none; }
+.page-hero::after { background: linear-gradient(rgba(5, 13, 34, .4), rgba(5, 13, 34, .2) 40%, rgba(5, 13, 34, .85)); }
+
+/* the grey history band runs edge to edge */
+.about-sections.about-history-container, .about-history-container { max-width: none; }

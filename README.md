@@ -1,70 +1,53 @@
-# Getting Started with Create React App
+# SAN Planners & Designers
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React client and an Express API server.
 
-## Available Scripts
+```
+client/   React app (Create React App)
+server/   Express API
+  media/projects/<category>/   project photos
+  src/data/                    testimonials and job listings (JSON)
+```
 
-In the project directory, you can run:
+## Setup
 
-### `npm start`
+Requires Node 18 or newer.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm install
+cp server/.env.example server/.env   # then fill in the SMTP values
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Enquiries are emailed over SMTP. For Gmail, turn on 2-Step Verification and use an App password as `SMTP_PASS`. Some hosts block ports 465 and 587.
 
-### `npm test`
+## Scripts
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Run these from the project root.
 
-### `npm run build`
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Server on port 5080 and client on port 3000 |
+| `npm run build` | Builds the client into `client/build` |
+| `npm start` | Runs the server, which also serves `client/build` if it exists |
+| `npm test` | Server API tests |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## API
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Method | Path | Returns |
+| --- | --- | --- |
+| GET | `/api/health` | Server status |
+| GET | `/api/testimonials` | Client testimonials |
+| GET | `/api/jobs` | Internship positions and application link |
+| GET | `/api/projects/:category` | Photos for `blueprint`, `dtcp`, `interior`, `exterior`, `2d` or `fmb` |
+| POST | `/api/enquiries` | Sends a contact form enquiry (limited to 5 per 15 minutes per IP) |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Editing content
 
-### `npm run eject`
+- **Project photos:** add or remove files in `server/media/projects/<category>/`. They are listed in filename order. No rebuild or restart is needed.
+- **Testimonials and jobs:** edit the JSON files in `server/src/data/`, then restart the server.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Deployment
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**One server (simplest):** run `npm install`, `npm run build`, then `npm start` on a Node host, with the variables from `server/.env.example` set.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Separate hosts:** build the client with `REACT_APP_API_URL` set to the server's URL, and set `CLIENT_ORIGIN` on the server to the client's URL. The client host must serve `index.html` for unknown paths.
