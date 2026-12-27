@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import net from 'node:net';
 import { createApp } from '../src/app.js';
 import { renderPage } from '../src/seo.js';
+import { publishable } from '../src/routes/content.js';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 
 const env = { SMTP_HOST: 'localhost', SMTP_USER: 'site@example.com', SMTP_PASS: 'x', MAIL_TO: 'office@example.com' };
 const servers = [];
@@ -22,12 +24,19 @@ const post = (base, body) =>
     body: typeof body === 'string' ? body : JSON.stringify(body),
   });
 
-const valid = { name: 'Test', contact: '9876543210', city: 'Erode', option: 'Construction' };
+const valid = { name: 'Test', contact: '9876543210', city: 'Erode', option: 'Construction Management' };
 
-test('serves testimonials and no longer serves jobs', async () => {
+test('publishes a testimonial only when it is verified and consented', async () => {
+  const review = { name: 'A', message: 'ok' };
+  const list = [
+    { ...review, authenticityVerified: true, publishConsent: true },
+    { ...review, authenticityVerified: true, publishConsent: false },
+    { ...review, authenticityVerified: false, publishConsent: true },
+    review,
+  ];
+  assert.deepEqual(publishable(list), [review]);
   const base = await start({ env });
-  const testimonials = await (await fetch(`${base}/api/testimonials`)).json();
-  assert.equal(testimonials.length, 20);
+  assert.deepEqual(await (await fetch(`${base}/api/testimonials`)).json(), []);
   assert.equal((await fetch(`${base}/api/jobs`)).status, 404);
 });
 
@@ -118,7 +127,89 @@ test('fills page titles for crawlers and marks unknown pages', () => {
   const about = renderPage(template, '/about/');
   assert.equal(about.status, 200);
   assert.match(about.html, /<title>About Us \| SAN Planners &amp; Designers<\/title>/);
-  assert.match(about.html, /href="https:\/\/sanplanners\.com\/about"/);
-  assert.equal(renderPage(template, '/internship').status, 404);
+  assert.match(about.html, /href="https:\/\/www\.sanplanners\.com\/about"/);
+  assert.equal(renderPage(template, '/internship').status, 410);
   assert.equal(renderPage(template, '/__proto__').status, 404);
 });
+
+test('rejects bad phone numbers, link spam and header injection', async () => {
+  let mail;
+  const base = await start({ env, sendMail: async (m) => { mail = m; } });
+  assert.equal((await post(base, { ...valid, contact: 'call me' })).status, 400);
+  assert.equal((await post(base, { ...valid, contact: '12345' })).status, 400);
+  assert.equal((await post(base, { ...valid, message: 'http://a.b http://c.d www.e.f' })).status, 400);
+  assert.equal((await post(base, { ...valid, name: 'Test\r\nBcc: x@y.com' })).status, 201);
+  assert.doesNotMatch(mail.subject + mail.text.split('\n')[0], /\r|\nBcc/);
+  assert.equal((await post(base, { ...valid, message: { a: 1 } })).status, 400);
+});
+
+test('limits enquiries per visitor and in total', async () => {
+  const perVisitor = await start({ env, sendMail: async () => {} });
+  const codes = [];
+  for (let i = 0; i < 6; i += 1) codes.push((await post(perVisitor, valid)).status);
+  assert.deepEqual(codes, [201, 201, 201, 201, 201, 429]);
+
+  const total = await start({ env: { ...env, ENQUIRY_HOURLY_LIMIT: '2' }, sendMail: async () => {} });
+  await post(total, valid);
+  await post(total, valid);
+  assert.equal((await post(total, valid)).status, 429);
+});
+
+test('reports a rejected mail login without leaking details', async () => {
+  const server = net.createServer((socket) => {
+    socket.write('220 test\r\n');
+    socket.on('data', (chunk) => {
+      const line = String(chunk);
+      if (/^EHLO/i.test(line)) socket.write('250-test\r\n250 AUTH PLAIN\r\n');
+      else if (/^AUTH/i.test(line)) socket.write('535 bad credentials\r\n');
+      else socket.end('221 bye\r\n');
+    });
+  });
+  servers.push(server);
+  await new Promise((resolve) => server.listen(0, resolve));
+  const base = await start({ env: { ...env, SMTP_PORT: String(server.address().port), SMTP_ALLOW_INSECURE: 'true' } });
+  const response = await post(base, valid);
+  assert.equal(response.status, 502);
+  assert.deepEqual(await response.json(), { error: 'We could not send your enquiry right now' });
+});
+
+const seo = JSON.parse(readFileSync(new URL('../../client/src/content/seo.json', import.meta.url), 'utf8'));
+const publicFile = (name) => readFileSync(new URL(`../../client/public/${name}`, import.meta.url), 'utf8');
+
+test('page titles and descriptions are unique, and the sitemap matches them', () => {
+  const titles = Object.values(seo).map(([title]) => title);
+  const descriptions = Object.values(seo).map(([, description]) => description);
+  assert.equal(new Set(titles).size, titles.length);
+  assert.equal(new Set(descriptions).size, descriptions.length);
+  const listed = [...publicFile('sitemap.xml').matchAll(/<loc>https:\/\/www\.sanplanners\.com([^<]*)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(listed, Object.keys(seo));
+  assert.doesNotMatch(publicFile('sitemap.xml'), /intern|project-dtcp|project-fmb|terms/);
+  assert.match(publicFile('robots.txt'), /Sitemap: https:\/\/www\.sanplanners\.com\/sitemap\.xml/);
+});
+
+test('withheld client documents are not in the public media folder', async () => {
+  const media = new URL('../media/', import.meta.url);
+  for (const folder of ['projects/DTCP', 'projects/FMB', 'thumbs/DTCP', 'thumbs/FMB']) {
+    const url = new URL(`${folder}/`, media);
+    assert.equal(existsSync(url) ? readdirSync(url).length : 0, 0, folder);
+  }
+  assert.ok(!existsSync(new URL('projects/2d/Img6.png', media)));
+});
+
+test('built site: routes, redirects, removed pages and headers', { skip: !existsSync(new URL('../../client/build/index.html', import.meta.url)) }, async () => {
+  const base = await start({ env });
+  const get = (path) => fetch(base + path, { redirect: 'manual' });
+  for (const path of Object.keys(seo)) assert.equal((await get(path)).status, 200, path);
+  assert.equal((await get('/internship')).status, 410);
+  assert.equal((await get('/careers')).status, 404);
+  assert.equal((await get('/terms-condition')).headers.get('location'), '/privacy-policy');
+  assert.equal((await get('/project-dtcp')).headers.get('location'), '/dtcp-layout');
+  const missing = await get('/nope');
+  assert.equal(missing.status, 404);
+  assert.match(await missing.text(), /noindex/);
+  const home = await get('/');
+  assert.equal(home.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(home.headers.get('x-powered-by'), null);
+  assert.match(await (await get('/design-2d')).text(), /BreadcrumbList/);
+});
+

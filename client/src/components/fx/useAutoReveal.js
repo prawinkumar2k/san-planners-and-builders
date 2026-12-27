@@ -1,14 +1,15 @@
 import { useEffect } from 'react'
 
 const SELECTOR = [
-  'h2', '.about-offers-card', '.service-card', '.gallery-img', '.service-img',
+  'h2', '.sp-intro > img', '.about-offers-card', '.service-card', '.gallery-img', '.service-img',
   '.contact-card-container', '.testimonial-card', '[data-fx]',
 ].join(',')
 
 // Fades elements in as they scroll into view, including ones added later by API data.
 export default function useAutoReveal() {
   useEffect(() => {
-    if (!('IntersectionObserver' in window)) return
+    // Nothing is hidden for people who ask for less motion
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const io = new IntersectionObserver((entries) => {
       entries.filter((e) => e.isIntersecting).forEach((entry, i) => {

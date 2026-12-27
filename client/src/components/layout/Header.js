@@ -22,7 +22,7 @@ const Panel = ({ item }) => (
   </div>
 )
 
-const Header = ({ openDrawer }) => {
+const Header = () => {
   const [open, setOpen] = useState(null)
   const location = useLocation()
 
@@ -32,8 +32,8 @@ const Header = ({ openDrawer }) => {
     <nav className='p-2 navbar bg-body-tertiary d-flex justify-content-between align-items-center' aria-label='Main'>
       <div className='header-side-blocks'>
         <Link to='/' className='logo-container d-inline-block text-center' style={{ width: 'fit-content' }} aria-label='SAN Planners home'>
-          <img className='logo-icon' src={LogoIcon} alt='' />
-          <img className='logo-text' src={LogoText} alt='SAN Planners' />
+          <img className='logo-icon' src={LogoIcon} alt='' width='200' height='260' />
+          <img className='logo-text' src={LogoText} alt='SAN Planners' width='500' height='254' />
         </Link>
       </div>
 
@@ -61,7 +61,7 @@ const Header = ({ openDrawer }) => {
 
       <div className='header-side-blocks text-end'>
         <Link className='btn btn-primary rounded-pill header-cta fs-5 px-4' to='/contact'>Contact Us</Link>
-        <button type='button' className='material-symbols-outlined header-ham sp-ham' aria-label='Open menu' data-bs-toggle='offcanvas' data-bs-target='#offcanvasExample' aria-controls='offcanvasExample' onClick={openDrawer}>menu</button>
+        <button type='button' className='header-ham sp-ham' aria-label='Open menu' data-bs-toggle='offcanvas' data-bs-target='#offcanvasExample' aria-controls='offcanvasExample'><i className='bi bi-list' aria-hidden='true'></i></button>
       </div>
     </nav>
   )

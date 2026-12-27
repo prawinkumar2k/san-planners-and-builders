@@ -18,7 +18,7 @@ npm install
 cp server/.env.example server/.env   # then fill in the SMTP values
 ```
 
-Enquiries are emailed over SMTP. For Gmail, turn on 2-Step Verification and use an App password as `SMTP_PASS`. Some hosts block ports 465 and 587.
+Enquiries are emailed over SMTP. Setup steps are in `DEPLOYMENT_CHECKLIST.md`. Tests use a local mock mail server, so they never send real email.
 
 ## Scripts
 
@@ -29,21 +29,24 @@ Run these from the project root.
 | `npm run dev` | Server on port 5080 and client on port 3000 |
 | `npm run build` | Builds the client into `client/build` |
 | `npm start` | Runs the server, which also serves `client/build` if it exists |
-| `npm test` | Server API tests |
+| `npm test` | Server API tests (run `npm run build` first to include the built-site checks) |
 
 ## API
 
 | Method | Path | Returns |
 | --- | --- | --- |
 | GET | `/api/health` | Server status |
-| GET | `/api/testimonials` | Client testimonials |
+| GET | `/api/testimonials` | Testimonials that are verified and have consent |
 | GET | `/api/projects/:category` | Photos for `blueprint`, `dtcp`, `interior`, `exterior`, `2d` or `fmb` |
-| POST | `/api/enquiries` | Sends a contact form enquiry (limited to 5 per 15 minutes per IP) |
+| POST | `/api/enquiries` | Sends a contact form enquiry (5 per 15 minutes per IP, 60 per hour in total) |
 
 ## Editing content
 
 - **Project photos:** add or remove files in `server/media/projects/<category>/`. They are listed in filename order. No rebuild or restart is needed.
-- **Testimonials:** edit the JSON file in `server/src/data/`, then restart the server.
+- **Testimonials:** edit `server/src/data/testimonials.json`. Set `authenticityVerified` and `publishConsent` to `true` only with proof, then restart the server.
+- **Blueprint drawings:** never add an original sheet to `server/media/`. Put it in `private-originals/projects/blueprint/`, add its safe areas to `tools/sanitize_blueprints.py`, run it and check the result by eye.
+- **Hero photos:** 1280 px copies live in `server/media/web/`.
+- **DTCP and FMB galleries:** held back by `WITHHELD` in `client/src/content/site.js`.
 
 ## Deployment
 
@@ -57,4 +60,4 @@ Run these from the project root.
 - Page titles and descriptions: `client/src/content/seo.json` (used by the app and the server).
 - Unverified content waits in `drafts/` and is not published.
 - New project photos appear automatically. For a faster grid, add a small JPG with the same name in `server/media/thumbs/<folder>/`.
-- Set `SITE_URL` in `server/.env` if the site address is not https://sanplanners.com (also update `robots.txt`, `sitemap.xml` and `index.html`).
+- Set `SITE_URL` in `server/.env` if the site address is not https://www.sanplanners.com (also update `robots.txt`, `sitemap.xml` and `index.html`).

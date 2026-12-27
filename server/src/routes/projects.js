@@ -38,6 +38,10 @@ router.get('/:category', async (req, res, next) => {
           img: `/media/projects/${category.folder}/${encodeURIComponent(file)}`,
           // Small copy for the grid. Without one the full photo is used.
           thumb: hasSmall ? `/media/thumbs/${category.folder}/${encodeURIComponent(small)}` : undefined,
+          // Screen sized copy for banners and the home page reel
+          web: existsSync(path.join(MEDIA_DIR, 'web', category.folder, small))
+            ? `/media/web/${category.folder}/${encodeURIComponent(small)}`
+            : undefined,
           title: `${category.label} Image ${i + 1}`,
         };
       });

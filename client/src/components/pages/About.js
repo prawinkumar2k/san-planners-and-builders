@@ -1,7 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import LogoImg from '../../assets/optimized/about.jpg'
-import { SERVICES } from '../../content/services'
 import TeamMembers from '../blocks/Team'
 import TestimonialsSliders from '../blocks/TestimonialsSliders'
 
@@ -15,11 +14,14 @@ const About = () => (
   <>
     <div className='sp-wrap'>
       <div className='sp-intro'>
-        <img src={LogoImg} alt='SAN Planners team at work' />
+        <img src={LogoImg} alt='3D exterior design of a multi-storey building' width='900' height='600' />
         <div>
           <h2>Who we are</h2>
           <p className='sp-lead'>SAN Planners & Designers provides architectural planning, structural design and civil engineering services. We work with individuals and businesses, and shape each service around the needs of the project.</p>
-          <Link className='btn btn-primary rounded-pill px-4' to='/contact'>Contact us</Link>
+          <div className='d-flex flex-wrap gap-3'>
+            <Link className='btn btn-primary rounded-pill px-4' to='/contact'>Contact us</Link>
+            <Link className='btn btn-outline-primary rounded-pill px-4' to='/services'>See our services</Link>
+          </div>
         </div>
       </div>
 
@@ -35,22 +37,8 @@ const About = () => (
         </ul>
       </section>
 
-      <section>
-        <h2>What we offer</h2>
-        <ul className='sp-cards'>
-          {SERVICES.map((service) => (
-            <li key={service.path} data-fx=''>
-              <h3><Link to={service.path}>{service.name}</Link></h3>
-              <p>{service.summary}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
     <TeamMembers />
-    <section className='sp-wrap'>
-      <h2>What our clients say</h2>
-    </section>
     <TestimonialsSliders />
   </>
 )

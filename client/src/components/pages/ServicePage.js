@@ -5,7 +5,7 @@ import { whatsappLink } from '../blocks/whatsapp'
 const ServicePage = ({ service }) => (
   <article className='sp-wrap'>
     <div className='sp-intro'>
-      <img src={service.image} alt={`${service.name} at SAN Planners`} width='900' height='600' />
+      <img src={service.image} alt='' width='900' height='600' />
       <div>
         <p className='sp-lead'>{service.intro}</p>
         <p><strong>How it helps you:</strong> {service.benefit}</p>

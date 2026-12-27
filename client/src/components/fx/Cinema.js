@@ -4,8 +4,8 @@ import { mediaUrl } from '../../api'
 import '../../css/cinema.css'
 import logo from '../../assets/optimized/logo.png'
 
-const EXT = (n) => `/media/projects/exterior/Img${n}.jpg`
-const INT = (n) => `/media/projects/interior/Img${n}.jpg`
+const EXT = (n) => `/media/web/exterior/Img${n}.jpg`
+const INT = (n) => `/media/web/interior/Img${n}.jpg`
 
 // path: [title, line under the title, background photo]. The home page has its own top section.
 const PAGES = {
@@ -20,16 +20,14 @@ const PAGES = {
   '/design-2d': ['2D Design', 'Every room in its right place', INT(7)],
   '/design-3d': ['3D Design', 'Walk through your idea', INT(8)],
   '/structural-design': ['Structural Design', 'Strength you do not see', EXT(9)],
-  '/construction': ['Construction', 'From the first brick to the keys', EXT(10)],
-  '/estimation': ['Estimation & Costing', 'Know the cost before you start', INT(9)],
+  '/construction': ['Construction Management', 'From the first brick to the keys', EXT(10)],
+  '/estimation': ['Estimating & Costing', 'Know the cost before you start', INT(9)],
   '/documentation': ['Documentation', 'Paperwork made simple', INT(10)],
   '/fmb': ['FMB Services', 'Your land, measured properly', EXT(11)],
-  '/project-blueprint': ['Blueprint Projects', 'Plans that became buildings', EXT(1)],
-  '/project-dtcp': ['DTCP Projects', 'Approved layouts', EXT(3)],
+  '/project-blueprint': ['Blueprint Projects', 'Drawings for building work', EXT(1)],
   '/project-interior': ['Interior Projects', 'Spaces made for living', INT(1)],
   '/project-exterior': ['Exterior Projects', 'First impressions that last', EXT(3)],
   '/project-2d': ['2D Projects', 'Drawn with care', INT(2)],
-  '/project-fmb': ['FMB Projects', 'Land records and sketches', EXT(6)],
   '/privacy-policy': ['Privacy Policy', 'How we handle your details', EXT(4)],
 }
 
@@ -42,7 +40,7 @@ export const Curtain = () => {
 
   return (
     <div key={pathname} className={`curtain ${opening.current ? 'curtain-opening' : ''}`} aria-hidden='true'>
-      <div><img src={logo} alt='' /><i /></div>
+      <div><img src={logo} alt='' width='640' height='334' /><i /></div>
     </div>
   )
 }
@@ -66,7 +64,7 @@ export const PageHero = () => {
 
   return (
     <header className='page-hero' ref={ref} key={pathname}>
-      <div className='page-hero-photo'><img src={mediaUrl(image)} alt='' /></div>
+      <div className='page-hero-photo'><img src={mediaUrl(image)} alt='' width='1280' height='720' /></div>
       <div className='page-hero-text'>
         <p>SAN Planners</p>
         <h1 aria-label={title}>

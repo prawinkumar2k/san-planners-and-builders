@@ -35,7 +35,7 @@ const Showreel = () => {
   return (
     <div className={`reel ${playing ? '' : 'reel-paused'}`}>
       {slides.map((slide, i) => near(i) && (
-        <img key={slide.img} src={mediaUrl(slide.img)} alt={slide.title} className={i === index ? 'reel-on' : ''} />
+        <img key={slide.img} src={mediaUrl(slide.web || slide.img)} alt={slide.title} className={i === index ? 'reel-on' : ''} />
       ))}
       <div className='reel-bars'>
         {slides.map((slide, i) => (

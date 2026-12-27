@@ -1,18 +1,34 @@
 import React from 'react'
 import { CONTACT } from '../../content/site'
 
+// NEEDS FINAL MANAGEMENT REVIEW before deployment (see DEPLOYMENT_CHECKLIST.md).
+// Keep it true to the code: update it when the form, the server or an outside service changes.
 const PrivacyPolicy = () => (
   <div className='sp-wrap'>
-    <p className='sp-lead'>SAN Planners & Designers respects your privacy. This page explains what happens to the details you send us.</p>
+    <p className='sp-lead'>This page explains what happens to the details you give SAN Planners & Designers through this website.</p>
 
     <h2>What we collect</h2>
-    <p>The enquiry form collects your name, contact number, city or town, and the service you need. Email address, village, plot size, start time and message are optional.</p>
+    <p>The enquiry form asks for your name, contact number, city or town and the service you need. Email address, village, plot size, planned start time and message are optional.</p>
+    <p>Our web server also receives technical details such as your IP address. It uses the address for a short time to limit repeated form submissions. The company hosting the website may keep its own access logs.</p>
 
     <h2>How we use it</h2>
-    <p>Your enquiry is sent to our office email so that we can reply and provide services. This website does not keep a database of enquiries. We do not share your details with third parties without your consent.</p>
+    <p>We use your details to reply to you and to provide the service you ask about.</p>
 
-    <h2>Other services this site uses</h2>
-    <p>The site loads a map from Google Maps, fonts from Google Fonts and icons from the jsDelivr network. Those providers may receive technical details such as your IP address. Links to WhatsApp, Instagram and Facebook open those services, which have their own policies.</p>
+    <h2>How it reaches us and where it is kept</h2>
+    <p>The website sends your enquiry to our office by email. This website does not keep a database of enquiries. The email stays in our office mailbox, which is run by our email provider.</p>
+
+    <h2>Cookies</h2>
+    <p>This website does not set its own cookies and does not use advertising or visitor tracking tools.</p>
+
+    <h2>Other services</h2>
+    <ul>
+      <li>Icons load from the jsDelivr network, which receives technical details such as your IP address.</li>
+      <li>The office map loads from Google Maps only when you choose to show it. Google may then set cookies.</li>
+      <li>Links to WhatsApp, Instagram, Facebook and Google Maps open those services, which have their own policies.</li>
+    </ul>
+
+    <h2>How long we keep it, and your choices</h2>
+    <p>Contact us if you want to know what we hold from your enquiry, or want it corrected or deleted.</p>
 
     <h2>Changes</h2>
     <p>We may update this policy. Changes appear on this page.</p>

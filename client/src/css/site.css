@@ -105,3 +105,61 @@ main:focus { outline: none; }
   .navbar .logo-text { width: auto; height: 34px; }
   .navbar .header-side-blocks { width: auto; }
 }
+
+/* ---- polish ---- */
+.sp-wrap h2 { letter-spacing: -.015em; }
+.sp-intro { padding-block: .75rem; }
+.sp-intro > img { box-shadow: 0 24px 48px rgba(8, 26, 61, .18); aspect-ratio: 3 / 2; object-fit: cover; }
+.sp-intro > img[data-reveal='shown'] { animation: sp-unveil 1s cubic-bezier(.2, .7, .2, 1) backwards; }
+@keyframes sp-unveil { from { clip-path: inset(0 100% 0 0 round 18px); scale: 1.08; } to { clip-path: inset(0 0 0 0 round 18px); scale: 1; } }
+
+.sp-cards > li { transition: translate .25s, box-shadow .25s, border-color .25s; }
+.sp-cards > li:hover { translate: 0 -4px; box-shadow: 0 16px 32px rgba(21, 64, 143, .14); border-top-color: #36bcfa; }
+
+.card-grid .sp-service-card > img { transition: scale .5s; }
+.card-grid .sp-service-card:hover > img, .card-grid .sp-service-card:focus-visible > img { scale: 1.08; }
+.card-grid .sp-service-card > span { position: relative; background: #fff; }
+.sp-more i { display: inline-block; transition: translate .25s; }
+.sp-service-card:hover .sp-more i { translate: 5px 0; }
+
+.sp-project-card { transition: translate .25s, box-shadow .25s; }
+.sp-project-card:hover { translate: 0 -6px; box-shadow: 0 20px 40px rgba(21, 64, 143, .18); }
+
+.sp-gallery button { position: relative; overflow: hidden; }
+.sp-gallery img { transition: scale .45s; }
+.sp-gallery button:hover img, .sp-gallery button:focus-visible img { scale: 1.07; }
+.sp-zoom { position: absolute; right: 10px; bottom: 10px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: rgba(8, 26, 61, .8); color: #fff; opacity: 0; transition: opacity .25s; }
+.sp-gallery button:hover .sp-zoom, .sp-gallery button:focus-visible .sp-zoom { opacity: 1; }
+
+.sp-skeleton { display: block; aspect-ratio: 4 / 3; border-radius: 12px; background: linear-gradient(100deg, #e8eef8 40%, #f6f9fd 50%, #e8eef8 60%) 0 0 / 250% 100%; animation: sp-shimmer 1.4s linear infinite; }
+@keyframes sp-shimmer { to { background-position: -250% 0; } }
+.sp-spinner { width: 2.4rem; height: 2.4rem; margin-bottom: .75rem; border: 3px solid var(--sp-line); border-top-color: var(--sp-blue); border-radius: 50%; animation: sp-spin .8s linear infinite; }
+@keyframes sp-spin { to { rotate: 1turn; } }
+.sp-loading { grid-auto-flow: row; align-content: center; justify-items: center; }
+
+.sp-menu-link { position: relative; }
+.sp-menu-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: currentColor; scale: 0 1; transition: scale .25s; }
+.sp-menu-link:hover::after, .sp-menu-link[aria-current='page']::after { scale: 1 1; }
+
+.sp-contact { align-items: stretch; }
+.sp-contact-info { display: flex; flex-direction: column; }
+.sp-contact-info iframe { flex: 1 1 240px; min-height: 240px; }
+.sp-map-load { flex: 1 1 200px; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; border: 1px dashed rgba(255, 255, 255, .55); border-radius: 12px; background: rgba(255, 255, 255, .08); color: #fff; }
+.sp-map-load i { font-size: 2rem; }
+.sp-map-load:hover { background: rgba(255, 255, 255, .16); }
+
+/* small targets get a finger-sized hit area */
+.ft-grid li a { display: inline-block; padding-block: .2rem; min-height: 24px; }
+
+@media (max-width: 575px) {
+  .hero .hero-text .d-flex > button { width: 100%; }
+  .hero h1.sp-hero-title { font-size: 2rem !important; }
+}
+
+/* size attributes reserve space; CSS keeps the real proportions */
+.logo-icon, .logo-text { width: auto; height: auto; }
+.curtain img { height: auto; }
+.sp-caret { min-width: 28px; min-height: 28px; }
+@media (prefers-reduced-motion: reduce) { .journey-art .draw path { stroke-dashoffset: 0; } }
+/* width/height attributes only reserve space; any CSS rule can still override this */
+:where(img[width][height]) { height: auto; }

@@ -1,7 +1,7 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import ServiceBlock from '../blocks/ServiceBlock'
-import Testimonials from '../blocks/TestimonialsV2'
+import Testimonials from '../blocks/TestimonialsSliders'
 import History from '../blocks/History'
 import Journey from '../blocks/Journey'
 import Showreel from '../blocks/Showreel'
@@ -26,7 +26,7 @@ const Home = () => {
         <HeroBackdrop/>
         <div className='container'>
           <div className='hero-text'>
-            <p className='fs-5 fw-bold'><em>SAN Planners & Building Designs, Perundurai</em></p>
+            <p className='fs-5 fw-bold'><em>SAN Planners & Designers, Perundurai</em></p>
             <h1 className='sp-hero-title'>Planning, design and approvals for your building, <span>with one team.</span></h1>
             <p className='fs-5 my-4'>Building plan approvals, DTCP layouts, design, structural engineering, construction management, estimation, documentation and FMB services in Erode district.</p>
             <div className='d-flex flex-wrap gap-4 align-items-center'>

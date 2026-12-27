@@ -2,10 +2,11 @@ import React, { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { apiRequest } from '../../api'
 import { CONTACT } from '../../content/site'
+import { SERVICES } from '../../content/services'
 import { whatsappLink } from '../blocks/whatsapp'
 
-// Keep in step with OPTIONS in server/src/routes/enquiries.js
-const CATEGORIES = ['Blueprint Approvals', 'DTCP Layouts & Approvals', '3D & 2D Designs', 'Structural Designs', 'Construction', 'Estimation & Costing', 'Document', 'FMB (Sub Division)']
+// Same names as the service pages. Keep in step with OPTIONS in server/src/routes/enquiries.js
+const CATEGORIES = SERVICES.map((service) => service.enquiry)
 
 const MAP = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d303.4549607007363!2d77.58468699240515!3d11.27948553680099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba96d880618826d%3A0x7b06a1c794d65962!2sSAN%20TECHNOVATION!5e1!3m2!1sen!2sin!4v1728883631596!5m2!1sen!2sin'
 
@@ -39,6 +40,19 @@ const Field = ({ id, label, form, errors, change, required, children, ...input }
   )
 }
 
+// Google Maps is heavy and sets its own cookies, so it loads only when asked for
+const OfficeMap = () => {
+  const [show, setShow] = useState(false)
+  if (show) return <iframe title='Map to our office' src={MAP} height='240' referrerPolicy='no-referrer-when-downgrade'></iframe>
+  return (
+    <button type='button' className='sp-map-load' onClick={() => setShow(true)}>
+      <i className='bi bi-map' aria-hidden='true'></i>
+      <strong>Show the map</strong>
+      <small>Loads Google Maps, which may set cookies</small>
+    </button>
+  )
+}
+
 const Contact = () => {
   const [searchParams] = useSearchParams()
   const preset = CATEGORIES.includes(searchParams.get('service')) ? searchParams.get('service') : ''
@@ -68,7 +82,8 @@ const Contact = () => {
       setForm(EMPTY)
       setStatus({ state: 'sent' })
     } catch (error) {
-      setStatus({ state: 'failed', message: error.message })
+      // A network failure has a technical message that means nothing to a visitor
+      setStatus({ state: 'failed', message: error.name === 'Error' ? error.message : 'We could not reach our server' })
     }
   }
 
@@ -89,7 +104,7 @@ const Contact = () => {
           </ul>
           <h3>Keep these ready</h3>
           <p>Location, plot size, patta or survey number, what you plan to build and when you want to start.</p>
-          <iframe title='Map to our office' src={MAP} height='220' loading='lazy' referrerPolicy='no-referrer-when-downgrade'></iframe>
+          <OfficeMap />
         </section>
 
         <form className='sp-contact-form' noValidate onSubmit={submit}>

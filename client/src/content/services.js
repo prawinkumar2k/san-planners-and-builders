@@ -44,7 +44,7 @@ export const SERVICES = [
     benefit: 'Plots that are planned properly and easier for buyers to verify.',
   },
   {
-    path: '/design', name: 'Design (2D & 3D)', enquiry: '3D & 2D Designs', image: designImg,
+    path: '/design', name: 'Design (2D & 3D)', enquiry: 'Design (2D & 3D)', image: designImg,
     summary: '2D drawings and 3D views, so you see your building before it is built.',
     intro: 'See your building before it is built. Our 2D drawings set out the plan, and our 3D views show how it will look.',
     subServices: [
@@ -56,7 +56,7 @@ export const SERVICES = [
     benefit: 'Changes are made on paper, before they cost money on site.',
   },
   {
-    path: '/structural-design', name: 'Structural Design', enquiry: 'Structural Designs', image: structuralImg,
+    path: '/structural-design', name: 'Structural Design', enquiry: 'Structural Design', image: structuralImg,
     summary: 'Foundations and frames designed for residential, commercial and industrial buildings.',
     intro: "We design foundations and frames for residential, commercial and industrial buildings, based on the project's requirements and applicable building codes.",
     subServices: [
@@ -74,7 +74,7 @@ export const SERVICES = [
     benefit: 'A structure sized for the loads it must carry.',
   },
   {
-    path: '/construction', name: 'Construction Management', enquiry: 'Construction', image: constructionImg,
+    path: '/construction', name: 'Construction Management', enquiry: 'Construction Management', image: constructionImg,
     summary: 'Planning, procurement, supervision and consulting for your build.',
     intro: 'We manage your project from planning to execution, coordinating everyone involved with attention to time, budget and quality.',
     subServices: [
@@ -90,7 +90,7 @@ export const SERVICES = [
     benefit: 'One point of contact instead of several contractors to follow up.',
   },
   {
-    path: '/estimation', name: 'Estimating & Costing', enquiry: 'Estimation & Costing', image: estimationImg,
+    path: '/estimation', name: 'Estimating & Costing', enquiry: 'Estimating & Costing', image: estimationImg,
     summary: 'A clear cost breakdown before you start.',
     intro: 'Know the likely cost before you start. We study your drawings and give a clear breakdown to help you plan.',
     subServices: [
@@ -105,7 +105,7 @@ export const SERVICES = [
     benefit: 'Fewer surprises and support for loan applications.',
   },
   {
-    path: '/documentation', name: 'Document Services', enquiry: 'Document', image: documentImg,
+    path: '/documentation', name: 'Document Services', enquiry: 'Document Services', image: documentImg,
     summary: 'Land and property records your project needs.',
     intro: 'We help you get the land and property records your project needs.',
     subServices: [
@@ -139,7 +139,7 @@ export const SERVICES = [
 
 export const DESIGN_PAGES = [
   {
-    path: '/design-2d', name: '2D Design', enquiry: '3D & 2D Designs', image: designImg,
+    path: '/design-2d', name: '2D Design', enquiry: 'Design (2D & 3D)', image: designImg,
     intro: 'Floor plans, elevations and technical drawings that are used for approvals and guide contractors on site.',
     subServices: [
       ['Architectural Floor Plans', 'Plans that set out the layout of spaces.'],
@@ -155,7 +155,7 @@ export const DESIGN_PAGES = [
     benefit: 'Everyone on the project works from the same drawings.',
   },
   {
-    path: '/design-3d', name: '3D Design', enquiry: '3D & 2D Designs', image: designImg,
+    path: '/design-3d', name: '3D Design', enquiry: 'Design (2D & 3D)', image: designImg,
     intro: 'Visualisations that show your home or commercial building before it is built, tailored to your vision, budget and lifestyle.',
     subServices: [
       ['Architectural Design', 'Designs for residential and commercial buildings.'],

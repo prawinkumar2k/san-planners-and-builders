@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import * as bootstrap from 'bootstrap'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import Offcanvas from 'bootstrap/js/dist/offcanvas'
 import './css/App.css'
 import './css/main.css'
 import './css/fx.css'
@@ -14,7 +14,7 @@ import ScrollProgress from './components/fx/ScrollProgress'
 import Footer from './components/blocks/OldFooter'
 import { whatsappLink } from './components/blocks/whatsapp'
 import { SERVICES, DESIGN_PAGES } from './content/services'
-import { PROJECTS } from './content/site'
+import { PROJECTS, WITHHELD_ROUTES } from './content/site'
 import SEO from './content/seo.json'
 import Home from './components/pages/Home'
 import Logo from './assets/optimized/logo.png'
@@ -31,7 +31,7 @@ const NotFound = lazy(() => import('./components/pages/NotFound'))
 
 const closeDrawer = () => {
   const drawer = document.getElementById('offcanvasExample')
-  if (drawer) bootstrap.Offcanvas.getInstance(drawer)?.hide()
+  if (drawer) Offcanvas.getInstance(drawer)?.hide()
 }
 
 // Keep the tab title and description right while moving between pages
@@ -82,7 +82,7 @@ function App() {
       <Curtain />
       <PageHero />
       <main id='main' tabIndex='-1' ref={main} className='fx-page page-body' key={pathname}>
-        <Suspense fallback={<div className='sp-loading' role='status'>Loading…</div>}>
+        <Suspense fallback={<div className='sp-loading' role='status'><span className='sp-spinner' aria-hidden='true' />Loading…</div>}>
           <Routes>
             <Route path='/' element={<Home />} />
             <Route path='/about' element={<About />} />
@@ -92,6 +92,7 @@ function App() {
             ))}
             <Route path='/projects' element={<Projects />} />
             {PROJECTS.map(([id, , path]) => <Route key={id} path={path} element={<ProjectPage category={id} />} />)}
+            {WITHHELD_ROUTES.map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
             <Route path='/service-zones' element={<ServiceZones />} />
             <Route path='/contact' element={<Contact />} />
             <Route path='/privacy-policy' element={<Privacy />} />
@@ -99,9 +100,6 @@ function App() {
             <Route path='*' element={<NotFound />} />
           </Routes>
         </Suspense>
-        {pathname !== '/contact' && pathname !== '/' && (
-          <p className='sp-cta'><Link className='btn btn-outline-primary rounded-pill px-4' to='/contact'>Send your plot details</Link></p>
-        )}
       </main>
 
       <Footer />

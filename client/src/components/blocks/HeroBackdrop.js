@@ -23,7 +23,7 @@ const HeroBackdrop = () => {
 
   return (
     <div className='backdrop' ref={ref} aria-hidden='true'>
-      <img className='bd-photo' src={mediaUrl('/media/projects/exterior/Img4.jpg')} alt='' />
+      <img className='bd-photo' src={mediaUrl('/media/web/exterior/Img4.jpg')} alt='' />
       <div className='bd-glow bd-glow-a' />
       <div className='bd-glow bd-glow-b' />
     </div>

@@ -1,5 +1,4 @@
 import React from 'react'
-import CountUp from '../fx/CountUp'
 
 const STEPS = [
   ['bi-chat-dots', 'Talk to us', 'Tell us your plot location, size and what you want to build.'],
@@ -9,8 +8,6 @@ const STEPS = [
   ['bi-bricks', 'Build', 'Structural design, estimate and construction consulting.'],
   ['bi-key', 'Keys', 'You move into a home that was planned properly from the start.'],
 ]
-
-const STATS = [[8, 'services under one roof'], [6, 'project categories'], [6, 'steps from first call to keys']]
 
 const Journey = () => (
   <section className='journey'>
@@ -50,15 +47,6 @@ const Journey = () => (
         </li>
       ))}
     </ol>
-
-    <div className='journey-stats'>
-      {STATS.map(([count, label]) => (
-        <div key={label}>
-          <strong><CountUp to={count} /></strong>
-          <span>{label}</span>
-        </div>
-      ))}
-    </div>
   </section>
 )
 

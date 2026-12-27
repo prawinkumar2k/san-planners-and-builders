@@ -6,7 +6,7 @@ import { mediaUrl } from '../../api'
 
 const COLUMNS = [
   ['Services', [['Blueprint Approvals', '/blueprint-approvals'], ['DTCP Layouts', '/dtcp-layout'], ['2D & 3D Design', '/design'], ['Structural Design', '/structural-design'], ['Construction', '/construction'], ['Estimation', '/estimation'], ['Documentation', '/documentation'], ['FMB', '/fmb']]],
-  ['Our Work', [['Blueprint', '/project-blueprint'], ['DTCP', '/project-dtcp'], ['Interior', '/project-interior'], ['Exterior', '/project-exterior'], ['2D Design', '/project-2d'], ['FMB', '/project-fmb']]],
+  ['Our Work', [['Blueprint', '/project-blueprint'], ['Interior', '/project-interior'], ['Exterior', '/project-exterior'], ['2D Design', '/project-2d']]],
   ['Company', [['Home', '/'], ['About Us', '/about'], ['Projects', '/projects'], ['Service Zones', '/service-zones'], ['Contact Us', '/contact']]],
 ]
 
@@ -27,7 +27,7 @@ const Houses = () => (
   <div className='ft-strip' aria-hidden='true'>
     <div>
       {[0, 1].map((copy) => HOUSES.map((n) => (
-        <img key={copy + '-' + n} src={mediaUrl(`/media/thumbs/exterior/Img${n}.jpg`)} alt='' loading='lazy' />
+        <img key={copy + '-' + n} src={mediaUrl(`/media/thumbs/exterior/Img${n}.jpg`)} alt='' loading='lazy' width='640' height='360' />
       )))}
     </div>
   </div>
@@ -51,7 +51,7 @@ const Footer = () => (
       <div className='ft-grid'>
         <div data-fx=''>
           <h3 className='ft-brand'>SAN</h3>
-          <p>Planners & Building Designs. One team for approvals, design, structure and construction.</p>
+          <p>Planners & Designers. One team for approvals, design, structure and construction.</p>
           <div className='ft-social'>
             {SOCIALS.map(([icon, name, url]) => (
               <a key={name} href={url} target='_blank' rel='noreferrer' aria-label={name}><i className={`bi ${icon}`}></i></a>
@@ -60,12 +60,12 @@ const Footer = () => (
         </div>
         {COLUMNS.map(([title, links]) => (
           <nav key={title} aria-label={title} data-fx=''>
-            <h4>{title}</h4>
+            <h3>{title}</h3>
             <ul>{links.map(([name, path]) => <li key={path}><Link to={path}>{name}</Link></li>)}</ul>
           </nav>
         ))}
         <div data-fx=''>
-          <h4>Visit us</h4>
+          <h3>Visit us</h3>
           <p><i className='bi bi-geo-alt-fill'></i> No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</p>
           <p><a href={MAP} target='_blank' rel='noreferrer'>Get directions <i className='bi bi-arrow-up-right'></i></a></p>
           <p><i className='bi bi-telephone-fill'></i> <a href='tel:+917305469679'>+91 73054 69679</a><br /><a href='tel:+918072540319'>80725 40319</a> | <a href='tel:+916382269679'>63822 69679</a></p>

@@ -10,7 +10,7 @@
 
 .ft-body { padding: 3.5rem 1rem 1.5rem; border-top: 3px solid #38bdf8; }
 .ft-grid { max-width: 1140px; margin: 0 auto; display: grid; gap: 2rem; grid-template-columns: 1.3fr 1fr 1fr 1fr 1.5fr; }
-.ft h4 { color: #fff; font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 1.1rem; }
+.ft h3 { color: #fff; font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 1.1rem; }
 .ft ul { list-style: none; padding: 0; }
 .ft li { margin-bottom: .55rem; }
 .ft a { color: #c7d8f5; text-decoration: none; transition: color .25s; }

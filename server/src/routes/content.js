@@ -1,12 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { Router } from 'express';
 
-const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'));
+const testimonials = JSON.parse(readFileSync(new URL('../data/testimonials.json', import.meta.url), 'utf8'));
 
-const testimonials = load('testimonials');
+// A review is public only when management has set both flags to true
+export const publishable = (list) =>
+  list
+    .filter((t) => t.authenticityVerified === true && t.publishConsent === true)
+    .map(({ authenticityVerified, publishConsent, ...review }) => review);
 
 const router = Router();
 
-router.get('/testimonials', (req, res) => res.json(testimonials));
+router.get('/testimonials', (req, res) => res.json(publishable(testimonials)));
 
 export default router;

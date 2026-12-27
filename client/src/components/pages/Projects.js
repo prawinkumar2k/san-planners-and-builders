@@ -11,7 +11,7 @@ const Card = ({ category: [slug, title, path, , description] }) => {
   return (
     <li>
       <Link className='sp-project-card' to={path}>
-        {cover ? <img src={mediaUrl(cover.thumb || cover.img)} alt='' loading='lazy' /> : <span className='sp-project-blank' />}
+        {cover ? <img src={mediaUrl(cover.thumb || cover.img)} alt='' loading='lazy' width='640' height='480' /> : <span className='sp-project-blank sp-skeleton' />}
         <span className='sp-project-text'>
           <strong>{title}</strong>
           <span>{description}</span>
@@ -24,7 +24,7 @@ const Card = ({ category: [slug, title, path, , description] }) => {
 
 const Projects = () => (
   <div className='sp-wrap'>
-    <p className='sp-lead text-center'>A selection of our work in blueprints, DTCP layouts, interior and exterior design, 2D drawings and FMB.</p>
+    <p className='sp-lead text-center'>A selection of our work in building plan drawings, interior design, exterior design and 2D drawings.</p>
     <ul className='sp-projects'>
       {PROJECTS.map((category) => <Card key={category[0]} category={category} />)}
     </ul>

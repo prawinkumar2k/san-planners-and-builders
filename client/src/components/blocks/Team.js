@@ -12,12 +12,12 @@ const teamMembers = [
   {
     name: "Jeyalakshmi B",
     designation: "3D Modeller",
-    imgSrc: JeyaImg // Replace with actual image paths
+    imgSrc: JeyaImg
   },
   {
-    name: "M. Kalaiarasan ",
+    name: "M. Kalaiarasan",
     designation: "Planning Engineer",
-    imgSrc: KalaiImg // Replace with actual image paths
+    imgSrc: KalaiImg
   }
 ];
 
@@ -30,9 +30,9 @@ const TeamMembers = () => {
           <div key={index} className="col-md-4 col-sm-6 team-member">
             <div className="team-card">
               <div className="team-img-container">
-                <img src={member.imgSrc} alt={member.name} loading='lazy' className="team-img" />
+                <img src={member.imgSrc} alt={member.name} loading='lazy' width='600' height='600' className="team-img" />
               </div>
-              <h5 className="team-name text-primary">{member.name}</h5>
+              <h3 className="team-name text-primary">{member.name}</h3>
               <p className="team-role">{member.designation}</p>
             </div>
           </div>

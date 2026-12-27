@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import express from 'express';
 import cors from 'cors';
+import compression from 'compression';
 import contentRoutes from './routes/content.js';
 import projectRoutes, { MEDIA_DIR } from './routes/projects.js';
 import enquiryRoutes from './routes/enquiries.js';
@@ -14,6 +15,16 @@ const CLIENT_BUILD = fileURLToPath(new URL('../../client/build', import.meta.url
 export function createApp({ env = process.env, sendMail } = {}) {
   const app = express();
 
+  app.disable('x-powered-by');
+  app.use((req, res, next) => {
+    res.set({
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'SAMEORIGIN',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+    });
+    next();
+  });
+  app.use(compression());
   if (env.TRUST_PROXY) app.set('trust proxy', Number(env.TRUST_PROXY));
   if (env.CLIENT_ORIGIN) {
     app.use(cors({ origin: env.CLIENT_ORIGIN.split(',').map((o) => o.trim()) }));
@@ -32,9 +43,14 @@ export function createApp({ env = process.env, sendMail } = {}) {
 
   // In production the server also serves the built React app.
   if (existsSync(CLIENT_BUILD)) {
-    app.use(express.static(CLIENT_BUILD, { index: false }));
+    // Files under /static carry a content hash in their names, so they can be cached for good
+    app.use('/static', express.static(path.join(CLIENT_BUILD, 'static'), { immutable: true, maxAge: '1y' }));
+    app.use(express.static(CLIENT_BUILD, { index: false, maxAge: '1h' }));
     const template = readFileSync(path.join(CLIENT_BUILD, 'index.html'), 'utf8');
     app.get('/terms-condition', (req, res) => res.redirect(301, '/privacy-policy'));
+    // Galleries waiting for client approval. Temporary redirects: they will return.
+    app.get('/project-dtcp', (req, res) => res.redirect(302, '/dtcp-layout'));
+    app.get('/project-fmb', (req, res) => res.redirect(302, '/fmb'));
     app.get('*', (req, res) => {
       const page = renderPage(template, req.path, env.SITE_URL);
       res.status(page.status).type('html').send(page.html);

@@ -47,6 +47,7 @@ export function createSmtpSender(env) {
     requireTLS: port !== 465 && env.SMTP_ALLOW_INSECURE !== 'true',
     auth: { user: env.SMTP_USER, pass: env.SMTP_PASS },
     connectionTimeout: 10000,
+    greetingTimeout: 10000,
     socketTimeout: 15000,
   });
   return (mail) => transport.sendMail(mail);
