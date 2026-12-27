@@ -1,164 +1,132 @@
-import React, { useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import React, { useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { apiRequest } from '../../api'
+import { CONTACT } from '../../content/site'
+import { whatsappLink } from '../blocks/whatsapp'
+
+// Keep in step with OPTIONS in server/src/routes/enquiries.js
+const CATEGORIES = ['Blueprint Approvals', 'DTCP Layouts & Approvals', '3D & 2D Designs', 'Structural Designs', 'Construction', 'Estimation & Costing', 'Document', 'FMB (Sub Division)']
+
+const MAP = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d303.4549607007363!2d77.58468699240515!3d11.27948553680099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba96d880618826d%3A0x7b06a1c794d65962!2sSAN%20TECHNOVATION!5e1!3m2!1sen!2sin!4v1728883631596!5m2!1sen!2sin'
+
+const EMPTY = { name: '', contact: '', email: '', city: '', village: '', option: '', plotSize: '', timeline: '', message: '', website: '' }
+
+function validate(form) {
+  const errors = {}
+  if (!form.name.trim()) errors.name = 'Enter your name.'
+  if (!/^\+?[\d\s()-]{10,20}$/.test(form.contact.trim()) || form.contact.replace(/\D/g, '').length < 10) errors.contact = 'Enter a phone number with at least 10 digits.'
+  if (form.email.trim() && !/^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]+$/.test(form.email.trim())) errors.email = 'Check the email address.'
+  if (!form.city.trim()) errors.city = 'Enter your city or town.'
+  if (!form.option) errors.option = 'Choose a category.'
+  return errors
+}
+
+// Defined outside Contact so inputs keep focus while typing
+const Field = ({ id, label, form, errors, change, required, children, ...input }) => {
+  const props = {
+    id: `enq-${id}`, name: id, value: form[id], onChange: change, required,
+    className: `${children ? 'form-select' : 'form-control'} ${errors[id] ? 'is-invalid' : ''}`,
+    'aria-invalid': errors[id] ? true : undefined,
+    'aria-describedby': errors[id] ? `enq-${id}-error` : undefined,
+    ...input,
+  }
+  return (
+    <div className='mb-3'>
+      <label htmlFor={props.id} className='form-label'>{label}{required && <span aria-hidden='true'> *</span>}</label>
+      {children ? <select {...props}>{children}</select> : input.rows ? <textarea {...props} /> : <input {...props} />}
+      {errors[id] && <div className='invalid-feedback' id={`enq-${id}-error`}>{errors[id]}</div>}
+    </div>
+  )
+}
 
 const Contact = () => {
-
-  const formRef = useRef('')
-  const nameRef = useRef('')
-  const emailRef = useRef('')
-  const contactRef = useRef('')
-  const cityRef = useRef('')
-  const villageRef = useRef('')
-  const selectRef = useRef('')
-  const messageRef = useRef('')
-  const plotRef = useRef('')
-  const timelineRef = useRef('')
   const [searchParams] = useSearchParams()
-  const [sent, setSent] = useState(false)
+  const preset = CATEGORIES.includes(searchParams.get('service')) ? searchParams.get('service') : ''
+  const [form, setForm] = useState({ ...EMPTY, option: preset })
+  const [errors, setErrors] = useState({})
+  const [status, setStatus] = useState({ state: 'idle' })
 
-  const [mailStatus, setMailStatus] = useState(false)
-
-  const handleSubmission = (e) => {
-
-
-
-    setMailStatus(true)
-    setSent(false)
-
-    e.preventDefault()
-
-    formRef.current.classList.add("was-validated")
-
-    if(nameRef.current.value!==''&&contactRef.current.value!==''&&cityRef.current.value!==''&&selectRef.current.value!==''){
-      const enquiry = {name: nameRef.current.value, email: emailRef.current.value, contact: contactRef.current.value, city: cityRef.current.value, village: villageRef.current.value, option: selectRef.current.value, message: messageRef.current.value, plotSize: plotRef.current.value, timeline: timelineRef.current.value}
-      apiRequest('/api/enquiries', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(enquiry)})
-        .then(() => {
-          setSent(true)
-          setMailStatus(false)
-          formRef.current.classList.remove("was-validated")
-          formRef.current.reset()
-        })
-        .catch((error) => {
-          setMailStatus(false)
-          console.log('FAILED to sent Enquiry: ', error);
-          alert(error.message + '. Please call or WhatsApp us on +91 73054 69679.')
-        })
-    }
-    else{
-      alert("Please Enter the required details!")
-      setMailStatus(false)
-    }
-
-    
+  const change = (e) => {
+    const { name, value } = e.target
+    setForm((f) => ({ ...f, [name]: value }))
+    setErrors((current) => ({ ...current, [name]: undefined }))
   }
 
+  const submit = async (e) => {
+    e.preventDefault()
+    const found = validate(form)
+    setErrors(found)
+    const first = Object.keys(found)[0]
+    if (first) {
+      setStatus({ state: 'idle' })
+      document.getElementById(`enq-${first}`)?.focus()
+      return
+    }
+    setStatus({ state: 'sending' })
+    try {
+      await apiRequest('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
+      setForm(EMPTY)
+      setStatus({ state: 'sent' })
+    } catch (error) {
+      setStatus({ state: 'failed', message: error.message })
+    }
+  }
+
+  const shared = { form, errors, change }
 
   return (
-    <div className='w-100'>
-      <h2 className='text-primary fs-1 fw-bolder mt-5 text-center'>Contact Us</h2>
-      <p className='fs-5 col-11 col-md-10 col-lg-8 col-xl-6 mx-auto' style={{textAlign: 'justify'}}>We’d love to hear from you! Whether you have a question about our services, need assistance, or want to schedule a consultation, our team is ready to help.</p>
-      <div className='d-flex flex-wrap justify-content-center align-items-center'>
-        <div className='contact-card-container d-flex flex-wrap col-11 col-md-10 col-lg-10 col-xl-8 my-3'>
-          <div className='col-12 col-md-12 col-lg-6 col-xl-6 bg-primary contact-card' style={{color: 'white'}}>
-            <div className='w-100'>
-              <h3 className='mt-2 fw-bold text-center fs-2'><u>Get In Touch</u></h3>
-              <p className='fs-normal gray-font' style={{textAlign: 'justify'}}>Feel free to reach out to us through any of the following methods. We’ll get back to you as soon as possible.</p>
-              <ul className='fs-normal' style={{listStyleType: 'none'}}>
-                <li className='my-3 gray-font'><b className='text-light'><i className='bi bi-telephone bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Phone:</b> <span role='button' className='fw-bold text-light' onClick={()=>window.location.href="tel:+917305469679"}>+91 73054 69679</span> | <span role='button' onClick={()=>window.location.href="tel:+918072540319"}> 80725 40319</span> | <span role='button' onClick={()=>window.location.href="tel:+916382269679"}>63822 69679</span></li>
-                <li className='my-3 gray-font text-break' style={{boxSizing: 'border-box'}} onClick={()=>window.location.href="mailto:sanplannersperundurai@gmail.com"} role='button'><b className='text-light'><i className='bi bi-envelope bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Email:</b> <p className='text d-inline'>sanplannersperundurai@gmail.com</p></li>
-                <li className='my-3 gray-font' style={{textAlign: 'justify'}}><b className='text-light'><i className='bi bi-geo bg-light text-dark px-2 py-1 fs-5 rounded-circle'></i> Address:</b> SAN Planners & Designers, No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className='mt-4 fw-bold text-center fs-2'><u>Our Office Hours</u></h3>
-              <ul className='fs-normal'>
-                <li className='fw-bold'>Enquiry: 24/7 Available</li>
-                <li className=' gray-font'>Monday to Saturday: 9:30 AM – 6:30 PM</li>
-                <li className=' gray-font'>Sunday: Closed</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className='mt-4 fw-bold text-center fs-2'><u>Find Us on the Map</u></h3>
-              <iframe title='SAN Location' src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d303.4549607007363!2d77.58468699240515!3d11.27948553680099!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba96d880618826d%3A0x7b06a1c794d65962!2sSAN%20TECHNOVATION!5e1!3m2!1sen!2sin!4v1728883631596!5m2!1sen!2sin" height="200"  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style={{width: "100%"}}></iframe>
-            </div>
+    <div className='sp-wrap'>
+      <p className='sp-lead text-center'>Tell us about your plot and what you want to build. We will explain which services and documents you need.</p>
+      <div className='sp-contact'>
+        <section className='sp-contact-info'>
+          <h2>Get in touch</h2>
+          <ul>
+            <li><i className='bi bi-telephone-fill' aria-hidden='true'></i><span>{CONTACT.phones.map(([text, tel]) => <a key={tel} href={`tel:${tel}`}>{text}</a>)}</span></li>
+            <li><i className='bi bi-whatsapp' aria-hidden='true'></i><a href={whatsappLink()} target='_blank' rel='noreferrer'>WhatsApp us</a></li>
+            <li><i className='bi bi-envelope-fill' aria-hidden='true'></i><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+            <li><i className='bi bi-geo-alt-fill' aria-hidden='true'></i><span>{CONTACT.address}</span></li>
+            <li><i className='bi bi-clock-fill' aria-hidden='true'></i><span>{CONTACT.hours}</span></li>
+          </ul>
+          <h3>Keep these ready</h3>
+          <p>Location, plot size, patta or survey number, what you plan to build and when you want to start.</p>
+          <iframe title='Map to our office' src={MAP} height='220' loading='lazy' referrerPolicy='no-referrer-when-downgrade'></iframe>
+        </section>
+
+        <form className='sp-contact-form' noValidate onSubmit={submit}>
+          <h2>Send an enquiry</h2>
+          <p>Fields marked * are required.</p>
+          <Field id='name' label='Full name' required maxLength='100' autoComplete='name' {...shared} />
+          <Field id='contact' label='Contact number' type='tel' required maxLength='30' autoComplete='tel' {...shared} />
+          <Field id='email' label='Email address' type='email' maxLength='150' autoComplete='email' {...shared} />
+          <Field id='city' label='City or town' required maxLength='100' autoComplete='address-level2' {...shared} />
+          <Field id='village' label='Village' maxLength='100' {...shared} />
+          <Field id='option' label='Service' required {...shared}>
+            <option value='' disabled>Choose a category</option>
+            {CATEGORIES.map((name) => <option key={name} value={name}>{name}</option>)}
+          </Field>
+          <Field id='plotSize' label='Plot size' maxLength='50' placeholder='e.g. 30 x 40 ft or 3 cents' {...shared} />
+          <Field id='timeline' label='When do you plan to start?' {...shared}>
+            <option value=''>Not decided</option>
+            <option>This month</option>
+            <option>Within 3 months</option>
+            <option>Later</option>
+          </Field>
+          <Field id='message' label='Message' rows='4' maxLength='2000' {...shared} />
+
+          {/* Left empty by people, filled by form-spamming bots */}
+          <div className='sp-hp' aria-hidden='true'>
+            <label>Website<input name='website' tabIndex='-1' autoComplete='off' value={form.website} onChange={change} /></label>
           </div>
-          <form ref={formRef} className='contact-form-card needs-validation col-12 col-md-12 col-lg-6 col-xl-6' noValidate onSubmit={(e)=>{handleSubmission(e)}}>
-            <p className='fs-4 fw-bold text-primary'>Fill out the form below, and we’ll get in touch with you</p>
-            <div className="mb-3">
-              <label htmlFor="Input1" className="form-label fs-5" name="fullname">Full Name</label>
-              <input ref={nameRef} type="text" className="form-control" id="Input1" placeholder="Enter your Name" required/>
-              <div className="invalid-feedback">
-                Please enter your Fullname.
-              </div>
-            </div>
-            <div className="mb-3">
-              <label htmlFor="Input3" className="form-label fs-5" name="contact">Contact Number</label>
-              <input ref={contactRef} type="tel" className="form-control" id="Input3" placeholder="98765 43210" required/>
-              <div className="invalid-feedback">
-              Please enter your contact Number.
-              </div>
-            </div>
-            <div className="mb-3">
-              <label htmlFor="Input2" className="form-label fs-5" name="email">Email address</label>
-              <input ref={emailRef} type="email" className="form-control" id="Input2" placeholder="yourname@mail.com"/>
-            </div>
-            <div className="mb-3">
-              <label htmlFor="Input4" className="form-label fs-5" name="city">City</label>
-              <input ref={cityRef} type="text" className="form-control" id="Input4" placeholder="Eg: Perundurai" required/>
-              <div className="invalid-feedback">
-                Please enter your City.
-              </div>
-            </div>
-            <div className="mb-3">
-              <label htmlFor="Input5" className="form-label fs-5" name="village">Village</label>
-              <input ref={villageRef} type="text" className="form-control" id="Input5" placeholder="Your Village"/>
-            </div>
-            <div className='mb-3'>
-              <label htmlFor='SelectOption' className="form-label fs-5" onClick={()=>console.log(selectRef.current.value)}>Select Category</label>
-              <select ref={selectRef} className='form-select' id='SelectOption' defaultValue={searchParams.get('service') || ''} required>
-                <option value='' disabled>Choose a category</option>
-                <option value='Blueprint Approvals'>Blueprint Approvals</option>
-                <option value="DTCP Layouts & Approvals">DTCP Layouts & Approvals</option>
-                <option value="3D & 2D Designs">3D & 2D Designs</option>
-                <option value="Structural Designs">Structural Designs</option>
-                <option value="Construction">Construction</option>
-                <option value="Estimation & Costing">Estimation & Costing</option>
-                <option value="Document">Document</option>
-                <option value="FMB (Sub Division)">FMB (Sub Division)</option>
-              </select>
-              <div className="invalid-feedback">
-                Please choose a category.
-              </div>
-            </div>
-            <div className="mb-3">
-              <label htmlFor="PlotSize" className="form-label fs-5">Plot size</label>
-              <input ref={plotRef} type="text" className="form-control" id="PlotSize" maxLength="50" placeholder="Eg: 30 x 40 ft or 3 cents"/>
-            </div>
-            <div className="mb-3">
-              <label htmlFor="Timeline" className="form-label fs-5">When do you plan to start?</label>
-              <select ref={timelineRef} className='form-select' id="Timeline" defaultValue=''>
-                <option value=''>Not decided</option>
-                <option value='This month'>This month</option>
-                <option value='Within 3 months'>Within 3 months</option>
-                <option value='Later'>Later</option>
-              </select>
-            </div>
-            <div className="mb-3">
-              <label htmlFor="Textarea1" className="form-label fs-5" name="message">Message</label>
-              <textarea ref={messageRef} className="form-control" id="Textarea1" rows="3" placeholder='Your message'></textarea>
-            </div>
-            {sent && <div className='alert alert-success fx-success' role='status'><i className='bi bi-check-circle-fill'></i> Enquiry sent. We will get back to you soon.</div>}
-            <div className='d-flex gap-3 align-items-center'>
-              {!mailStatus?
-                <button type='submit' className='btn btn-primary px-4 fs-5 rounded-pill m-2'>Submit</button>: 
-                <div class="spinner-border text-primary" role="status">
-                  <span class="visually-hidden">Loading...</span>
-                </div>
-              }
-            </div>
-          </form>
-        </div>
+
+          <p className='small'>We use these details only to reply to your enquiry. See our <Link to='/privacy-policy'>privacy policy</Link>.</p>
+          <button type='submit' className='btn btn-primary rounded-pill px-4 fs-5' disabled={status.state === 'sending'}>
+            {status.state === 'sending' ? 'Sending…' : 'Send enquiry'}
+          </button>
+          <div aria-live='polite' className='mt-3'>
+            {status.state === 'sent' && <div className='alert alert-success'>Enquiry sent. We will get back to you soon.</div>}
+            {status.state === 'failed' && <div className='alert alert-danger'>{status.message}. Your details are still in the form. Please call or <a href={whatsappLink()} target='_blank' rel='noreferrer'>WhatsApp us</a>.</div>}
+          </div>
+        </form>
       </div>
     </div>
   )

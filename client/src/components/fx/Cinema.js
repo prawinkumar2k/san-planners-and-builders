@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { mediaUrl } from '../../api'
 import '../../css/cinema.css'
-import logo from '../../assets/SAN Planners Logo cropped.png'
+import logo from '../../assets/optimized/logo.png'
 
 const EXT = (n) => `/media/projects/exterior/Img${n}.jpg`
 const INT = (n) => `/media/projects/interior/Img${n}.jpg`
@@ -13,7 +13,6 @@ const PAGES = {
   '/services': ['Our Services', 'Eight services, one team', EXT(4)],
   '/projects': ['Our Projects', 'Work we are proud of', EXT(5)],
   '/contact': ['Contact Us', 'Tell us what you want to build', INT(3)],
-  '/internship': ['Internships', 'Learn and build with us', INT(5)],
   '/service-zones': ['Service Zones', 'Where we work', EXT(6)],
   '/blueprint-approvals': ['Blueprint Approvals', 'Build legally, with confidence', EXT(7)],
   '/dtcp-layout': ['DTCP Layouts', 'Layouts planned and approved', EXT(8)],
@@ -31,7 +30,6 @@ const PAGES = {
   '/project-exterior': ['Exterior Projects', 'First impressions that last', EXT(3)],
   '/project-2d': ['2D Projects', 'Drawn with care', INT(2)],
   '/project-fmb': ['FMB Projects', 'Land records and sketches', EXT(6)],
-  '/terms-condition': ['Privacy Policy', 'How we handle your details', EXT(2)],
   '/privacy-policy': ['Privacy Policy', 'How we handle your details', EXT(4)],
 }
 
@@ -56,15 +54,10 @@ export const PageHero = () => {
 
   useEffect(() => {
     if (!page) return
-    // The banner carries the title, so hide the page's own first heading
-    const heading = ref.current.parentElement.querySelector('.page-body :is(h1, h2, h3)')
-    if (heading) heading.dataset.heroDuplicate = ''
-
     const parallax = () => ref.current?.style.setProperty('--scroll', `${window.scrollY}px`)
     window.addEventListener('scroll', parallax, { passive: true })
     return () => {
       window.removeEventListener('scroll', parallax)
-      if (heading) delete heading.dataset.heroDuplicate
     }
   }, [page])
 

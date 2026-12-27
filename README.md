@@ -6,7 +6,7 @@ A React client and an Express API server.
 client/   React app (Create React App)
 server/   Express API
   media/projects/<category>/   project photos
-  src/data/                    testimonials and job listings (JSON)
+  src/data/                    testimonials (JSON)
 ```
 
 ## Setup
@@ -37,17 +37,24 @@ Run these from the project root.
 | --- | --- | --- |
 | GET | `/api/health` | Server status |
 | GET | `/api/testimonials` | Client testimonials |
-| GET | `/api/jobs` | Internship positions and application link |
 | GET | `/api/projects/:category` | Photos for `blueprint`, `dtcp`, `interior`, `exterior`, `2d` or `fmb` |
 | POST | `/api/enquiries` | Sends a contact form enquiry (limited to 5 per 15 minutes per IP) |
 
 ## Editing content
 
 - **Project photos:** add or remove files in `server/media/projects/<category>/`. They are listed in filename order. No rebuild or restart is needed.
-- **Testimonials and jobs:** edit the JSON files in `server/src/data/`, then restart the server.
+- **Testimonials:** edit the JSON file in `server/src/data/`, then restart the server.
 
 ## Deployment
 
 **One server (simplest):** run `npm install`, `npm run build`, then `npm start` on a Node host, with the variables from `server/.env.example` set.
 
 **Separate hosts:** build the client with `REACT_APP_API_URL` set to the server's URL, and set `CLIENT_ORIGIN` on the server to the client's URL. The client host must serve `index.html` for unknown paths.
+
+## Website content
+
+- Service text: `client/src/content/services.js`. Menu, contact details and project categories: `client/src/content/site.js`.
+- Page titles and descriptions: `client/src/content/seo.json` (used by the app and the server).
+- Unverified content waits in `drafts/` and is not published.
+- New project photos appear automatically. For a faster grid, add a small JPG with the same name in `server/media/thumbs/<folder>/`.
+- Set `SITE_URL` in `server/.env` if the site address is not https://sanplanners.com (also update `robots.txt`, `sitemap.xml` and `index.html`).

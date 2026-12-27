@@ -7,7 +7,7 @@ import { mediaUrl } from '../../api'
 const COLUMNS = [
   ['Services', [['Blueprint Approvals', '/blueprint-approvals'], ['DTCP Layouts', '/dtcp-layout'], ['2D & 3D Design', '/design'], ['Structural Design', '/structural-design'], ['Construction', '/construction'], ['Estimation', '/estimation'], ['Documentation', '/documentation'], ['FMB', '/fmb']]],
   ['Our Work', [['Blueprint', '/project-blueprint'], ['DTCP', '/project-dtcp'], ['Interior', '/project-interior'], ['Exterior', '/project-exterior'], ['2D Design', '/project-2d'], ['FMB', '/project-fmb']]],
-  ['Company', [['Home', '/'], ['About Us', '/about'], ['Projects', '/projects'], ['Service Zones', '/service-zones'], ['Internship', '/internship'], ['Contact Us', '/contact']]],
+  ['Company', [['Home', '/'], ['About Us', '/about'], ['Projects', '/projects'], ['Service Zones', '/service-zones'], ['Contact Us', '/contact']]],
 ]
 
 const SOCIALS = [
@@ -27,7 +27,7 @@ const Houses = () => (
   <div className='ft-strip' aria-hidden='true'>
     <div>
       {[0, 1].map((copy) => HOUSES.map((n) => (
-        <img key={copy + '-' + n} src={mediaUrl(`/media/projects/exterior/Img${n}.jpg`)} alt='' loading='lazy' />
+        <img key={copy + '-' + n} src={mediaUrl(`/media/thumbs/exterior/Img${n}.jpg`)} alt='' loading='lazy' />
       )))}
     </div>
   </div>
@@ -77,7 +77,7 @@ const Footer = () => (
 
       <div className='ft-bottom'>
         <span>© <a href='https://santechnovation.com/' target='_blank' rel='noreferrer'>SAN Technovation</a>, All rights reserved {new Date().getFullYear()}</span>
-        <span><Link to='/terms-condition'>Terms & Condition</Link> | <Link to='/privacy-policy'>Privacy Policy</Link></span>
+        <span><Link to='/privacy-policy'>Privacy Policy</Link></span>
         <button type='button' onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Back to top <i className='bi bi-arrow-up'></i></button>
       </div>
     </div>

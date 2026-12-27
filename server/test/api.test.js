@@ -2,6 +2,7 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import net from 'node:net';
 import { createApp } from '../src/app.js';
+import { renderPage } from '../src/seo.js';
 
 const env = { SMTP_HOST: 'localhost', SMTP_USER: 'site@example.com', SMTP_PASS: 'x', MAIL_TO: 'office@example.com' };
 const servers = [];
@@ -23,12 +24,11 @@ const post = (base, body) =>
 
 const valid = { name: 'Test', contact: '9876543210', city: 'Erode', option: 'Construction' };
 
-test('serves testimonials and jobs', async () => {
+test('serves testimonials and no longer serves jobs', async () => {
   const base = await start({ env });
   const testimonials = await (await fetch(`${base}/api/testimonials`)).json();
   assert.equal(testimonials.length, 20);
-  const jobs = await (await fetch(`${base}/api/jobs`)).json();
-  assert.equal(jobs.positions.length, 4);
+  assert.equal((await fetch(`${base}/api/jobs`)).status, 404);
 });
 
 test('lists project images in numeric order and serves them', async () => {
@@ -36,6 +36,8 @@ test('lists project images in numeric order and serves them', async () => {
   const images = await (await fetch(`${base}/api/projects/blueprint`)).json();
   assert.equal(images.length, 17);
   assert.match(images[1].img, /img2\.jpg$/);
+  assert.match(images[0].thumb, /^\/media\/thumbs\/blueprint\//);
+  assert.equal((await fetch(base + images[0].thumb)).status, 200);
   const file = await fetch(base + images[0].img);
   assert.equal(file.status, 200);
   assert.equal(file.headers.get('content-type'), 'image/jpeg');
@@ -104,4 +106,19 @@ test('lists only video files', async () => {
   const base = await start({ env });
   const videos = await (await fetch(`${base}/api/videos`)).json();
   assert.ok(videos.every((v) => /\.(mp4|webm)$/i.test(v.src)));
+});
+
+test('drops enquiries that fill the hidden bot field', async () => {
+  const base = await start({ env, sendMail: async () => assert.fail('should not send') });
+  assert.equal((await post(base, { ...valid, website: 'http://spam.example' })).status, 201);
+});
+
+test('fills page titles for crawlers and marks unknown pages', () => {
+  const template = '<title>x</title><meta name="description" content="x"/><link rel="canonical" href="x"/>';
+  const about = renderPage(template, '/about/');
+  assert.equal(about.status, 200);
+  assert.match(about.html, /<title>About Us \| SAN Planners &amp; Designers<\/title>/);
+  assert.match(about.html, /href="https:\/\/sanplanners\.com\/about"/);
+  assert.equal(renderPage(template, '/internship').status, 404);
+  assert.equal(renderPage(template, '/__proto__').status, 404);
 });

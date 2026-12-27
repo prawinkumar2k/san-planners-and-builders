@@ -111,8 +111,8 @@
 .video-grid figcaption { text-align: center; text-transform: capitalize; font-weight: 600; }
 
 /* cards */
-.about-offers-card, .service-card, .job-card { transition: translate .3s, box-shadow .3s; }
-.about-offers-card:hover, .service-card:hover, .job-card:hover { translate: 0 -10px; box-shadow: 0 20px 40px rgba(21,64,143,.22); }
+.about-offers-card, .service-card { transition: translate .3s, box-shadow .3s; }
+.about-offers-card:hover, .service-card:hover { translate: 0 -10px; box-shadow: 0 20px 40px rgba(21,64,143,.22); }
 .gallery-img { transition: scale .35s, box-shadow .35s; }
 .gallery-img:hover { scale: 1.05; box-shadow: 0 16px 32px rgba(8,26,61,.3); }
 

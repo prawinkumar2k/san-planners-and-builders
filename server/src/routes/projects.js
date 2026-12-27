@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -30,10 +31,16 @@ router.get('/:category', async (req, res, next) => {
     const images = files
       .filter((file) => IMAGE.test(file))
       .sort(byNumber.compare)
-      .map((file, i) => ({
-        img: `/media/projects/${category.folder}/${encodeURIComponent(file)}`,
-        title: `${category.label} Image ${i + 1}`,
-      }));
+      .map((file, i) => {
+        const small = `${path.parse(file).name}.jpg`;
+        const hasSmall = existsSync(path.join(MEDIA_DIR, 'thumbs', category.folder, small));
+        return {
+          img: `/media/projects/${category.folder}/${encodeURIComponent(file)}`,
+          // Small copy for the grid. Without one the full photo is used.
+          thumb: hasSmall ? `/media/thumbs/${category.folder}/${encodeURIComponent(small)}` : undefined,
+          title: `${category.label} Image ${i + 1}`,
+        };
+      });
     res.json(images);
   } catch (err) {
     next(err);

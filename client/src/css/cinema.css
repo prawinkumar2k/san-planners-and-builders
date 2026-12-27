@@ -20,7 +20,6 @@
 .page-hero-cue { position: absolute; z-index: 1; bottom: 1rem; font-size: 1.4rem; animation: cue 1.6s ease-in-out infinite; }
 @keyframes cue { 50% { transform: translateY(8px); opacity: .4; } }
 
-[data-hero-duplicate] { display: none !important; }
 
 /* a calmer glass header over the pictures */
 .app-container .position-sticky.top-0 > * { backdrop-filter: blur(12px); box-shadow: 0 6px 24px rgba(5, 13, 34, .18); }
@@ -29,7 +28,7 @@
 .page-body { background: radial-gradient(circle at 0 10%, rgba(56, 189, 248, .10), transparent 35%), radial-gradient(circle at 100% 60%, rgba(21, 64, 143, .10), transparent 40%); padding-bottom: 2rem; }
 
 /* cards arrive with depth */
-.about-offers-card[data-reveal="shown"], .service-card[data-reveal="shown"], .job-card[data-reveal="shown"], .gallery-img[data-reveal="shown"] { animation-name: card-in; animation-duration: .9s; }
+.about-offers-card[data-reveal="shown"], .service-card[data-reveal="shown"], .gallery-img[data-reveal="shown"] { animation-name: card-in; animation-duration: .9s; }
 @keyframes card-in { from { opacity: 0; transform: perspective(900px) translateY(60px) rotateX(18deg) scale(.94); } }
 
 @media (prefers-reduced-motion: reduce) { .curtain { display: none; } }

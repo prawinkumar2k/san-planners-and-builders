@@ -10,7 +10,7 @@ const STEPS = [
   ['bi-key', 'Keys', 'You move into a home that was planned properly from the start.'],
 ]
 
-const STATS = [[8, 'services under one roof'], [6, 'project categories'], [20, 'client testimonials']]
+const STATS = [[8, 'services under one roof'], [6, 'project categories'], [6, 'steps from first call to keys']]
 
 const Journey = () => (
   <section className='journey'>

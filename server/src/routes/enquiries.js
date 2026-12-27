@@ -2,7 +2,7 @@ import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { buildMail, createSmtpSender, isMailConfigured } from '../mailer.js';
 
-// Keep in step with the <select> options in client/src/components/pages/Contact.js
+// Keep in step with the <select> options in client/src/components/pages/Contact.js (CATEGORIES)
 const OPTIONS = [
   'Blueprint Approvals',
   'DTCP Layouts & Approvals',
@@ -45,6 +45,9 @@ export default function enquiryRoutes({ env, sendMail }) {
   });
 
   router.post('/', limiter, async (req, res) => {
+    // Hidden field that only bots fill in. Answer as if it worked and drop it.
+    if (req.body?.website) return res.status(201).json({ status: 'sent' });
+
     const { enquiry, error } = parseEnquiry(req.body);
     if (error) return res.status(400).json({ error });
 

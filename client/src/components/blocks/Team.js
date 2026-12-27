@@ -1,7 +1,7 @@
 import React from "react";
-import GandhiImg from '../../assets/Gandhi Sir.jpeg'
-import JeyaImg from '../../assets/Jeyalakshmi.jpg'
-import KalaiImg from '../../assets/Kalaiarasan dp cropped.png'
+import GandhiImg from '../../assets/optimized/gandhi.jpg'
+import JeyaImg from '../../assets/optimized/jeyalakshmi.jpg'
+import KalaiImg from '../../assets/optimized/kalaiarasan.jpg'
 
 const teamMembers = [
   {
@@ -11,7 +11,7 @@ const teamMembers = [
   },
   {
     name: "Jeyalakshmi B",
-    designation: "3D Moduler",
+    designation: "3D Modeller",
     imgSrc: JeyaImg // Replace with actual image paths
   },
   {
@@ -30,7 +30,7 @@ const TeamMembers = () => {
           <div key={index} className="col-md-4 col-sm-6 team-member">
             <div className="team-card">
               <div className="team-img-container">
-                <img src={member.imgSrc} alt={member.name} className="team-img" />
+                <img src={member.imgSrc} alt={member.name} loading='lazy' className="team-img" />
               </div>
               <h5 className="team-name text-primary">{member.name}</h5>
               <p className="team-role">{member.designation}</p>

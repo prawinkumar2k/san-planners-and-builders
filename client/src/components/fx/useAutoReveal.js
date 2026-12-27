@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 const SELECTOR = [
-  'h2', '.job-card', '.about-offers-card', '.service-card', '.gallery-img', '.service-img',
+  'h2', '.about-offers-card', '.service-card', '.gallery-img', '.service-img',
   '.contact-card-container', '.testimonial-card', '[data-fx]',
 ].join(',')
 

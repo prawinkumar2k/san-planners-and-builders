@@ -25,7 +25,6 @@ h2.text-center[data-reveal]::after, .text-center h2[data-reveal]::after { margin
 
 /* Picture and text start on the same line */
 .app-container dd { align-items: flex-start; }
-#internship-career-content { align-items: flex-start !important; max-width: 1140px; margin-left: auto; margin-right: auto; }
 
 /* show photos in their real colour and brightness */
 .card-grid .service-card-img-layer3-inner, .card-grid .service-card:hover .service-card-img-layer3-inner { mix-blend-mode: normal; filter: none; }

@@ -531,10 +531,6 @@
   line-height: 30px;
 }
 
-.job-card{
-  border-radius: 8px;
-  box-shadow: 0 0 12px #c2c2c2;
-}
 
 
 
@@ -654,9 +650,6 @@
 
 
 
-#Intern-img.visible{
-  animation: blink 1s forwards;
-}
 
 .project-card.visible{
   animation: blink 1s forwards;
@@ -963,13 +956,6 @@
     font-size: 32px;
   }
 
-  .job-card{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: start;
-    align-items: center;
-    gap: 5px;
-  }
   
 }
 
@@ -1033,12 +1019,6 @@
   .contact-form-card{
     border-radius: 0 26px 26px 0;
     padding: 38px;
-  }
-  .job-card{
-    display: flex;
-    justify-content: start;
-    align-items: center;
-    gap: 5px;
   }
 
 }

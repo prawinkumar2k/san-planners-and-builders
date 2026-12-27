@@ -1,12 +1,6 @@
 import React from 'react'
 import ServiceBlock from '../blocks/ServiceBlock'
 
-const Services = () => {
-  return (
-    <div>
-      <ServiceBlock/>
-    </div>
-  )
-}
+const Services = () => <ServiceBlock heading={false} />
 
 export default Services

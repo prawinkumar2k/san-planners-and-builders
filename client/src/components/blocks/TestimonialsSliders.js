@@ -24,13 +24,9 @@ function TestSlider() {
       <div className="slider-container">
           <div className="sliders" ref={sliderRef} onTouchStart={animationPause} onTouchCancel={runAnimation} onTouchEnd={runAnimation} onMouseOver={animationPause} onMouseOut={runAnimation}>
           {slides.map((review, i) => (
-            <div className="testimonials-card" key={i}>
+            <div className="testimonials-card" key={i} aria-hidden={i >= data.length ? true : undefined}>
               <div className="testimonials-img-container d-flex justify-content-center align-items-center">
-                <img
-                  className="testimonials-img my-3"
-                  src={`https://ui-avatars.com/api/?name=${review.imgname}&background=36BCFA&color=072e4a`}
-                  alt={review.title}
-                />
+                <span className="testimonials-img sp-initials my-3" aria-hidden="true">{review.name.replace(/^(Mr|Mrs|Ms)\.?\s*/, '').charAt(0)}</span>
               </div>
                   <div className="text-center">
                       <h3 className="text-primary my-2">{review.name}</h3>

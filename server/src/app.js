@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import express from 'express';
@@ -7,6 +7,7 @@ import contentRoutes from './routes/content.js';
 import projectRoutes, { MEDIA_DIR } from './routes/projects.js';
 import enquiryRoutes from './routes/enquiries.js';
 import videoRoutes from './routes/videos.js';
+import { renderPage } from './seo.js';
 
 const CLIENT_BUILD = fileURLToPath(new URL('../../client/build', import.meta.url));
 
@@ -31,8 +32,13 @@ export function createApp({ env = process.env, sendMail } = {}) {
 
   // In production the server also serves the built React app.
   if (existsSync(CLIENT_BUILD)) {
-    app.use(express.static(CLIENT_BUILD));
-    app.get('*', (req, res) => res.sendFile(path.join(CLIENT_BUILD, 'index.html')));
+    app.use(express.static(CLIENT_BUILD, { index: false }));
+    const template = readFileSync(path.join(CLIENT_BUILD, 'index.html'), 'utf8');
+    app.get('/terms-condition', (req, res) => res.redirect(301, '/privacy-policy'));
+    app.get('*', (req, res) => {
+      const page = renderPage(template, req.path, env.SITE_URL);
+      res.status(page.status).type('html').send(page.html);
+    });
   }
 
   app.use((err, req, res, next) => {
