@@ -79,3 +79,10 @@ See IMPLEMENTATION_REPORT.md.
 - Cards twist and flip in as they scroll into view, tilt toward the mouse and shine on hover.
 - Gallery photos, icons, buttons and jump chips have new hover motion.
 - All of it is off for visitors who ask for reduced motion.
+
+## New look and single Contact Us (2026-12-28)
+
+- Fonts: Sora for headings and Manrope for text, loaded from the jsDelivr CDN.
+- New navy, amber and off-white theme with sharper cards and buttons.
+- The desktop header shows Contact Us once, as the button.
+- Removed the "Meet Our Team" section from About, as requested.

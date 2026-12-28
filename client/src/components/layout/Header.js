@@ -17,7 +17,8 @@ const Header = () => {
       </div>
 
       <ul className='h-trend-menulist sp-menu'>
-        {MENU.map((item) => (
+        {/* Contact Us is the button on the right, so it is not repeated here */}
+        {MENU.filter((item) => item.path !== '/contact').map((item) => (
           <li key={item.title}>
             <Link className='sp-menu-link' to={item.path} aria-current={location.pathname === item.path ? 'page' : undefined}>{item.title}</Link>
           </li>
