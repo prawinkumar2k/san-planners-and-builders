@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import OverviewImg from '../../assets/optimized/about.jpg'
-import TeamMembers from '../blocks/Team'
 import { Heading } from '../blocks/HomeSections'
 import { mediaUrl } from '../../api'
 import { OVERVIEW, STORY, MILESTONES, PURPOSE, VALUES } from '../../content/about'
@@ -31,7 +30,6 @@ const Hero = () => {
         <span className='ab-place'><i className='bi bi-geo-alt-fill' aria-hidden='true'></i> Perundurai, Erode, Tamil Nadu</span>
         <div className='ab-actions'>
           <Link className='btn btn-info rounded-pill px-4' to='/services'>See our services</Link>
-          <Link className='btn btn-outline-light rounded-pill px-4' to='/about#team'>Meet our team</Link>
         </div>
       </div>
     </header>
@@ -81,8 +79,6 @@ const About = () => (
       <p className='ab-narrow'>We start by understanding what your project needs, coordinate the relevant technical information and follow suitable design and documentation procedures.</p>
       <p className='ab-narrow'>Function, technical considerations and applicable regulations are considered throughout planning and development.</p>
     </section>
-
-    <div id='team' className='ab-anchor'><TeamMembers /></div>
   </>
 )
 
