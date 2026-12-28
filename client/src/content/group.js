@@ -26,7 +26,7 @@ export const CAREER = [
   ['Automotive Robotics India', 'Assistant Manager', '2010 – 2015'],
   ['Onward Technologies', 'Project Manager, Strategic Accounts', '2015 – 2017', onward],
   ['SAN Engineering Solutions', 'Founder and Director', '2017 – present', engineering],
-  ['SAN Planners and Building Designs', 'Director', '2024 – present', planners],
+  ['SAN Planners & Building Designs', 'Director', '2024 – present', planners],
   ['SAN Technovation Pvt Ltd', 'Director', '2025 – present', technovation],
 ]
 

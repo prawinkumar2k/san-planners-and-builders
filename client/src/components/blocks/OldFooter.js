@@ -52,7 +52,7 @@ const Footer = () => (
       <div className='ft-grid'>
         <div data-fx=''>
           <h3 className='ft-brand'>SAN</h3>
-          <p>Planners & Designers. One team for approvals, design, structure and construction.</p>
+          <p>Planners & Building Designs. One team for approvals, design, structure and construction.</p>
           <div className='ft-social'>
             {SOCIALS.map(([icon, name, url]) => (
               <a key={name} href={url} target='_blank' rel='noreferrer' aria-label={name}><i className={`bi ${icon}`}></i></a>

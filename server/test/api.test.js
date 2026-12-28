@@ -126,7 +126,7 @@ test('fills page titles for crawlers and marks unknown pages', () => {
   const template = '<title>x</title><meta name="description" content="x"/><link rel="canonical" href="x"/>';
   const about = renderPage(template, '/about/');
   assert.equal(about.status, 200);
-  assert.match(about.html, /<title>About SAN Planners &amp; Designers \| Engineering Consultancy in Erode<\/title>/);
+  assert.match(about.html, /<title>About SAN Planners &amp; Building Designs \| Perundurai, Erode<\/title>/);
   assert.match(about.html, /href="https:\/\/www\.sanplanners\.com\/about"/);
   assert.equal(renderPage(template, '/internship').status, 410);
   assert.equal(renderPage(template, '/__proto__').status, 404);
@@ -217,3 +217,28 @@ test('built site: routes, redirects, removed pages and headers', { skip: !exists
   assert.match(await (await get('/projects')).text(), /BreadcrumbList/);
 });
 
+
+test('keeps one indexable address', async () => {
+  const base = await start({ env: { ...env, SITE_URL: 'http://127.0.0.1' } });
+  const port = new URL(base).port;
+  // the configured host may be indexed, any other may not
+  assert.equal((await fetch(`http://127.0.0.1:${port}/api/health`)).headers.get('x-robots-tag'), null);
+  assert.equal((await fetch(`${base}/api/health`)).headers.get('x-robots-tag'), 'noindex, nofollow');
+});
+
+test('adds page data, one-slash addresses and pre-rendered content', async () => {
+  const template = '<head><title>x</title><meta name="robots" content="x" /></head><body><div id="root"><div style="x"><img src="/a.png" /></div></div></body>';
+  const page = renderPage(template, '/services', undefined, { body: '<h1>Services</h1>', verification: 'abc"<' });
+  assert.match(page.html, /"@type":"Service"/);
+  assert.match(page.html, /content="abc&quot;&lt;"/);
+  assert.match(page.html, /class="boot-splash"[^>]*>.*<\/div><div class="boot-content"><h1>Services<\/h1><\/div><\/div>/s);
+  assert.match(renderPage(template, '/nope').html, /name="robots" content="noindex"/);
+
+  if (!existsSync(new URL('../../client/build/prerender.json', import.meta.url))) return;
+  const base = await start({ env });
+  const slash = await fetch(`${base}/about/?a=1`, { redirect: 'manual' });
+  assert.equal(slash.status, 301);
+  assert.equal(slash.headers.get('location'), '/about?a=1');
+  assert.match(await (await fetch(`${base}/about`)).text(), /<h1>Engineering Ideas Into Reality/);
+  assert.equal((await fetch(`${base}/prerender.json`)).status, 404);
+});

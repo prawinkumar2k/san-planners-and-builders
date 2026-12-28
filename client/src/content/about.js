@@ -1,12 +1,12 @@
 // Everything written on the About page. Add a value only when management has confirmed it;
 // sections and fields with no value are simply not shown.
 export const OVERVIEW = [
-  'SAN Planners & Designers is a multidisciplinary planning, architectural design and engineering consultancy based in Perundurai, Erode.',
+  'SAN Planners & Building Designs is a multidisciplinary planning, architectural design and engineering consultancy based in Perundurai, Erode.',
   'We study each project and develop solutions that balance function, design quality, technical needs and applicable regulations.',
 ]
 
 export const STORY = [
-  'SAN Planners & Designers was established to simplify architectural planning and the construction development process.',
+  'SAN Planners & Building Designs was established to simplify architectural planning and the construction development process.',
   'A building project often involves land documentation, layout planning, approvals, architectural drawings, structural design and cost estimation. SAN brings these together, helping clients understand their requirements and coordinate each stage.',
 ]
 

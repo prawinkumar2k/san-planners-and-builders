@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { apiRequest } from '../../api'
+import { track } from '../../analytics'
 import { CONTACT } from '../../content/site'
 import { SERVICES } from '../../content/services'
 import { whatsappLink } from '../blocks/whatsapp'
@@ -80,6 +81,7 @@ const Contact = () => {
     setStatus({ state: 'sending' })
     try {
       await apiRequest('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
+      track('enquiry_sent', { service: form.option })
       setForm(EMPTY)
       setStatus({ state: 'sent' })
     } catch (error) {

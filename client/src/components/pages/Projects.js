@@ -34,7 +34,8 @@ const Projects = () => {
             <h2 id={`${id}-title`}>{title}</h2>
             <p>{description}</p>
             <ProjectGallery category={id} label={title} />
-            <p className='text-end mt-3 mb-0'><Link to='/projects#all-projects'>Back to the list <i className='bi bi-arrow-up' aria-hidden='true'></i></Link></p>
+            <p className='mt-3 mb-0'><Link to={`/contact?service=${encodeURIComponent(id === 'blueprint' ? 'Blueprint Approvals' : 'Design (2D & 3D)')}`}>Ask about {title.toLowerCase()} work</Link> or read about <Link to={id === 'blueprint' ? '/services#blueprint-approvals' : '/services#design'}>the service</Link>.</p>
+            <p className='text-end mt-2 mb-0'><Link to='/projects#all-projects'>Back to the list <i className='bi bi-arrow-up' aria-hidden='true'></i></Link></p>
           </div>
         </section>
       ))}

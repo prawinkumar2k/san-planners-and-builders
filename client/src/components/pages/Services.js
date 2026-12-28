@@ -5,13 +5,32 @@ import DocumentChecklist from '../blocks/DocumentChecklist'
 import { SERVICES, DESIGN_PAGES, anchor } from '../../content/services'
 import { DETAILS } from '../../content/serviceDetails'
 import { TIPS } from '../../content/serviceTips'
+import { SEARCH } from '../../content/serviceSearch'
 
 const Questions = ({ items }) => items.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)
+
+// Galleries that show the work behind a service
+const WORK = {
+  '/blueprint-approvals': [['/projects#blueprint', 'building plan drawings']],
+  '/design': [['/projects#exterior', 'exterior designs'], ['/projects#interior', 'interior designs'], ['/projects#2d', '2D floor plans']],
+}
+const RELATED = {
+  '/blueprint-approvals': ['/design', '/structural-design', '/documentation'],
+  '/dtcp-layout': ['/fmb', '/documentation', '/blueprint-approvals'],
+  '/design': ['/blueprint-approvals', '/structural-design', '/estimation'],
+  '/structural-design': ['/design', '/construction', '/estimation'],
+  '/construction': ['/structural-design', '/estimation', '/design'],
+  '/estimation': ['/design', '/construction', '/blueprint-approvals'],
+  '/documentation': ['/fmb', '/dtcp-layout', '/blueprint-approvals'],
+  '/fmb': ['/documentation', '/dtcp-layout', '/blueprint-approvals'],
+}
+const list = (links) => links.map(([to, label], i) => <React.Fragment key={to}>{i > 0 && ', '}<Link to={to}>{label}</Link></React.Fragment>)
 
 const Service = ({ service }) => {
   const id = service.path.slice(1)
   const detail = DETAILS[service.path]
   const { tips } = TIPS[service.path]
+  const search = SEARCH[service.path]
   return (
     <section className='sv' id={id} aria-labelledby={`${id}-title`}>
       <div className='sp-wrap'>
@@ -33,6 +52,8 @@ const Service = ({ service }) => {
         <ul className='sp-cards'>
           {service.subServices.map(([title, text]) => <li key={title}><h4>{title}</h4><p>{text}</p></li>)}
         </ul>
+
+        <p>{search.also}</p>
 
         {service.path === '/design' && DESIGN_PAGES.map((page) => (
           <div className='sv-design' id={page.path.slice(1)} key={page.path}>
@@ -64,8 +85,10 @@ const Service = ({ service }) => {
 
         <div className='sp-faq sv-faq'>
           <h3>Common questions</h3>
-          <Questions items={detail.faqs} />
+          <Questions items={[...detail.faqs, ...search.faqs]} />
         </div>
+        <p className='mt-3 mb-1'>Related services: {list(RELATED[service.path].map((path) => [anchor(path), SERVICES.find((s) => s.path === path).name]))}. <Link to='/service-zones'>Areas we serve</Link>.</p>
+        {WORK[service.path] && <p className='mb-1'>See our work: {list(WORK[service.path])}.</p>}
         <p className='text-end m-0'><Link to='/services#all-services'>Back to the list <i className='bi bi-arrow-up' aria-hidden='true'></i></Link></p>
       </div>
     </section>
@@ -76,6 +99,7 @@ const Services = () => (
   <>
     <div className='sp-wrap text-center' id='all-services'>
       <p className='sp-lead text-center'>Approvals, design, structure, construction, estimation and land records, with one team. Choose a service to jump to it.</p>
+      <p>We take up work in Perundurai, Erode, Chennimalai, Gobichettipalayam, Bhavani, Sathyamangalam, Anthiyur, Tiruppur and Uthukuli. If you searched for any of these services near me, ask us about cost and fees for your plot.</p>
       <nav className='sp-chips' aria-label='Jump to a service'>
         {SERVICES.map((service) => <Link key={service.path} to={anchor(service.path)}>{service.name}</Link>)}
       </nav>

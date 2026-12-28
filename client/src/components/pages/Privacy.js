@@ -5,7 +5,7 @@ import { CONTACT } from '../../content/site'
 // Keep it true to the code: update it when the form, the server or an outside service changes.
 const PrivacyPolicy = () => (
   <div className='sp-wrap'>
-    <p className='sp-lead'>This page explains what happens to the details you give SAN Planners & Designers through this website.</p>
+    <p className='sp-lead'>This page explains what happens to the details you give SAN Planners & Building Designs through this website.</p>
 
     <h2>What we collect</h2>
     <p>The enquiry form asks for your name, contact number, city or town and the service you need. Email address, village, plot size, planned start time and message are optional.</p>
@@ -22,6 +22,7 @@ const PrivacyPolicy = () => (
 
     <h2>Other services</h2>
     <ul>
+      <li>If visit counting is switched on, Google Analytics runs only after you allow it, and receives no names, numbers or messages.</li>
       <li>Icons and fonts load from the jsDelivr network, which receives technical details such as your IP address.</li>
       <li>The office map loads from Google Maps only when you choose to show it. Google may then set cookies.</li>
       <li>Links to WhatsApp, Instagram, Facebook and Google Maps open those services, which have their own policies.</li>
@@ -37,7 +38,7 @@ const PrivacyPolicy = () => (
     <p>
       Email: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a><br />
       Phone: {CONTACT.phones.map(([text]) => text).join(' | ')}<br />
-      Address: SAN Planners & Designers, {CONTACT.address}
+      Address: SAN Planners & Building Designs, {CONTACT.address}
     </p>
   </div>
 )

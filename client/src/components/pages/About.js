@@ -25,7 +25,7 @@ const Hero = () => {
         <path pathLength='1' d='M860 440V120H1140V440ZM900 160H970V220H900ZM1030 160H1100V220H1030ZM900 270H970V330H900ZM1030 270H1100V330H1030ZM830 440H1170' />
       </svg>
       <div className='page-hero-text'>
-        <p>About SAN Planners & Designers</p>
+        <p>About SAN Planners & Building Designs</p>
         <h1>Engineering Ideas Into Reality.</h1>
         <em>We bring planning, architectural design, structural engineering and development support together to turn project requirements into practical, functional and well-planned spaces.</em>
         <span className='ab-place'><i className='bi bi-geo-alt-fill' aria-hidden='true'></i> Perundurai, Erode, Tamil Nadu</span>

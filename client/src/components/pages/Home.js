@@ -19,7 +19,7 @@ const Home = () => {
         <HeroBackdrop/>
         <div className='container'>
           <div className='hero-text'>
-            <p className='fs-5 fw-bold'><em>SAN Planners & Designers, Perundurai</em></p>
+            <p className='fs-5 fw-bold'><em>SAN Planners & Building Designs, Perundurai</em></p>
             <h1 className='sp-hero-title'>From land to <span>landmark.</span></h1>
             <p className='sp-hero-sub'>Integrated planning, design and engineering solutions</p>
             <p className='fs-5 my-4'>From building plan approvals and land development to architectural design, structural engineering and construction management, we bring your project together under one roof.</p>
