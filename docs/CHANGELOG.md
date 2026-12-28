@@ -111,3 +111,8 @@ See IMPLEMENTATION_REPORT.md.
 
 - Real page text in the first HTML, richer structured data, one indexable address, consent-based analytics support, internal links.
 - Keyword list (513) as CSV and PDF, and SEO reports.
+
+## Folder clean-up (2026-12-28)
+
+- Documents moved into `docs/`, logo originals into `brand/`; unused images and files removed.
+- Coimbatore, Salem and Namakkal added as service areas (confirmed by the company, as were "25+ years" and "100+ projects").

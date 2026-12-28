@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ZONE_GROUPS } from '../content/site'
+import { ZONE_GROUPS } from '../../content/site'
 
 function ServiceZones() {
 

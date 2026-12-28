@@ -40,7 +40,7 @@ const PAGES = {
   '/about': load('components/pages/About.js'),
   '/services': load('components/pages/Services.js'),
   '/projects': load('components/pages/Projects.js'),
-  '/service-zones': load('components/ServiceZones.js'),
+  '/service-zones': load('components/pages/ServiceZones.js'),
   '/contact': load('components/pages/Contact.js'),
   '/privacy-policy': load('components/pages/Privacy.js'),
 }

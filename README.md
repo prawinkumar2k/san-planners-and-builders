@@ -1,12 +1,21 @@
-# SAN Planners & Designers
+# SAN Planners & Building Designs
 
-A React client and an Express API server.
+Website of SAN Planners & Building Designs, Perundurai: a React client and an Express API server.
+
+Documents are in [docs/](docs/README.md).
 
 ```
 client/   React app (Create React App)
+  public/    files served as they are
+  scripts/   pre-rendering after the build
+  src/       components (pages, blocks, layout, fx), content, css, assets
 server/   Express API
   media/projects/<category>/   project photos
   src/data/                    testimonials (JSON)
+  test/                        API and built-site tests
+tools/    SEO check, keyword list and blueprint clean-up scripts
+docs/     deployment guide, change log, content drafts
+brand/    original logo files
 ```
 
 ## Setup
@@ -18,7 +27,7 @@ npm install
 cp server/.env.example server/.env   # then fill in the SMTP values
 ```
 
-Enquiries are emailed over SMTP. Setup steps are in `DEPLOYMENT_CHECKLIST.md`. Tests use a local mock mail server, so they never send real email.
+Enquiries are emailed over SMTP. Setup steps are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Tests use a local mock mail server, so they never send real email.
 
 ## Scripts
 
@@ -58,6 +67,6 @@ Run these from the project root.
 
 - Service text: `client/src/content/services.js`. Menu, contact details and project categories: `client/src/content/site.js`.
 - Page titles and descriptions: `client/src/content/seo.json` (used by the app and the server).
-- Unverified content waits in `drafts/` and is not published.
+- Unverified content waits in `docs/content-drafts/` and is not published.
 - New project photos appear automatically. For a faster grid, add a small JPG with the same name in `server/media/thumbs/<folder>/`.
 - Set `SITE_URL` in `server/.env` if the site address is not https://www.sanplanners.com (also update `robots.txt`, `sitemap.xml` and `index.html`).
