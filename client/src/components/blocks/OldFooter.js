@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { whatsappLink } from './whatsapp'
 import '../../css/footer.css'
 import { mediaUrl } from '../../api'
@@ -33,13 +33,9 @@ const Houses = () => (
   </div>
 )
 
-const Footer = () => {
-  const { pathname } = useLocation()
-  return (
+const Footer = () => (
   <footer className='ft'>
     <div className='ft-sky'>
-      {/* The About page ends with its own call to action */}
-      {pathname !== '/about' && (
         <div className='ft-cta' data-fx=''>
           <p>Let's discuss your project</p>
           <h2>Every great project starts with the right plan</h2>
@@ -49,7 +45,6 @@ const Footer = () => {
             <Link className='btn btn-outline-light rounded-pill fs-5 px-4' to='/contact'>Request a consultation</Link>
           </div>
         </div>
-      )}
       <Houses />
     </div>
 
@@ -88,7 +83,6 @@ const Footer = () => {
       </div>
     </div>
   </footer>
-  )
-}
+)
 
 export default Footer

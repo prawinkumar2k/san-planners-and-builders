@@ -18,7 +18,7 @@ const ALL_PROJECTS = [
 
 // Held back until the company confirms the work is its own and the client agrees.
 // Remove a name from this list once its photos are approved.
-export const WITHHELD = { dtcp: '/dtcp-layout', fmb: '/fmb' }
+export const WITHHELD = { dtcp: '/services#dtcp-layout', fmb: '/services#fmb' }
 export const PROJECTS = ALL_PROJECTS.filter(([id]) => !WITHHELD[id])
 export const WITHHELD_ROUTES = ALL_PROJECTS.filter(([id]) => WITHHELD[id]).map(([id, , path]) => [path, WITHHELD[id]])
 

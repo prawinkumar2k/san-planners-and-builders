@@ -10,6 +10,8 @@ import enquiryRoutes from './routes/enquiries.js';
 import videoRoutes from './routes/videos.js';
 import { renderPage } from './seo.js';
 
+const SERVICE_SLUGS = ['blueprint-approvals', 'dtcp-layout', 'design', 'design-2d', 'design-3d', 'structural-design', 'construction', 'estimation', 'documentation', 'fmb'];
+
 const CLIENT_BUILD = fileURLToPath(new URL('../../client/build', import.meta.url));
 
 export function createApp({ env = process.env, sendMail } = {}) {
@@ -49,8 +51,10 @@ export function createApp({ env = process.env, sendMail } = {}) {
     const template = readFileSync(path.join(CLIENT_BUILD, 'index.html'), 'utf8');
     app.get('/terms-condition', (req, res) => res.redirect(301, '/privacy-policy'));
     // Galleries waiting for client approval. Temporary redirects: they will return.
-    app.get('/project-dtcp', (req, res) => res.redirect(302, '/dtcp-layout'));
-    app.get('/project-fmb', (req, res) => res.redirect(302, '/fmb'));
+    app.get('/project-dtcp', (req, res) => res.redirect(302, '/services#dtcp-layout'));
+    app.get('/project-fmb', (req, res) => res.redirect(302, '/services#fmb'));
+    // Each service is a section of /services now, so its text exists in one place only
+    for (const slug of SERVICE_SLUGS) app.get(`/${slug}`, (req, res) => res.redirect(301, `/services#${slug}`));
     app.get('*', (req, res) => {
       const page = renderPage(template, req.path, env.SITE_URL);
       res.status(page.status).type('html').send(page.html);

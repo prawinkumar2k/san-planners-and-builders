@@ -7,8 +7,6 @@ const DEFAULT_SITE = 'https://www.sanplanners.com';
 const GONE = ['/internship'];
 
 const PARENTS = [
-  [/^\/design-(2d|3d)$/, ['/services', '/design']],
-  [/^\/(blueprint-approvals|dtcp-layout|design|structural-design|construction|estimation|documentation|fmb)$/, ['/services']],
   [/^\/project-/, ['/projects']],
 ];
 

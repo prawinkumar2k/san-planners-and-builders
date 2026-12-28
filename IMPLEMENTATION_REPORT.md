@@ -69,3 +69,10 @@
 - Testimonials stay hidden until verified.
 
 **Timing:** start 2026-12-28 10:14:57 +0530, end 2026-12-28 10:53:47 +0530, 38 minutes (includes the one-page Services request and waiting on a slow build).
+
+## One content, one page (28 December 2026)
+
+- The ten separate service pages now redirect (301) to their sections on /services. This replaces the earlier note that they still exist.
+- Home: removed the About block, portfolio preview, capabilities, coverage, FAQ and address bar.
+- About: removed counts, expertise, industries, method, capabilities, differentiators, coverage, testimonials and its own closing block.
+- Rule for new work: check other pages before adding a section, and link instead of copying.

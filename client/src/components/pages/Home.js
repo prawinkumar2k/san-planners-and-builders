@@ -2,14 +2,12 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import ServiceBlock from '../blocks/ServiceBlock'
 import Testimonials from '../blocks/TestimonialsSliders'
-import History from '../blocks/History'
 import Journey from '../blocks/Journey'
 import Showreel from '../blocks/Showreel'
 import Marquee from '../blocks/Marquee'
 import HeroBackdrop from '../blocks/HeroBackdrop'
 import VideoSection from '../blocks/VideoSection'
-import { CONTACT } from '../../content/site'
-import { Highlights, Sectors, WhySan, Portfolio, Capabilities, Coverage, Faq } from '../blocks/HomeSections'
+import { Highlights, Sectors, WhySan } from '../blocks/HomeSections'
 import "../../css/Test.css"
 
 const SOCIALS = [
@@ -44,23 +42,14 @@ const Home = () => {
           <Showreel/>
         </div>
       </section>
-      <div className='hero-bar'>
-        <span><i className='bi bi-geo-alt-fill'></i> <b>Address: </b>{CONTACT.address}</span>
-        <span><i className='bi bi-telephone-fill'></i> <b>Contact: </b><a href='tel:+917305469679'>+91 73054 69679</a> | <a href='tel:+918072540319'>80725 40319</a> | <a href='tel:+916382269679'>63822 69679</a></span>
-      </div>
       <Marquee/>
       <Highlights/>
-      <History/>
       <ServiceBlock/>
       <Sectors/>
       <WhySan/>
-      <Portfolio/>
       <Journey/>
       <VideoSection/>
-      <Capabilities/>
-      <Coverage/>
       <Testimonials/>
-      <Faq/>
     </div>
   )
 }
