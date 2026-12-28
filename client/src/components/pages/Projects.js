@@ -1,34 +1,46 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React, { useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { PROJECTS } from '../../content/site'
-import useApi from '../../hooks/useApi'
-import { mediaUrl } from '../../api'
+import ProjectGallery from '../blocks/Gallery/ProjectGallery'
 
-const Card = ({ category: [slug, title, path, , description] }) => {
-  const { data } = useApi(`/api/projects/${slug}`)
-  const cover = data?.[0]
+const Projects = () => {
+  const { hash } = useLocation()
+
+  // Galleries grow as their photos arrive, so keep the chosen one in view for a moment
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1))
+    if (!target || !('ResizeObserver' in window)) return
+    const watcher = new ResizeObserver(() => target.scrollIntoView())
+    watcher.observe(target.parentElement)
+    const stop = () => watcher.disconnect()
+    const timer = setTimeout(stop, 3000)
+    // Never pull the page back once the visitor scrolls
+    window.addEventListener('wheel', stop, { once: true, passive: true })
+    window.addEventListener('touchstart', stop, { once: true, passive: true })
+    return () => { stop(); clearTimeout(timer) }
+  }, [hash])
 
   return (
-    <li>
-      <Link className='sp-project-card' to={path}>
-        {cover ? <img src={mediaUrl(cover.thumb || cover.img)} alt='' loading='lazy' width='640' height='480' /> : <span className='sp-project-blank sp-skeleton' />}
-        <span className='sp-project-text'>
-          <strong>{title}</strong>
-          <span>{description}</span>
-          {data && <em>{data.length} photos</em>}
-        </span>
-      </Link>
-    </li>
+    <div>
+      <div className='sp-wrap text-center' id='all-projects'>
+        <p className='sp-lead text-center'>A selection of our work in building plan drawings, interior design, exterior design and 2D drawings. Select a photo to view it large.</p>
+        <nav className='sp-chips' aria-label='Jump to a category'>
+          {PROJECTS.map(([id, title, path]) => <Link key={id} to={path}>{title}</Link>)}
+        </nav>
+      </div>
+      {PROJECTS.map(([id, title, , , description]) => (
+        <section className='sv' id={id} key={id} aria-labelledby={`${id}-title`}>
+          <div className='sp-wrap'>
+            <h2 id={`${id}-title`}>{title}</h2>
+            <p>{description}</p>
+            <ProjectGallery category={id} label={title} />
+            <p className='text-end mt-3 mb-0'><Link to='/projects#all-projects'>Back to the list <i className='bi bi-arrow-up' aria-hidden='true'></i></Link></p>
+          </div>
+        </section>
+      ))}
+      <p className='text-center mt-4'><Link className='btn btn-primary rounded-pill px-4' to='/contact'>Discuss your project</Link></p>
+    </div>
   )
 }
-
-const Projects = () => (
-  <div className='sp-wrap'>
-    <p className='sp-lead text-center'>A selection of our work in building plan drawings, interior design, exterior design and 2D drawings.</p>
-    <ul className='sp-projects'>
-      {PROJECTS.map((category) => <Card key={category[0]} category={category} />)}
-    </ul>
-  </div>
-)
 
 export default Projects

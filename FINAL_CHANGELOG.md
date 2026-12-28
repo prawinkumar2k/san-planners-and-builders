@@ -43,3 +43,20 @@
 ## About page V2 and one-page Services
 
 See IMPLEMENTATION_REPORT.md.
+
+## One content, one page (28 December 2026)
+
+- The ten separate service pages now redirect (301) to their sections on /services. This replaces the earlier note that they still exist.
+- Home: removed the About block, portfolio preview, capabilities, coverage, FAQ and address bar.
+- About: removed counts, expertise, industries, method, capabilities, differentiators, coverage, testimonials and its own closing block.
+- Rule for new work: check other pages before adding a section, and link instead of copying.
+
+## One-page Projects (28 December 2026)
+
+- All galleries are sections of /projects. The old gallery addresses redirect there (301). Services and Projects are plain header links.
+
+## Service Zones as one plain link (2026-12-28)
+
+- The header "Service Zones" item has no dropdown; it opens the single Service Zones page.
+- Added jump buttons for the eight lists on that page.
+- Removed the now unused dropdown code and styles.

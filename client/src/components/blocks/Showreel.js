@@ -14,8 +14,8 @@ const Showreel = () => {
   const slides = useMemo(() => {
     if (!exterior || !interior) return []
     return [0, 1, 2, 3, 4].flatMap((i) => [
-      exterior[i] && { ...exterior[i], label: 'Exterior design', path: '/project-exterior' },
-      interior[i] && { ...interior[i], label: 'Interior design', path: '/project-interior' },
+      exterior[i] && { ...exterior[i], label: 'Exterior design', path: '/projects#exterior' },
+      interior[i] && { ...interior[i], label: 'Interior design', path: '/projects#interior' },
     ]).filter(Boolean)
   }, [exterior, interior])
 

@@ -1,12 +1,12 @@
 import React from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { whatsappLink } from './whatsapp'
 import '../../css/footer.css'
 import { mediaUrl } from '../../api'
 
 const COLUMNS = [
   ['Services', [['Blueprint Approvals', '/services#blueprint-approvals'], ['DTCP Layouts', '/services#dtcp-layout'], ['2D & 3D Design', '/services#design'], ['Structural Design', '/services#structural-design'], ['Construction', '/services#construction'], ['Estimation', '/services#estimation'], ['Documentation', '/services#documentation'], ['FMB', '/services#fmb']]],
-  ['Our Work', [['Blueprint', '/project-blueprint'], ['Interior', '/project-interior'], ['Exterior', '/project-exterior'], ['2D Design', '/project-2d']]],
+  ['Our Work', [['Blueprint', '/projects#blueprint'], ['Interior', '/projects#interior'], ['Exterior', '/projects#exterior'], ['2D Design', '/projects#2d']]],
   ['Company', [['Home', '/'], ['About Us', '/about'], ['Projects', '/projects'], ['Service Zones', '/service-zones'], ['Contact Us', '/contact']]],
 ]
 
@@ -33,13 +33,9 @@ const Houses = () => (
   </div>
 )
 
-const Footer = () => {
-  const { pathname } = useLocation()
-  return (
+const Footer = () => (
   <footer className='ft'>
     <div className='ft-sky'>
-      {/* The About page ends with its own call to action */}
-      {pathname !== '/about' && (
         <div className='ft-cta' data-fx=''>
           <p>Let's discuss your project</p>
           <h2>Every great project starts with the right plan</h2>
@@ -49,7 +45,6 @@ const Footer = () => {
             <Link className='btn btn-outline-light rounded-pill fs-5 px-4' to='/contact'>Request a consultation</Link>
           </div>
         </div>
-      )}
       <Houses />
     </div>
 
@@ -88,7 +83,6 @@ const Footer = () => {
       </div>
     </div>
   </footer>
-  )
-}
+)
 
 export default Footer

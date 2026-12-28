@@ -13,7 +13,7 @@ import useAutoReveal from './components/fx/useAutoReveal'
 import ScrollProgress from './components/fx/ScrollProgress'
 import Footer from './components/blocks/OldFooter'
 import { whatsappLink } from './components/blocks/whatsapp'
-import { SERVICES, DESIGN_PAGES } from './content/services'
+import { SERVICES, DESIGN_PAGES, anchor } from './content/services'
 import { PROJECTS, WITHHELD_ROUTES } from './content/site'
 import SEO from './content/seo.json'
 import Home from './components/pages/Home'
@@ -21,9 +21,7 @@ import Logo from './assets/optimized/logo.png'
 
 const About = lazy(() => import('./components/pages/About'))
 const Services = lazy(() => import('./components/pages/Services'))
-const ServicePage = lazy(() => import('./components/pages/ServicePage'))
 const Projects = lazy(() => import('./components/pages/Projects'))
-const ProjectPage = lazy(() => import('./components/pages/ProjectPage'))
 const ServiceZones = lazy(() => import('./components/ServiceZones'))
 const Contact = lazy(() => import('./components/pages/Contact'))
 const Privacy = lazy(() => import('./components/pages/Privacy'))
@@ -87,11 +85,9 @@ function App() {
             <Route path='/' element={<Home />} />
             <Route path='/about' element={<About />} />
             <Route path='/services' element={<Services />} />
-            {[...SERVICES, ...DESIGN_PAGES].map((service) => (
-              <Route key={service.path} path={service.path} element={<ServicePage service={service} />} />
-            ))}
+            {[...SERVICES, ...DESIGN_PAGES].map(({ path }) => <Route key={path} path={path} element={<Navigate to={anchor(path)} replace />} />)}
             <Route path='/projects' element={<Projects />} />
-            {PROJECTS.map(([id, , path]) => <Route key={id} path={path} element={<ProjectPage category={id} />} />)}
+            {PROJECTS.map(([id, , path]) => <Route key={id} path={`/project-${id}`} element={<Navigate to={path} replace />} />)}
             {WITHHELD_ROUTES.map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
             <Route path='/service-zones' element={<ServiceZones />} />
             <Route path='/contact' element={<Contact />} />
