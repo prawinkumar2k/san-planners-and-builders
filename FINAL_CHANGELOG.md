@@ -100,3 +100,9 @@ See IMPLEMENTATION_REPORT.md.
 
 - Added a founder profile with career journey, and the three group companies with SAN Planners highlighted.
 - Details and images were supplied by the company. Confirm "25+ years" and "100+ projects" before going live.
+
+## Brand name and search details (2026-12-28)
+
+- One name everywhere: SAN Planners & Building Designs.
+- New page titles and descriptions with services and places.
+- Fuller business details for search engines; a short summary for visitors without scripts.

@@ -36,6 +36,10 @@ export function renderPage(template, pathname, site = DEFAULT_SITE) {
   html = meta(html, 'property="og:url"', url);
   html = meta(html, 'property="og:image"', escape(`${base}/og-image.jpg`));
   html = html.replace(/(<link rel="canonical" href=")[^"]*/, (m, start) => start + url);
+  if (known) {
+    const summary = `<h1>${escape(title)}</h1><p>${escape(description)}</p><p>Call +91 73054 69679. No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Perundurai, Erode 638052.</p><p>${Object.keys(PAGES).map((path) => `<a href="${path}">${escape(pageName(path))}</a>`).join(' ')}</p>`;
+    html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, () => `<noscript>${summary}</noscript>`);
+  }
   html = html.replace('</head>', () => (known ? `${breadcrumbs(clean, base)}</head>` : '<meta name="robots" content="noindex"/></head>'));
 
   return { status: known ? 200 : GONE.includes(clean) ? 410 : 404, html };
