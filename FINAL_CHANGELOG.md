@@ -71,5 +71,5 @@ See IMPLEMENTATION_REPORT.md.
 
 ## Service tips (2026-12-28)
 
-- Added a "Good to know" list to each of the 8 services, with official Tamil Nadu portal links where relevant.
+- Added a "Good to know" list to each of the 8 services. No links to outside websites.
 - No fees, size limits or deadlines are quoted. An engineer should check the text.
