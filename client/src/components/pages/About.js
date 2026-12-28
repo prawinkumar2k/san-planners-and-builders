@@ -76,14 +76,13 @@ const About = () => (
       </ul>
     </section>
 
-    <div id='team' className='ab-anchor'><TeamMembers /></div>
-
     <section className='sp-wrap text-center'>
       <Heading eyebrow='Quality and responsibility' title='Thoughtful design. Responsible engineering.' />
       <p className='ab-narrow'>We start by understanding what your project needs, coordinate the relevant technical information and follow suitable design and documentation procedures.</p>
       <p className='ab-narrow'>Function, technical considerations and applicable regulations are considered throughout planning and development.</p>
     </section>
 
+    <div id='team' className='ab-anchor'><TeamMembers /></div>
   </>
 )
 

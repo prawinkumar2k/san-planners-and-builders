@@ -98,15 +98,14 @@ function ServiceZones() {
         <nav className='sp-chips px-3' aria-label='Jump to a list'>
           {ZONE_GROUPS.map(([title, id]) => <Link key={id} to={`/service-zones#${id}`}>{title}</Link>)}
         </nav>
-        <div className='lists-container '>
-            <div className='lists-container-block'>
-                <div className='list-container'>
+        <div className='sp-wrap sp-zones'>
+                <div className='sp-zone'>
                     <h2 className='sp-zone-title' id='corporation'>Corporation</h2>
                     <ul>
                         <li>Erode</li>
                     </ul>
                 </div>
-                <div className='list-container'>
+                <div className='sp-zone'>
                     <h2 className='sp-zone-title' id='municipality'>Municipality</h2>
                     <ul>
                         {
@@ -118,7 +117,7 @@ function ServiceZones() {
                         }
                     </ul>
                 </div>
-                <div className='list-container'>
+                <div className='sp-zone'>
                     <h2 className='sp-zone-title' id='dtcp-offices'>DTCP District Offices</h2>
                     <ul>
                         {
@@ -130,9 +129,7 @@ function ServiceZones() {
                         }
                     </ul>
                 </div>
-            </div>
-            <div>
-                <div className='list-container'>
+                <div className='sp-zone'>
                     <h2 className='sp-zone-title' id='taluka'>Taluka</h2>
                     <ul>
                         {
@@ -144,7 +141,7 @@ function ServiceZones() {
                         }
                     </ul>
                 </div>
-                <div className='list-container'>
+                <div className='sp-zone'>
                     <h2 className='sp-zone-title' id='union-offices'>Union Offices</h2>
                     <ul>
                         {
@@ -156,8 +153,7 @@ function ServiceZones() {
                         }
                     </ul>
                 </div>
-            </div>
-            <div className='list-container'>
+            <div className='sp-zone'>
                 <h2 className='sp-zone-title' id='sub-registrar'>Sub-Registrar Offices</h2>
                 <ul>
                     {
@@ -169,7 +165,7 @@ function ServiceZones() {
                     }
                 </ul>
             </div>
-            <div className='list-container'>
+            <div className='sp-zone'>
                 <h2 className='sp-zone-title' id='town-panchayats'>Town Panchayats</h2>
                 <ul>
                     {
@@ -181,7 +177,7 @@ function ServiceZones() {
                     }
                 </ul>
             </div>
-            <div className='list-container'>
+            <div className='sp-zone'>
                 <h2 className='sp-zone-title' id='villages'>Villages</h2>
                 <ul>
                     {

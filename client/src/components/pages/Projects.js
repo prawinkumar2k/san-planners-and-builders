@@ -23,7 +23,7 @@ const Projects = () => {
   return (
     <div>
       <div className='sp-wrap text-center' id='all-projects'>
-        <p className='sp-lead text-center'>A selection of our work in building plan drawings, interior design, exterior design and 2D drawings. Select a photo to view it large.</p>
+        <p className='sp-lead text-center'>A selection of our work in exterior design, interior design, 2D drawings and building plan drawings. Select a photo to view it large.</p>
         <nav className='sp-chips' aria-label='Jump to a category'>
           {PROJECTS.map(([id, title, path]) => <Link key={id} to={path}>{title}</Link>)}
         </nav>

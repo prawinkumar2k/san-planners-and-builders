@@ -1,4 +1,5 @@
 import React from 'react'
+import { Heading } from './HomeSections'
 
 const STEPS = [
   ['bi-chat-dots', 'Consultation', 'We understand your objectives, property details and project requirements.'],
@@ -11,8 +12,9 @@ const STEPS = [
 
 const Journey = () => (
   <section className='journey'>
-    <h2 className='fs-1 fw-bolder text-center'>From Concept to Completion</h2>
-    <p className='text-center fs-5 journey-sub'>The steps depend on the services you choose.</p>
+    <div className='sp-wrap py-0'>
+      <Heading eyebrow='How we work' title='From Concept to Completion'>The steps depend on the services you choose.</Heading>
+    </div>
 
     <svg className='journey-art' data-fx='' viewBox='0 0 720 240' role='img' aria-label='A floor plan becomes a 3D design and then a finished building'>
       <g className='draw' fill='none' stroke='#9fd8ff' strokeWidth='3'>
