@@ -90,3 +90,13 @@ See IMPLEMENTATION_REPORT.md.
 ## Home top section (2026-12-28)
 
 - Removed the social media icons beside "Discuss your project". The footer links remain.
+
+## Checklist and converter (2026-12-28)
+
+- Each service has a tick list of papers with a "Send my list" WhatsApp button.
+- Contact page has a plot size converter.
+
+## Founder and SAN Group on About (2026-12-28)
+
+- Added a founder profile with career journey, and the three group companies with SAN Planners highlighted.
+- Details and images were supplied by the company. Confirm "25+ years" and "100+ projects" before going live.
