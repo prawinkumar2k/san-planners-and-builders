@@ -1,3 +1,5 @@
+> Older report. For the current state see SEO_AUDIT.md and the other SEO_ files.
+
 # SEO report
 
 Date: 27 December 2026. Checked on a local production build, not on the live domain.
