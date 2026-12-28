@@ -86,3 +86,7 @@ See IMPLEMENTATION_REPORT.md.
 - New navy, amber and off-white theme with sharper cards and buttons.
 - The desktop header shows Contact Us once, as the button.
 - Removed the "Meet Our Team" section from About, as requested.
+
+## Home top section (2026-12-28)
+
+- Removed the social media icons beside "Discuss your project". The footer links remain.

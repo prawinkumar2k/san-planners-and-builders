@@ -10,12 +10,6 @@ import VideoSection from '../blocks/VideoSection'
 import { Highlights, Sectors, WhySan } from '../blocks/HomeSections'
 import "../../css/Test.css"
 
-const SOCIALS = [
-  ['bi-whatsapp', 'WhatsApp', 'https://wa.me/+917305469679'],
-  ['bi-instagram', 'Instagram', 'https://www.instagram.com/san_planners?igsh=NmoxYnI0Y2VhOHQ0'],
-  ['bi-facebook', 'Facebook', 'https://www.facebook.com/people/Sanplanners-Buildingdesigner/pfbid02vtP4jk9R4V3w5BUnSNZ5JxqfN5J7npzJNcZuJrmUVkFywsxn9QDe2yXKHkRKkpRGl/?ref=xav_ig_profile_web'],
-]
-
 const Home = () => {
   const navPage = useNavigate()
 
@@ -32,11 +26,6 @@ const Home = () => {
             <div className='d-flex flex-wrap gap-4 align-items-center'>
               <button className='landing-btn fs-4 px-4 py-2 rounded-pill fx-pulse' onClick={()=>navPage('/projects')}>Explore our projects</button>
               <button className='btn btn-outline-light rounded-pill fs-5 px-4' onClick={()=>navPage('/contact')}>Discuss your project</button>
-              <div className='hero-social'>
-                {SOCIALS.map(([icon, name, url]) => (
-                  <a key={name} href={url} target='_blank' rel='noreferrer' aria-label={name}><i className={`bi ${icon}`}></i></a>
-                ))}
-              </div>
             </div>
           </div>
           <Showreel/>
