@@ -192,3 +192,6 @@ main:focus { outline: none; }
 .sp-four.sp-cards, .sp-four.sp-projects { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 991px) { .sp-four.sp-cards, .sp-four.sp-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 575px) { .sp-four.sp-cards, .sp-four.sp-projects { grid-template-columns: minmax(0, 1fr); } }
+.sp-when { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: .6rem 1.5rem; }
+.sp-when i { color: var(--sp-blue); margin-right: .35rem; }
+.sp-wrap.sp-faq, .sp-wrap > .sp-faq { max-width: none; }

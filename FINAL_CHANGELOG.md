@@ -34,3 +34,8 @@
 
 - New hero wording; company highlights, expanded About, industries, why choose SAN, portfolio preview, technical capabilities, service coverage and FAQ sections.
 - Process changed to "From Concept to Completion"; closing call to action reworded.
+
+## Longer page content
+
+- Every service page now has "About this service", "When you need it" and common questions.
+- About page has a fuller history note, "How we approach a project" and the sectors served.
