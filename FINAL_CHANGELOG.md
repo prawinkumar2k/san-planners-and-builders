@@ -68,3 +68,8 @@ See IMPLEMENTATION_REPORT.md.
 - Service Zones lists are an even card grid.
 - About: quality section moved above the team.
 - Projects order: exterior, interior, 2D, blueprint.
+
+## Service tips (2026-12-28)
+
+- Added a "Good to know" list to each of the 8 services, with official Tamil Nadu portal links where relevant.
+- No fees, size limits or deadlines are quoted. An engineer should check the text.
