@@ -8,6 +8,23 @@ import { TIPS } from '../../content/serviceTips'
 
 const Questions = ({ items }) => items.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)
 
+// Galleries that show the work behind a service
+const WORK = {
+  '/blueprint-approvals': [['/projects#blueprint', 'building plan drawings']],
+  '/design': [['/projects#exterior', 'exterior designs'], ['/projects#interior', 'interior designs'], ['/projects#2d', '2D floor plans']],
+}
+const RELATED = {
+  '/blueprint-approvals': ['/design', '/structural-design', '/documentation'],
+  '/dtcp-layout': ['/fmb', '/documentation', '/blueprint-approvals'],
+  '/design': ['/blueprint-approvals', '/structural-design', '/estimation'],
+  '/structural-design': ['/design', '/construction', '/estimation'],
+  '/construction': ['/structural-design', '/estimation', '/design'],
+  '/estimation': ['/design', '/construction', '/blueprint-approvals'],
+  '/documentation': ['/fmb', '/dtcp-layout', '/blueprint-approvals'],
+  '/fmb': ['/documentation', '/dtcp-layout', '/blueprint-approvals'],
+}
+const list = (links) => links.map(([to, label], i) => <React.Fragment key={to}>{i > 0 && ', '}<Link to={to}>{label}</Link></React.Fragment>)
+
 const Service = ({ service }) => {
   const id = service.path.slice(1)
   const detail = DETAILS[service.path]
@@ -66,6 +83,8 @@ const Service = ({ service }) => {
           <h3>Common questions</h3>
           <Questions items={detail.faqs} />
         </div>
+        <p className='mt-3 mb-1'>Related services: {list(RELATED[service.path].map((path) => [anchor(path), SERVICES.find((s) => s.path === path).name]))}. <Link to='/service-zones'>Areas we serve</Link>.</p>
+        {WORK[service.path] && <p className='mb-1'>See our work: {list(WORK[service.path])}.</p>}
         <p className='text-end m-0'><Link to='/services#all-services'>Back to the list <i className='bi bi-arrow-up' aria-hidden='true'></i></Link></p>
       </div>
     </section>

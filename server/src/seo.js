@@ -2,27 +2,46 @@ import { readFileSync } from 'node:fs';
 
 // Same titles and descriptions the React app uses, so crawlers see them without running scripts
 const PAGES = JSON.parse(readFileSync(new URL('../../client/src/content/seo.json', import.meta.url), 'utf8'));
-const DEFAULT_SITE = 'https://www.sanplanners.com';
+export const DEFAULT_SITE = 'https://www.sanplanners.com';
 // Pages taken down on purpose
 const GONE = ['/internship'];
+const TYPES = { '/about': 'AboutPage', '/contact': 'ContactPage', '/projects': 'CollectionPage', '/services': 'CollectionPage' };
+// One entry per service section on /services
+const SERVICES = [
+  ['blueprint-approvals', 'Building plan approval assistance'],
+  ['dtcp-layout', 'DTCP layout planning and approval assistance'],
+  ['design', 'Architectural, 2D and 3D design'],
+  ['structural-design', 'Structural design'],
+  ['construction', 'Construction management and consulting'],
+  ['estimation', 'Estimating, costing and valuation'],
+  ['documentation', 'Property document services'],
+  ['fmb', 'Land surveying, FMB drafting and subdivision'],
+];
 
+export const isKnownPage = (path) => Object.hasOwn(PAGES, path);
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const pageName = (path) => (path === '/' ? 'Home' : PAGES[path][0].split(' | ')[0]);
+const script = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
-function breadcrumbs(path, base) {
-  if (path === '/') return '';
-  const trail = ['/', path];
-  const data = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: trail.map((step, i) => ({ '@type': 'ListItem', position: i + 1, name: pageName(step), item: base + step })),
-  };
-  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+function structuredData(path, base, title, description) {
+  const business = { '@id': `${base}/#business` };
+  const graph = [
+    { '@type': 'WebSite', '@id': `${base}/#website`, url: `${base}/`, name: 'SAN Planners & Building Designs', inLanguage: 'en-IN', publisher: business },
+    { '@type': TYPES[path] || 'WebPage', '@id': `${base}${path}#webpage`, url: base + path, name: title, description, isPartOf: { '@id': `${base}/#website` }, about: business },
+  ];
+  if (path !== '/') {
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: ['/', path].map((step, i) => ({ '@type': 'ListItem', position: i + 1, name: pageName(step), item: base + step })) });
+  }
+  if (path === '/services') {
+    for (const [id, name] of SERVICES) graph.push({ '@type': 'Service', '@id': `${base}/services#${id}`, name, url: `${base}/services#${id}`, provider: business, areaServed: 'Erode district, Tamil Nadu' });
+  }
+  return script({ '@context': 'https://schema.org', '@graph': graph });
 }
 
-export function renderPage(template, pathname, site = DEFAULT_SITE) {
+// body: the page's pre-rendered HTML, if the build made one
+export function renderPage(template, pathname, site = DEFAULT_SITE, { body, verification } = {}) {
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
-  const known = Object.hasOwn(PAGES, clean);
+  const known = isKnownPage(clean);
   const [title, description] = known ? PAGES[clean] : ['Page not found | SAN Planners', ''];
   const base = site.replace(/\/$/, '');
   const url = escape(base + (known ? clean : '/'));
@@ -35,12 +54,25 @@ export function renderPage(template, pathname, site = DEFAULT_SITE) {
   html = meta(html, 'property="og:description"', escape(description));
   html = meta(html, 'property="og:url"', url);
   html = meta(html, 'property="og:image"', escape(`${base}/og-image.jpg`));
+  html = meta(html, 'name="twitter:title"', escape(title));
+  html = meta(html, 'name="twitter:description"', escape(description));
+  html = meta(html, 'name="twitter:image"', escape(`${base}/og-image.jpg`));
+  html = meta(html, 'name="robots"', known ? 'index, follow, max-image-preview:large' : 'noindex');
   html = html.replace(/(<link rel="canonical" href=")[^"]*/, (m, start) => start + url);
-  if (known) {
-    const summary = `<h1>${escape(title)}</h1><p>${escape(description)}</p><p>Call +91 73054 69679. No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Perundurai, Erode 638052.</p><p>${Object.keys(PAGES).map((path) => `<a href="${path}">${escape(pageName(path))}</a>`).join(' ')}</p>`;
-    html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, () => `<noscript>${summary}</noscript>`);
+
+  const extra = [
+    known ? structuredData(clean, base, title, description) : '',
+    verification ? `<meta name="google-site-verification" content="${escape(verification)}"/>` : '',
+  ].join('');
+  html = html.replace('</head>', () => `${extra}</head>`);
+
+  if (known && body) {
+    // The logo splash stays on top while scripts load; React then replaces all of #root
+    html = html.replace(/<div id="root">([\s\S]*?)<\/div>(?=\s*(<script|<\/body>))/, (m, splash) => `<div id="root">${splash.replace('<div ', '<div class="boot-splash" ')}<div class="boot-content">${body}</div></div>`);
+    // With scripts on, the copy stays out of the layout so its pictures are not fetched twice over.
+    // Without scripts it is shown and the splash is not.
+    html = html.replace('</head>', '<script>document.documentElement.classList.add("js")</script><style>.js .boot-content{display:none}</style><noscript><style>.boot-splash{display:none!important}</style></noscript></head>');
   }
-  html = html.replace('</head>', () => (known ? `${breadcrumbs(clean, base)}</head>` : '<meta name="robots" content="noindex"/></head>'));
 
   return { status: known ? 200 : GONE.includes(clean) ? 410 : 404, html };
 }

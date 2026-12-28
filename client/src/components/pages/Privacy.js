@@ -22,6 +22,7 @@ const PrivacyPolicy = () => (
 
     <h2>Other services</h2>
     <ul>
+      <li>If visit counting is switched on, Google Analytics runs only after you allow it, and receives no names, numbers or messages.</li>
       <li>Icons and fonts load from the jsDelivr network, which receives technical details such as your IP address.</li>
       <li>The office map loads from Google Maps only when you choose to show it. Google may then set cookies.</li>
       <li>Links to WhatsApp, Instagram, Facebook and Google Maps open those services, which have their own policies.</li>

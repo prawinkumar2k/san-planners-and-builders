@@ -106,3 +106,8 @@ See IMPLEMENTATION_REPORT.md.
 - One name everywhere: SAN Planners & Building Designs.
 - New page titles and descriptions with services and places.
 - Fuller business details for search engines; a short summary for visitors without scripts.
+
+## Full SEO work (2026-12-28)
+
+- Real page text in the first HTML, richer structured data, one indexable address, consent-based analytics support, internal links.
+- Keyword list (513) as CSV and PDF, and SEO reports.

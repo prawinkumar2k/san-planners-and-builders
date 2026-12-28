@@ -8,7 +8,7 @@ import contentRoutes from './routes/content.js';
 import projectRoutes, { MEDIA_DIR } from './routes/projects.js';
 import enquiryRoutes from './routes/enquiries.js';
 import videoRoutes from './routes/videos.js';
-import { renderPage } from './seo.js';
+import { DEFAULT_SITE, isKnownPage, renderPage } from './seo.js';
 
 const SERVICE_SLUGS = ['blueprint-approvals', 'dtcp-layout', 'design', 'design-2d', 'design-3d', 'structural-design', 'construction', 'estimation', 'documentation', 'fmb'];
 
@@ -33,6 +33,16 @@ export function createApp({ env = process.env, sendMail } = {}) {
   }
   app.use(express.json({ limit: '20kb' }));
 
+  // One indexable address. The bare domain goes to it; any other host name
+  // (staging, preview, a numeric address) tells search engines to stay away.
+  const main = new URL(env.SITE_URL || DEFAULT_SITE).hostname;
+  app.use((req, res, next) => {
+    if (req.hostname === main) return next();
+    if (`www.${req.hostname}` === main) return res.redirect(301, `https://${main}${req.originalUrl}`);
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+    return next();
+  });
+
   app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
   app.use('/api', contentRoutes);
   app.use('/api/projects', projectRoutes);
@@ -47,8 +57,11 @@ export function createApp({ env = process.env, sendMail } = {}) {
   if (existsSync(CLIENT_BUILD)) {
     // Files under /static carry a content hash in their names, so they can be cached for good
     app.use('/static', express.static(path.join(CLIENT_BUILD, 'static'), { immutable: true, maxAge: '1y' }));
+    app.get('/prerender.json', (req, res) => res.status(404).end());
     app.use(express.static(CLIENT_BUILD, { index: false, maxAge: '1h' }));
     const template = readFileSync(path.join(CLIENT_BUILD, 'index.html'), 'utf8');
+    const bodies = path.join(CLIENT_BUILD, 'prerender.json');
+    const prerendered = existsSync(bodies) ? JSON.parse(readFileSync(bodies, 'utf8')) : {};
     app.get('/terms-condition', (req, res) => res.redirect(301, '/privacy-policy'));
     // Galleries waiting for client approval. Temporary redirects: they will return.
     app.get('/project-dtcp', (req, res) => res.redirect(302, '/services#dtcp-layout'));
@@ -58,7 +71,13 @@ export function createApp({ env = process.env, sendMail } = {}) {
     // Each service is a section of /services now, so its text exists in one place only
     for (const slug of SERVICE_SLUGS) app.get(`/${slug}`, (req, res) => res.redirect(301, `/services#${slug}`));
     app.get('*', (req, res) => {
-      const page = renderPage(template, req.path, env.SITE_URL);
+      // /about/ and /about are the same page: keep one address
+      const clean = req.path.replace(/\/+$/, '') || '/';
+      if (clean !== req.path && isKnownPage(clean)) return res.redirect(301, clean + req.originalUrl.slice(req.path.length));
+      const page = renderPage(template, req.path, env.SITE_URL || undefined, {
+        body: prerendered[clean],
+        verification: env.GOOGLE_SITE_VERIFICATION,
+      });
       res.status(page.status).type('html').send(page.html);
     });
   }

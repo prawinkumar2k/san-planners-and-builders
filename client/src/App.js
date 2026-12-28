@@ -13,6 +13,7 @@ import MobileMenu from './components/layout/MobileMenu'
 import { Curtain, PageHero } from './components/fx/Cinema'
 import useAutoReveal from './components/fx/useAutoReveal'
 import useTilt from './components/fx/useTilt'
+import Analytics from './components/blocks/Analytics'
 import ScrollProgress from './components/fx/ScrollProgress'
 import Footer from './components/blocks/OldFooter'
 import { whatsappLink } from './components/blocks/whatsapp'
@@ -103,6 +104,7 @@ function App() {
       </main>
 
       <Footer />
+      <Analytics />
 
       <div className='offcanvas offcanvas-start' tabIndex='-1' id='offcanvasExample' aria-label='Menu'>
         <div className='offcanvas-header'>
