@@ -99,7 +99,7 @@ const Contact = () => {
         <section className='sp-contact-info'>
           <h2>Get in touch</h2>
           <ul>
-            <li><i className='bi bi-telephone-fill' aria-hidden='true'></i><span>{CONTACT.phones.map(([text, tel]) => <a key={tel} href={`tel:${tel}`}>{text}</a>)}</span></li>
+            <li><i className='bi bi-telephone-fill' aria-hidden='true'></i><span>{CONTACT.phones.map(([text, tel, label]) => <a key={tel} href={`tel:${tel}`}>{text} <small>({label})</small></a>)}</span></li>
             <li><i className='bi bi-whatsapp' aria-hidden='true'></i><a href={whatsappLink()} target='_blank' rel='noreferrer'>WhatsApp us</a></li>
             <li><i className='bi bi-envelope-fill' aria-hidden='true'></i><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
             <li><i className='bi bi-geo-alt-fill' aria-hidden='true'></i><span>{CONTACT.address}</span></li>
