@@ -73,3 +73,9 @@ See IMPLEMENTATION_REPORT.md.
 
 - Added a "Good to know" list to each of the 8 services. No links to outside websites.
 - No fees, size limits or deadlines are quoted. An engineer should check the text.
+
+## Card animations (2026-12-28)
+
+- Cards twist and flip in as they scroll into view, tilt toward the mouse and shine on hover.
+- Gallery photos, icons, buttons and jump chips have new hover motion.
+- All of it is off for visitors who ask for reduced motion.

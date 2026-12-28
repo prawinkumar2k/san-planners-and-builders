@@ -1,0 +1,46 @@
+/* 3D card motion. Nothing here runs for people who ask for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html, body { overflow-x: clip; }
+
+  /* entrances as cards scroll into view */
+  .sp-cards > li[data-reveal='shown'], .sp-highlights li[data-reveal='shown'] { animation: mo-twist 1s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .sp-cards > li:nth-child(even)[data-reveal='shown'] { animation-name: mo-twist-back; }
+  .card-grid .service-card[data-reveal='shown'], .sp-zone[data-reveal='shown'], .team-member[data-reveal='shown'] { animation: mo-flip 1.1s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .sp-gallery button[data-reveal='shown'] { animation: mo-spin-in .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .journey-steps li[data-reveal='shown'] { animation: mo-door 1s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: left center; }
+  .ab-timeline li[data-reveal='shown'] { animation: mo-drop 1s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+  .sv ol li[data-reveal='shown'], .sv-two ul li[data-reveal='shown'], .sp-zone li[data-reveal='shown'] { animation: mo-slide .6s ease backwards; }
+
+  /* tilt toward the mouse (the angles are set by useTilt) */
+  .mo-tilt { transition: transform .18s ease-out, box-shadow .3s, translate .3s, rotate .3s; }
+  .mo-tilt:hover { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); translate: 0 -8px; box-shadow: 0 22px 40px rgba(21, 64, 143, .24); }
+  .sp-cards > li.mo-tilt:hover, .sp-zone.mo-tilt:hover { rotate: -1.2deg; }
+  .sp-cards > li.mo-tilt:nth-child(even):hover { rotate: 1.2deg; }
+
+  /* a light sweeping across the card under the mouse */
+  .sp-cards > li, .sp-zone, .card-grid .service-card { position: relative; overflow: hidden; }
+  .sp-cards > li::after, .sp-zone::after, .card-grid .service-card::after { content: ''; position: absolute; top: 0; bottom: 0; left: -80%; width: 50%; background: linear-gradient(100deg, transparent, rgba(125, 211, 252, .35), transparent); transform: skewX(-20deg); pointer-events: none; }
+  .sp-cards > li:hover::after, .sp-zone:hover::after, .card-grid .service-card:hover::after { left: 140%; transition: left .8s ease; }
+
+  .sp-card-icon { display: inline-block; transition: rotate .6s, scale .6s; }
+  .sp-cards > li:hover .sp-card-icon { rotate: y 360deg; scale: 1.25; }
+  .sp-gallery button { transition: rotate .35s, scale .35s, box-shadow .35s; }
+  .sp-gallery button:hover, .sp-gallery button:focus-visible { rotate: -3deg; scale: 1.06; z-index: 2; box-shadow: 0 16px 32px rgba(11, 35, 82, .35); }
+  .sp-highlights li strong { display: inline-block; animation: mo-coin 5s ease-in-out infinite; }
+  .ab-timeline .ab-dot { transition: rotate .6s; }
+  .ab-timeline li:hover .ab-dot { rotate: 360deg; }
+  .team-img-container { transition: rotate .8s; }
+  .team-member:hover .team-img-container { rotate: y 360deg; }
+  .sp-chips a { transition: translate .2s, rotate .2s, background .2s; }
+  .sp-chips a:hover { translate: 0 -4px; rotate: -3deg; }
+  .btn.rounded-pill, .landing-btn { transition: translate .2s, scale .2s, box-shadow .2s, background-color .2s; }
+  .btn.rounded-pill:hover, .landing-btn:hover { translate: 0 -3px; scale: 1.05; box-shadow: 0 10px 22px rgba(21, 64, 143, .28); }
+}
+@keyframes mo-twist { from { opacity: 0; transform: perspective(900px) translateY(70px) rotateY(-75deg) rotate(-10deg) scale(.8); } }
+@keyframes mo-twist-back { from { opacity: 0; transform: perspective(900px) translateY(70px) rotateY(75deg) rotate(10deg) scale(.8); } }
+@keyframes mo-flip { from { opacity: 0; transform: perspective(1000px) rotateY(110deg) rotate(6deg) scale(.85); } }
+@keyframes mo-spin-in { from { opacity: 0; transform: rotate(-18deg) scale(.4); } }
+@keyframes mo-door { from { opacity: 0; transform: perspective(900px) rotateY(-95deg); } }
+@keyframes mo-drop { from { opacity: 0; transform: translateY(-60px) rotate(12deg); } }
+@keyframes mo-slide { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes mo-coin { 0%, 70% { transform: perspective(500px) rotateY(0); } 90%, 100% { transform: perspective(500px) rotateY(360deg); } }
