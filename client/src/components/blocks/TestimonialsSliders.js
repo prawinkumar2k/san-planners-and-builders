@@ -10,7 +10,8 @@ const Testimonials = () => {
 
   const play = (state) => () => { slider.current.style.animationPlayState = state }
   // The list is rendered twice for seamless looping
-  const slides = [...data, ...data]
+  const best = data.slice(0, 6)
+  const slides = [...best, ...best]
 
   return (
     <section className='mt-5 pb-4'>
@@ -18,7 +19,7 @@ const Testimonials = () => {
       <div className='slider-container'>
         <div className='sliders' ref={slider} onTouchStart={play('paused')} onTouchCancel={play('running')} onTouchEnd={play('running')} onMouseOver={play('paused')} onMouseOut={play('running')}>
           {slides.map((review, i) => (
-            <div className='testimonials-card' key={i} aria-hidden={i >= data.length ? true : undefined}>
+            <div className='testimonials-card' key={i} aria-hidden={i >= best.length ? true : undefined}>
               <div className='testimonials-img-container d-flex justify-content-center align-items-center'>
                 <span className='testimonials-img sp-initials my-3' aria-hidden='true'>{review.name.replace(/^(Mr|Mrs|Ms)\.?\s*/, '').charAt(0)}</span>
               </div>

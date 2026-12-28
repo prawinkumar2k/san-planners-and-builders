@@ -10,6 +10,9 @@ import fmbImg from '../assets/optimized/fmb.jpg'
 
 const LAND = ['Sale deed', 'Patta or chitta', 'Encumbrance certificate (EC)', 'ID proof']
 
+// Where a service sits on the one-page Services list
+export const anchor = (path) => `/services#${path.slice(1)}`
+
 export const SERVICES = [
   {
     path: '/blueprint-approvals', name: 'Blueprint Approvals', enquiry: 'Blueprint Approvals', image: blueprintImg,

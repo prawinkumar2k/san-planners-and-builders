@@ -1,6 +1,81 @@
 import React from 'react'
-import ServiceBlock from '../blocks/ServiceBlock'
+import { Link } from 'react-router-dom'
+import { whatsappLink } from '../blocks/whatsapp'
+import { SERVICES, DESIGN_PAGES, anchor } from '../../content/services'
+import { DETAILS } from '../../content/serviceDetails'
 
-const Services = () => <ServiceBlock heading={false} />
+const Questions = ({ items }) => items.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)
+
+const Service = ({ service }) => {
+  const id = service.path.slice(1)
+  const detail = DETAILS[service.path]
+  return (
+    <section className='sv' id={id} aria-labelledby={`${id}-title`}>
+      <div className='sp-wrap'>
+        <h2 id={`${id}-title`}>{service.name}</h2>
+        <div className='sp-intro'>
+          <img src={service.image} alt='' loading='lazy' width='900' height='600' />
+          <div>
+            <p className='sp-lead'>{service.intro}</p>
+            {detail.about.map((text) => <p key={text}>{text}</p>)}
+            <p><strong>How it helps you:</strong> {service.benefit}</p>
+            <div className='d-flex flex-wrap gap-3'>
+              <Link className='btn btn-primary rounded-pill px-4' to={`/contact?service=${encodeURIComponent(service.enquiry)}`}>Send an enquiry</Link>
+              <a className='btn btn-success rounded-pill px-4' href={whatsappLink(service.name)} target='_blank' rel='noreferrer'><i className='bi bi-whatsapp' aria-hidden='true'></i> WhatsApp us</a>
+            </div>
+          </div>
+        </div>
+
+        <h3>What we do</h3>
+        <ul className='sp-cards'>
+          {service.subServices.map(([title, text]) => <li key={title}><h4>{title}</h4><p>{text}</p></li>)}
+        </ul>
+
+        {service.path === '/design' && DESIGN_PAGES.map((page) => (
+          <div className='sv-design' id={page.path.slice(1)} key={page.path}>
+            <h3>{page.name}</h3>
+            <p>{page.intro} {DETAILS[page.path].about.join(' ')}</p>
+            <ul className='sp-cards'>
+              {page.subServices.map(([title, text]) => <li key={title}><h4>{title}</h4><p>{text}</p></li>)}
+            </ul>
+          </div>
+        ))}
+
+        <div className='sv-two'>
+          <div>
+            <h3>When you need it</h3>
+            <ul>{detail.when.map((item) => <li key={item}>{item}</li>)}</ul>
+          </div>
+          <div>
+            <h3>How it works</h3>
+            <ol>{service.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+          </div>
+          <div>
+            <h3>Keep these ready</h3>
+            <ul>{service.documents.map((doc) => <li key={doc}>{doc}</li>)}</ul>
+          </div>
+        </div>
+
+        <div className='sp-faq sv-faq'>
+          <h3>Common questions</h3>
+          <Questions items={detail.faqs} />
+        </div>
+        <p className='text-end m-0'><Link to='/services#all-services'>Back to the list <i className='bi bi-arrow-up' aria-hidden='true'></i></Link></p>
+      </div>
+    </section>
+  )
+}
+
+const Services = () => (
+  <>
+    <div className='sp-wrap text-center' id='all-services'>
+      <p className='sp-lead text-center'>Approvals, design, structure, construction, estimation and land records, with one team. Choose a service to jump to it.</p>
+      <nav className='sp-chips' aria-label='Jump to a service'>
+        {SERVICES.map((service) => <Link key={service.path} to={anchor(service.path)}>{service.name}</Link>)}
+      </nav>
+    </div>
+    {SERVICES.map((service) => <Service key={service.path} service={service} />)}
+  </>
+)
 
 export default Services

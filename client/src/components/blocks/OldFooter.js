@@ -1,11 +1,11 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { whatsappLink } from './whatsapp'
 import '../../css/footer.css'
 import { mediaUrl } from '../../api'
 
 const COLUMNS = [
-  ['Services', [['Blueprint Approvals', '/blueprint-approvals'], ['DTCP Layouts', '/dtcp-layout'], ['2D & 3D Design', '/design'], ['Structural Design', '/structural-design'], ['Construction', '/construction'], ['Estimation', '/estimation'], ['Documentation', '/documentation'], ['FMB', '/fmb']]],
+  ['Services', [['Blueprint Approvals', '/services#blueprint-approvals'], ['DTCP Layouts', '/services#dtcp-layout'], ['2D & 3D Design', '/services#design'], ['Structural Design', '/services#structural-design'], ['Construction', '/services#construction'], ['Estimation', '/services#estimation'], ['Documentation', '/services#documentation'], ['FMB', '/services#fmb']]],
   ['Our Work', [['Blueprint', '/project-blueprint'], ['Interior', '/project-interior'], ['Exterior', '/project-exterior'], ['2D Design', '/project-2d']]],
   ['Company', [['Home', '/'], ['About Us', '/about'], ['Projects', '/projects'], ['Service Zones', '/service-zones'], ['Contact Us', '/contact']]],
 ]
@@ -33,17 +33,23 @@ const Houses = () => (
   </div>
 )
 
-const Footer = () => (
+const Footer = () => {
+  const { pathname } = useLocation()
+  return (
   <footer className='ft'>
     <div className='ft-sky'>
-      <div className='ft-cta' data-fx=''>
-        <p>Plan right. Build right.</p>
-        <h2>Your dream home starts with one message</h2>
-        <div className='d-flex flex-wrap gap-3 justify-content-center'>
-          <a className='btn btn-success rounded-pill fs-5 px-4 fx-pulse' href={whatsappLink()} target='_blank' rel='noreferrer'><i className='bi bi-whatsapp'></i> WhatsApp your plot details</a>
-          <Link className='btn btn-outline-light rounded-pill fs-5 px-4' to='/contact'>Send an enquiry</Link>
+      {/* The About page ends with its own call to action */}
+      {pathname !== '/about' && (
+        <div className='ft-cta' data-fx=''>
+          <p>Let's discuss your project</p>
+          <h2>Every great project starts with the right plan</h2>
+          <p className='ft-lead'>Developing land, designing a building or planning construction? Tell us what you need, or call <a href='tel:+917305469679'>+91 73054 69679</a>.</p>
+          <div className='d-flex flex-wrap gap-3 justify-content-center'>
+            <a className='btn btn-success rounded-pill fs-5 px-4 fx-pulse' href={whatsappLink()} target='_blank' rel='noreferrer'><i className='bi bi-whatsapp'></i> Connect on WhatsApp</a>
+            <Link className='btn btn-outline-light rounded-pill fs-5 px-4' to='/contact'>Request a consultation</Link>
+          </div>
         </div>
-      </div>
+      )}
       <Houses />
     </div>
 
@@ -82,6 +88,7 @@ const Footer = () => (
       </div>
     </div>
   </footer>
-)
+  )
+}
 
 export default Footer

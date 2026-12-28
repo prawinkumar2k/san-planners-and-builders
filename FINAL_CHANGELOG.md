@@ -1,6 +1,6 @@
 # Changelog: `content-enhancement`
 
-## Since commit `c5436e2`
+## Since commit `6e746d5`
 
 **Privacy**
 - Rebuilt all 17 blueprint images with drawing areas only.
@@ -27,5 +27,19 @@
 
 ## Earlier on this branch
 
-- `7ace2eb`: restore point before the content work.
-- `c5436e2`: approved content, eight service pages, new menu, galleries, Internship removed.
+- `387857e`: restore point before the content work.
+- `6e746d5`: approved content, eight service pages, new menu, galleries, Internship removed.
+
+## Homepage sections
+
+- New hero wording; company highlights, expanded About, industries, why choose SAN, portfolio preview, technical capabilities, service coverage and FAQ sections.
+- Process changed to "From Concept to Completion"; closing call to action reworded.
+
+## Longer page content
+
+- Every service page now has "About this service", "When you need it" and common questions.
+- About page has a fuller history note, "How we approach a project" and the sectors served.
+
+## About page V2 and one-page Services
+
+See IMPLEMENTATION_REPORT.md.

@@ -9,7 +9,6 @@ const INT = (n) => `/media/web/interior/Img${n}.jpg`
 
 // path: [title, line under the title, background photo]. The home page has its own top section.
 const PAGES = {
-  '/about': ['About Us', 'The people behind your plan', EXT(2)],
   '/services': ['Our Services', 'Eight services, one team', EXT(4)],
   '/projects': ['Our Projects', 'Work we are proud of', EXT(5)],
   '/contact': ['Contact Us', 'Tell us what you want to build', INT(3)],
