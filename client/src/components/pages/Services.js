@@ -10,7 +10,7 @@ const Questions = ({ items }) => items.map(([question, answer]) => <details key=
 const Service = ({ service }) => {
   const id = service.path.slice(1)
   const detail = DETAILS[service.path]
-  const { tips, links } = TIPS[service.path]
+  const { tips } = TIPS[service.path]
   return (
     <section className='sv' id={id} aria-labelledby={`${id}-title`}>
       <div className='sp-wrap'>
@@ -60,9 +60,6 @@ const Service = ({ service }) => {
 
         <h3>Good to know</h3>
         <ul>{tips.map((tip) => <li key={tip}>{tip}</li>)}</ul>
-        {links && (
-          <p>Official websites: {links.map(([label, url], i) => <React.Fragment key={url}>{i > 0 && ', '}<a href={url} target='_blank' rel='noreferrer'>{label}</a></React.Fragment>)}</p>
-        )}
 
         <div className='sp-faq sv-faq'>
           <h3>Common questions</h3>
