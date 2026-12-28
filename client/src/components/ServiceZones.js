@@ -1,4 +1,6 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
+import { ZONE_GROUPS } from '../content/site'
 
 function ServiceZones() {
 
@@ -93,6 +95,9 @@ function ServiceZones() {
   return (
     <div style={{minHeight: '70vh'}}>
         <p className='sp-lead text-center sp-wrap'>SAN is based in Perundurai and serves Erode district and nearby areas. The places below are part of our coverage. Ask us if yours is not listed.</p>
+        <nav className='sp-chips px-3' aria-label='Jump to a list'>
+          {ZONE_GROUPS.map(([title, id]) => <Link key={id} to={`/service-zones#${id}`}>{title}</Link>)}
+        </nav>
         <div className='lists-container '>
             <div className='lists-container-block'>
                 <div className='list-container'>

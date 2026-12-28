@@ -30,18 +30,10 @@ main:focus { outline: none; }
 .sp-menu > li { display: flex; align-items: center; padding: .5rem .6rem; }
 .sp-menu-link { color: #212529; text-decoration: none; white-space: nowrap; }
 .sp-menu-link:hover, .sp-menu-link[aria-current='page'] { color: var(--sp-blue); }
-.sp-caret { border: 0; background: none; padding: 0 .3rem; font-size: .75rem; }
 .sp-menu > li { position: static; }
-.sp-panel { position: absolute; top: 100%; left: 50%; translate: -50% 0; width: max-content; max-width: 96vw; max-height: calc(100vh - 110px); overflow: auto; background: #fff; border: 1px solid var(--sp-line); border-radius: 16px; box-shadow: 0 20px 45px rgba(8, 26, 61, .2); padding: 1.25rem 1.5rem; font-weight: 400; z-index: 1005; }
-.sp-panel ul { list-style: none; margin: 0; padding: 0; }
-.sp-panel a { display: block; padding: .15rem 0; color: #25324a; text-decoration: none; font-size: .9rem; }
-.sp-panel a:hover { color: var(--sp-blue); text-decoration: underline; }
-.sp-panel a.sp-panel-title { font-weight: 700; color: var(--sp-blue); font-size: .98rem; }
 .sp-ham { background: none; border: 3px solid currentColor; border-radius: 8px; color: var(--sp-blue); font-size: 2.4rem; padding: 0 .25rem; line-height: 1.1; }
 
-.sp-drawer-link, .sp-drawer-group > summary { display: block; padding: .7rem .5rem; border-bottom: 1px solid var(--sp-line); color: var(--sp-navy); text-decoration: none; font-weight: 600; cursor: pointer; }
-.sp-drawer-group > summary { display: list-item; }
-.sp-drawer-group > div { padding-left: 1rem; }
+.sp-drawer-link { display: block; padding: .7rem .5rem; border-bottom: 1px solid var(--sp-line); color: var(--sp-navy); text-decoration: none; font-weight: 600; cursor: pointer; }
 
 /* cards that are links */
 .card-grid .sp-service-card { display: block; text-decoration: none; color: inherit; overflow: hidden; }
@@ -157,7 +149,6 @@ main:focus { outline: none; }
 /* size attributes reserve space; CSS keeps the real proportions */
 .logo-icon, .logo-text { width: auto; height: auto; }
 .curtain img { height: auto; }
-.sp-caret { min-width: 28px; min-height: 28px; }
 @media (prefers-reduced-motion: reduce) { .journey-art .draw path { stroke-dashoffset: 0; } }
 /* width/height attributes only reserve space; any CSS rule can still override this */
 :where(img[width][height]) { height: auto; }

@@ -54,3 +54,9 @@ See IMPLEMENTATION_REPORT.md.
 ## One-page Projects (28 December 2026)
 
 - All galleries are sections of /projects. The old gallery addresses redirect there (301). Services and Projects are plain header links.
+
+## Service Zones as one plain link (2026-12-28)
+
+- The header "Service Zones" item has no dropdown; it opens the single Service Zones page.
+- Added jump buttons for the eight lists on that page.
+- Removed the now unused dropdown code and styles.

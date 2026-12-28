@@ -32,6 +32,6 @@ export const MENU = [
   // One page holds every service, so the header has a plain link
   { title: 'Services', path: '/services' },
   { title: 'Projects', path: '/projects' },
-  { title: 'Service Zones', path: '/service-zones', children: ZONE_GROUPS.map(([title, id]) => ({ title, path: `/service-zones#${id}` })) },
+  { title: 'Service Zones', path: '/service-zones' },
   { title: 'Contact Us', path: '/contact' },
 ]
