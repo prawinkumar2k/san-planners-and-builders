@@ -76,3 +76,17 @@ h2[data-reveal]:not(.journey h2)::after { background: var(--th-amber); border-ra
 /* figures sit above their labels; centred headings use the label line only */
 .sp-highlights li strong { display: block; }
 .sp-head h2::after { display: none !important; }
+
+/* document checklist and plot size converter */
+.sv-two ul.sp-checklist { list-style: none; padding-left: 0; }
+.sp-checklist label { display: flex; gap: .55rem; align-items: baseline; cursor: pointer; }
+.sp-checklist input { width: 1.05rem; height: 1.05rem; accent-color: var(--sp-navy); flex: none; }
+.sp-checklist input:checked + span { color: #146c43; font-weight: 600; }
+.sp-converter { margin-top: 2rem; background: #fff; border: 1px solid var(--sp-line); border-top: 5px solid var(--th-amber); border-radius: 4px; padding: 1.25rem; }
+.sp-converter h2 { margin-top: 0 !important; }
+.sp-converter-inputs { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.sp-converter label { font-weight: 600; }
+.sp-converter dl { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 1rem 0; }
+.sp-converter dl > div { background: var(--sp-navy); color: #fff; border-radius: 4px; padding: .75rem 1rem; }
+.sp-converter dt { font-weight: 500; font-size: .85rem; }
+.sp-converter dd { margin: 0; color: var(--th-amber); font-family: var(--th-head); font-size: 1.35rem; font-weight: 700; overflow-wrap: anywhere; }

@@ -4,6 +4,7 @@ import { apiRequest } from '../../api'
 import { CONTACT } from '../../content/site'
 import { SERVICES } from '../../content/services'
 import { whatsappLink } from '../blocks/whatsapp'
+import PlotConverter from '../blocks/PlotConverter'
 
 // Same names as the service pages. Keep in step with OPTIONS in server/src/routes/enquiries.js
 const CATEGORIES = SERVICES.map((service) => service.enquiry)
@@ -143,6 +144,7 @@ const Contact = () => {
           </div>
         </form>
       </div>
+      <PlotConverter />
     </div>
   )
 }

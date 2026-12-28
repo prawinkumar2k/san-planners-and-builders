@@ -90,3 +90,8 @@ See IMPLEMENTATION_REPORT.md.
 ## Home top section (2026-12-28)
 
 - Removed the social media icons beside "Discuss your project". The footer links remain.
+
+## Checklist and converter (2026-12-28)
+
+- Each service has a tick list of papers with a "Send my list" WhatsApp button.
+- Contact page has a plot size converter.

@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { whatsappLink } from '../blocks/whatsapp'
+import DocumentChecklist from '../blocks/DocumentChecklist'
 import { SERVICES, DESIGN_PAGES, anchor } from '../../content/services'
 import { DETAILS } from '../../content/serviceDetails'
 import { TIPS } from '../../content/serviceTips'
@@ -54,7 +55,7 @@ const Service = ({ service }) => {
           </div>
           <div>
             <h3>Keep these ready</h3>
-            <ul>{service.documents.map((doc) => <li key={doc}>{doc}</li>)}</ul>
+            <DocumentChecklist service={service.name} documents={service.documents} />
           </div>
         </div>
 
