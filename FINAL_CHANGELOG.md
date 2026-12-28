@@ -50,3 +50,7 @@ See IMPLEMENTATION_REPORT.md.
 - Home: removed the About block, portfolio preview, capabilities, coverage, FAQ and address bar.
 - About: removed counts, expertise, industries, method, capabilities, differentiators, coverage, testimonials and its own closing block.
 - Rule for new work: check other pages before adding a section, and link instead of copying.
+
+## One-page Projects (28 December 2026)
+
+- All galleries are sections of /projects. The old gallery addresses redirect there (301). Services and Projects are plain header links.

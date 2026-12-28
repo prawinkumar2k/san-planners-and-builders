@@ -207,12 +207,13 @@ test('built site: routes, redirects, removed pages and headers', { skip: !exists
   const old = await get('/design-2d');
   assert.equal(old.status, 301);
   assert.equal(old.headers.get('location'), '/services#design-2d');
+  assert.equal((await get('/project-2d')).headers.get('location'), '/projects#2d');
   const missing = await get('/nope');
   assert.equal(missing.status, 404);
   assert.match(await missing.text(), /noindex/);
   const home = await get('/');
   assert.equal(home.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(home.headers.get('x-powered-by'), null);
-  assert.match(await (await get('/project-2d')).text(), /BreadcrumbList/);
+  assert.match(await (await get('/projects')).text(), /BreadcrumbList/);
 });
 

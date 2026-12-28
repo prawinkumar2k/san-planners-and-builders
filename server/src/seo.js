@@ -6,16 +6,12 @@ const DEFAULT_SITE = 'https://www.sanplanners.com';
 // Pages taken down on purpose
 const GONE = ['/internship'];
 
-const PARENTS = [
-  [/^\/project-/, ['/projects']],
-];
-
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const pageName = (path) => (path === '/' ? 'Home' : PAGES[path][0].split(' | ')[0]);
 
 function breadcrumbs(path, base) {
   if (path === '/') return '';
-  const trail = ['/', ...(PARENTS.find(([match]) => match.test(path))?.[1] || []), path];
+  const trail = ['/', path];
   const data = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

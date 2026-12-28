@@ -22,7 +22,6 @@ import Logo from './assets/optimized/logo.png'
 const About = lazy(() => import('./components/pages/About'))
 const Services = lazy(() => import('./components/pages/Services'))
 const Projects = lazy(() => import('./components/pages/Projects'))
-const ProjectPage = lazy(() => import('./components/pages/ProjectPage'))
 const ServiceZones = lazy(() => import('./components/ServiceZones'))
 const Contact = lazy(() => import('./components/pages/Contact'))
 const Privacy = lazy(() => import('./components/pages/Privacy'))
@@ -88,7 +87,7 @@ function App() {
             <Route path='/services' element={<Services />} />
             {[...SERVICES, ...DESIGN_PAGES].map(({ path }) => <Route key={path} path={path} element={<Navigate to={anchor(path)} replace />} />)}
             <Route path='/projects' element={<Projects />} />
-            {PROJECTS.map(([id, , path]) => <Route key={id} path={path} element={<ProjectPage category={id} />} />)}
+            {PROJECTS.map(([id, , path]) => <Route key={id} path={`/project-${id}`} element={<Navigate to={path} replace />} />)}
             {WITHHELD_ROUTES.map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
             <Route path='/service-zones' element={<ServiceZones />} />
             <Route path='/contact' element={<Contact />} />

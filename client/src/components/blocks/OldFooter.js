@@ -6,7 +6,7 @@ import { mediaUrl } from '../../api'
 
 const COLUMNS = [
   ['Services', [['Blueprint Approvals', '/services#blueprint-approvals'], ['DTCP Layouts', '/services#dtcp-layout'], ['2D & 3D Design', '/services#design'], ['Structural Design', '/services#structural-design'], ['Construction', '/services#construction'], ['Estimation', '/services#estimation'], ['Documentation', '/services#documentation'], ['FMB', '/services#fmb']]],
-  ['Our Work', [['Blueprint', '/project-blueprint'], ['Interior', '/project-interior'], ['Exterior', '/project-exterior'], ['2D Design', '/project-2d']]],
+  ['Our Work', [['Blueprint', '/projects#blueprint'], ['Interior', '/projects#interior'], ['Exterior', '/projects#exterior'], ['2D Design', '/projects#2d']]],
   ['Company', [['Home', '/'], ['About Us', '/about'], ['Projects', '/projects'], ['Service Zones', '/service-zones'], ['Contact Us', '/contact']]],
 ]
 

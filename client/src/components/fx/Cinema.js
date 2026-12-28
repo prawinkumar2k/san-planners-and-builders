@@ -13,10 +13,6 @@ const PAGES = {
   '/projects': ['Our Projects', 'Work we are proud of', EXT(5)],
   '/contact': ['Contact Us', 'Tell us what you want to build', INT(3)],
   '/service-zones': ['Service Zones', 'Where we work', EXT(6)],
-  '/project-blueprint': ['Blueprint Projects', 'Drawings for building work', EXT(1)],
-  '/project-interior': ['Interior Projects', 'Spaces made for living', INT(1)],
-  '/project-exterior': ['Exterior Projects', 'First impressions that last', EXT(3)],
-  '/project-2d': ['2D Projects', 'Drawn with care', INT(2)],
   '/privacy-policy': ['Privacy Policy', 'How we handle your details', EXT(4)],
 }
 

@@ -53,6 +53,8 @@ export function createApp({ env = process.env, sendMail } = {}) {
     // Galleries waiting for client approval. Temporary redirects: they will return.
     app.get('/project-dtcp', (req, res) => res.redirect(302, '/services#dtcp-layout'));
     app.get('/project-fmb', (req, res) => res.redirect(302, '/services#fmb'));
+    // Each gallery is a section of /projects
+    for (const id of ['blueprint', 'interior', 'exterior', '2d']) app.get(`/project-${id}`, (req, res) => res.redirect(301, `/projects#${id}`));
     // Each service is a section of /services now, so its text exists in one place only
     for (const slug of SERVICE_SLUGS) app.get(`/${slug}`, (req, res) => res.redirect(301, `/services#${slug}`));
     app.get('*', (req, res) => {
