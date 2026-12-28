@@ -3,7 +3,7 @@
 **Status:** built and tested on a local computer. **Not deployed, not merged, not pushed.**
 
 - Branch: `content-enhancement`
-- Restore points: `c5436e2` (approved content) and `7ace2eb` (before that work)
+- Restore points: `6e746d5` (approved content) and `387857e` (before that work)
 
 ## Most urgent
 
@@ -45,5 +45,5 @@
 - Start: 2026-12-27 22:27:32 +0530
 - End: 2026-12-27 23:33:42 +0530
 - Duration: 66 minutes
-- Commits: `c5436e2` (checkpoint), `2b2be13` (audit and enhancement)
+- Commits: `6e746d5` (checkpoint), `d0cda50` (audit and enhancement)
 - Tests: 15 of 15 server tests and 22 of 22 browser checks passed

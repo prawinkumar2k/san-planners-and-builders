@@ -1,6 +1,6 @@
 # Changelog: `content-enhancement`
 
-## Since commit `c5436e2`
+## Since commit `6e746d5`
 
 **Privacy**
 - Rebuilt all 17 blueprint images with drawing areas only.
@@ -27,5 +27,5 @@
 
 ## Earlier on this branch
 
-- `7ace2eb`: restore point before the content work.
-- `c5436e2`: approved content, eight service pages, new menu, galleries, Internship removed.
+- `387857e`: restore point before the content work.
+- `6e746d5`: approved content, eight service pages, new menu, galleries, Internship removed.

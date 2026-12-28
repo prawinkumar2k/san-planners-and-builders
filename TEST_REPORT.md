@@ -37,7 +37,7 @@ The success message was **not** tested in a browser, because email is not config
 
 ## Lighthouse (version 13.9.1, local server)
 
-"Before" is commit `c5436e2`, measured once. "After" is the middle value of 3 runs, taken before the last small text and domain changes. A = accessibility, BP = best practices.
+"Before" is commit `6e746d5`, measured once. "After" is the middle value of 3 runs, taken before the last small text and domain changes. A = accessibility, BP = best practices.
 
 | Page | Device | Performance before → after | Largest content (s) | Download (KB) | A | BP | SEO |
 | --- | --- | --- | --- | --- | --- | --- | --- |

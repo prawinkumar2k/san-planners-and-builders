@@ -8,7 +8,7 @@ Names, survey numbers and other private values are deliberately not repeated in 
 
 `www.sanplanners.com` still serves the old version. A read-only check found **24 of the original files** publicly downloadable there (matched by exact file size): all 17 blueprint sheets, 5 DTCP images, 1 FMB image and 1 road layout map. The changes below protect nothing on the live site until a new version is deployed or those files are removed from it.
 
-The originals are also in the Git history (commits up to `7ace2eb`, including `main`). Anyone with access to the repository can retrieve them. Removing them means rewriting history, which needs your approval.
+The originals are also in the Git history (commits up to `387857e`, including `main`). Anyone with access to the repository can retrieve them. Removing them means rewriting history, which needs your approval.
 
 ## What was done
 
