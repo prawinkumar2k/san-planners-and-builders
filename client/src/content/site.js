@@ -1,5 +1,3 @@
-import { SERVICES, DESIGN_PAGES, anchor } from './services'
-
 export const CONTACT = {
   phones: [['+91 73054 69679', '+917305469679'], ['80725 40319', '+918072540319'], ['63822 69679', '+916382269679']],
   email: 'sanplannersperundurai@gmail.com',
@@ -31,14 +29,8 @@ export const ZONE_GROUPS = [
 export const MENU = [
   { title: 'Home', path: '/' },
   { title: 'About Us', path: '/about' },
-  {
-    title: 'Services', path: '/services',
-    children: SERVICES.map((service) => ({
-      title: service.name, path: anchor(service.path),
-      children: (service.path === '/design' ? DESIGN_PAGES : []).map((page) => ({ title: page.name, path: anchor(page.path) })),
-      items: service.path === '/design' ? [] : service.subServices.map(([title]) => title),
-    })),
-  },
+  // One page holds every service, so the header has a plain link
+  { title: 'Services', path: '/services' },
   { title: 'Projects', path: '/projects', children: PROJECTS.map(([, title, path]) => ({ title, path })) },
   { title: 'Service Zones', path: '/service-zones', children: ZONE_GROUPS.map(([title, id]) => ({ title, path: `/service-zones#${id}` })) },
   { title: 'Contact Us', path: '/contact' },

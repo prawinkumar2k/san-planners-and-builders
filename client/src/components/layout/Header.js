@@ -5,19 +5,9 @@ import LogoIcon from '../../assets/optimized/logo-icon.png'
 import LogoText from '../../assets/optimized/logo-text.png'
 
 const Panel = ({ item }) => (
-  <div className={`sp-panel ${item.title === 'Services' ? 'sp-panel-wide' : ''}`} id={`sp-${item.title.replace(/\s/g, '-')}`}>
+  <div className='sp-panel' id={`sp-${item.title.replace(/\s/g, '-')}`}>
     <ul>
-      {item.children.map((child) => (
-        <li key={child.path}>
-          <Link className='sp-panel-title' to={child.path}>{child.title}</Link>
-          {(child.children?.length > 0 || child.items?.length > 0) && (
-            <ul>
-              {child.children?.map((page) => <li key={page.path}><Link to={page.path}>{page.title}</Link></li>)}
-              {child.items?.map((name) => <li key={name}><Link to={child.path}>{name}</Link></li>)}
-            </ul>
-          )}
-        </li>
-      ))}
+      {item.children.map((child) => <li key={child.path}><Link className='sp-panel-title' to={child.path}>{child.title}</Link></li>)}
     </ul>
   </div>
 )
