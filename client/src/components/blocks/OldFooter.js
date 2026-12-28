@@ -15,7 +15,7 @@ const SOCIALS = [
   ['bi-instagram', 'Instagram', 'https://www.instagram.com/san_planners?igsh=NmoxYnI0Y2VhOHQ0'],
   ['bi-facebook', 'Facebook', 'https://www.facebook.com/people/Sanplanners-Buildingdesigner/pfbid02vtP4jk9R4V3w5BUnSNZ5JxqfN5J7npzJNcZuJrmUVkFywsxn9QDe2yXKHkRKkpRGl/?ref=xav_ig_profile_web'],
   ['bi-telephone', 'Call', 'tel:+917305469679'],
-  ['bi-envelope', 'Email', 'mailto:sanplannersperundurai@gmail.com'],
+  ['bi-envelope', 'Email', 'mailto:info@sanplanners.com'],
 ]
 
 const MAP = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('SAN Planners, VSM Complex, Kanjikovil Road, Perundurai 638052')
