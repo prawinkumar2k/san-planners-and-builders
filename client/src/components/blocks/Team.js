@@ -1,4 +1,5 @@
 import React from "react";
+import { Heading } from "./HomeSections";
 import GandhiImg from '../../assets/optimized/gandhi.jpg'
 import JeyaImg from '../../assets/optimized/jeyalakshmi.jpg'
 import KalaiImg from '../../assets/optimized/kalaiarasan.jpg'
@@ -24,7 +25,7 @@ const teamMembers = [
 const TeamMembers = () => {
   return (
     <div className="container my-5">
-      <h2 className="text-center fw-bolder text-primary my-3">Meet Our Team</h2>
+      <div className="sp-wrap py-0"><Heading eyebrow="Our people" title="Meet Our Team" /></div>
       <div className="row justify-content-center">
         {teamMembers.map((member, index) => (
           <div key={index} className="col-md-4 col-sm-6 team-member">

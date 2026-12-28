@@ -751,29 +751,9 @@
 
 
 
-.lists-container{
 
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: top;
 
-}
 
-.list-container{
-  width: max-content;
-  height: max-content;
-  margin: 20px;
-}
-
-.list-container > h3{
-  font-weight: 600;
-  color: #1C4D98;
-}
-
-.list-container > ul{
-  font-size: 18px;
-}
 
 
 /* Start of Team CSS */
@@ -910,22 +890,9 @@
 }
 
 @media (max-width: 600px){
-  .lists-container-block{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center !important;
-  }
 }
 
 @media (min-width: 600px){
-  .lists-container{
-
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: top;
-  
-  }
 }
 
 @media (max-width: 1100px){

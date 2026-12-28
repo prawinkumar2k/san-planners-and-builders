@@ -60,3 +60,11 @@ See IMPLEMENTATION_REPORT.md.
 - The header "Service Zones" item has no dropdown; it opens the single Service Zones page.
 - Added jump buttons for the eight lists on that page.
 - Removed the now unused dropdown code and styles.
+
+## Alignment and order (2026-12-28)
+
+- Home service cards now match the width of the other sections.
+- Home and About section headings share one style.
+- Service Zones lists are an even card grid.
+- About: quality section moved above the team.
+- Projects order: exterior, interior, 2D, blueprint.

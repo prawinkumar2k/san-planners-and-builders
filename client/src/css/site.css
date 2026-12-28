@@ -194,3 +194,19 @@ main:focus { outline: none; }
 .sv-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
 .sv-faq { margin-top: 1rem; }
 .sv-faq details { background: #fff; }
+
+/* Home service cards share the width of the sections around them */
+.sp-service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.sp-service-grid .service-card { max-width: none; }
+@media (max-width: 991px) { .sp-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575px) { .sp-service-grid { grid-template-columns: minmax(0, 1fr); } }
+/* headings on the dark process band */
+.journey .sp-eyebrow, .journey .sp-head .sp-lead { color: #cfe8ff; }
+.journey .sp-head h2 { color: #fff; }
+/* service zones: an even grid, one card per list */
+.sp-zones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.sp-zone { border: 1px solid var(--sp-line); border-top: 3px solid var(--sp-blue); border-radius: 12px; background: #fff; padding: 1rem; overflow-wrap: anywhere; }
+.sp-zones .sp-zone-title { font-size: 1.2rem; margin: 0 0 .75rem; }
+.sp-zone ul { margin: 0; padding-left: 1.2rem; }
+@media (max-width: 991px) { .sp-zones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .sp-zones { grid-template-columns: minmax(0, 1fr); } }
