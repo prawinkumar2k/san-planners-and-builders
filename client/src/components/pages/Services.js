@@ -99,7 +99,7 @@ const Services = () => (
   <>
     <div className='sp-wrap text-center' id='all-services'>
       <p className='sp-lead text-center'>Approvals, design, structure, construction, estimation and land records, with one team. Choose a service to jump to it.</p>
-      <p>We take up work in Perundurai, Erode, Chennimalai, Gobichettipalayam, Bhavani, Sathyamangalam, Anthiyur, Tiruppur and Uthukuli. If you searched for any of these services near me, ask us about cost and fees for your plot.</p>
+      <p>We take up work in Perundurai, Erode, Chennimalai, Gobichettipalayam, Bhavani, Sathyamangalam, Anthiyur, Tiruppur, Uthukuli, Coimbatore, Salem and Namakkal. If you searched for any of these services near me, ask us about cost and fees for your plot.</p>
       <nav className='sp-chips' aria-label='Jump to a service'>
         {SERVICES.map((service) => <Link key={service.path} to={anchor(service.path)}>{service.name}</Link>)}
       </nav>

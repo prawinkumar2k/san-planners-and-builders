@@ -5,7 +5,7 @@ volume or difficulty has been measured for any of them."""
 import csv, html, json, re, sys
 
 LOCAL = ['Perundurai', 'Erode', 'Chennimalai', 'Gobichettipalayam', 'Bhavani', 'Sathyamangalam', 'Anthiyur', 'Tiruppur', 'Uthukuli']
-CONFIRM = ['Coimbatore', 'Salem', 'Namakkal']  # listed only as DTCP district offices
+DISTRICTS = ['Coimbatore', 'Salem', 'Namakkal']  # confirmed by the company; DTCP keywords only
 
 # name, page, core terms, other phrases, questions, Tamil / Tanglish
 SERVICES = [
@@ -60,8 +60,6 @@ def words(text):
     return set(re.findall(r'\w+', html.unescape(text).lower()))
 
 def status(phrase, page, location):
-    if location in CONFIRM:
-        return 'Confirm service area first'
     route = page.split('#')[0]
     need = words(phrase) - STOP
     if need <= words(' '.join(meta[route])):
@@ -97,7 +95,7 @@ for name, page, core, other, questions, tamil in SERVICES:
         add(phrase, name, 'Tamil Nadu', 'Informational / commercial', 'Tamil or Tanglish', page, 'Low')
     if name == 'DTCP layouts':
         for term in core:
-            for place in CONFIRM:
+            for place in DISTRICTS:
                 add(f'{term} in {place}', name, place, 'Commercial (local)', 'Local', page, 'Low')
 
 def save(path, data):
@@ -105,8 +103,8 @@ def save(path, data):
         out = csv.DictWriter(f, fieldnames=list(data[0]))
         out.writeheader(); out.writerows(data)
 
-save('SEO_KEYWORD_MASTER.csv', rows)
-save('SEO_LOCAL_KEYWORDS.csv', [r for r in rows if r['Keyword type'] == 'Local'])
+save('docs/internal/seo/SEO_KEYWORD_MASTER.csv', rows)
+save('docs/internal/seo/SEO_LOCAL_KEYWORDS.csv', [r for r in rows if r['Keyword type'] == 'Local'])
 
 pages = []
 for route, (title, description) in meta.items():
@@ -116,7 +114,7 @@ for route, (title, description) in meta.items():
                   'Canonical URL': url, 'Robots': 'index, follow', 'Open Graph URL': url, 'Open Graph image': 'https://www.sanplanners.com/og-image.jpg',
                   'Twitter card': 'summary_large_image', 'H1': html.unescape(re.sub(r'<[^>]+>', '', (re.search(r'<h1[^>]*>(.*?)</h1>', site[route], re.S) or [None, ''])[1])).strip(),
                   'Example keyword': primary})
-save('SEO_PAGE_MAPPING.csv', pages)
+save('docs/internal/seo/SEO_PAGE_MAPPING.csv', pages)
 
 e = html.escape
 out = ['<!doctype html><meta charset="utf-8"><title>SAN Planners keyword list</title><style>',
@@ -127,9 +125,9 @@ out = ['<!doctype html><meta charset="utf-8"><title>SAN Planners keyword list</t
        '<h1>SAN Planners &amp; Building Designs</h1><p><b>SEO keyword list: ' + str(len(rows)) + ' keywords</b> &middot; prepared 28 December 2026</p>',
        '<ul><li>These are <b>candidate</b> keywords built from the services and areas on the website. Search volume and competition have <b>not</b> been measured. Check them in Google Keyword Planner and Search Console.</li>',
        '<li>Do not paste this list into the website. Use each phrase naturally in the page, article or Google Business post it belongs to.</li>',
-       '<li>Coimbatore, Salem and Namakkal need confirmation that you take work there. Tamil phrases are for posts and research; the website is in English.</li>',
-       '<li><b>On site</b> column: <b>Title</b> = in the page title or description; <b>Text</b> = the words appear on the page; <b>Not yet</b> = not on the page; <b>Confirm</b> = area not confirmed.</li></ul>']
-short = {'In page title or description': 'Title', 'Words appear on page': 'Text', 'Not on page yet': 'Not yet', 'Confirm service area first': 'Confirm'}
+       '<li>Tamil phrases are for posts and research; the website is in English.</li>',
+       '<li><b>On site</b> column: <b>Title</b> = in the page title or description; <b>Text</b> = the words appear on the page; <b>Not yet</b> = not on the page.</li></ul>']
+short = {'In page title or description': 'Title', 'Words appear on page': 'Text', 'Not on page yet': 'Not yet'}
 counter = 0
 for category in ['Brand'] + [s[0] for s in SERVICES]:
     group = [r for r in rows if r['Service category'] == category]

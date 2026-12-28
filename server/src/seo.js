@@ -33,7 +33,7 @@ function structuredData(path, base, title, description) {
     graph.push({ '@type': 'BreadcrumbList', itemListElement: ['/', path].map((step, i) => ({ '@type': 'ListItem', position: i + 1, name: pageName(step), item: base + step })) });
   }
   if (path === '/services') {
-    for (const [id, name] of SERVICES) graph.push({ '@type': 'Service', '@id': `${base}/services#${id}`, name, url: `${base}/services#${id}`, provider: business, areaServed: 'Erode district, Tamil Nadu' });
+    for (const [id, name] of SERVICES) graph.push({ '@type': 'Service', '@id': `${base}/services#${id}`, name, url: `${base}/services#${id}`, provider: business, areaServed: ['Erode district', 'Tiruppur', 'Coimbatore', 'Salem', 'Namakkal'] });
   }
   return script({ '@context': 'https://schema.org', '@graph': graph });
 }

@@ -1,7 +1,7 @@
 import React from 'react'
 import { CONTACT } from '../../content/site'
 
-// NEEDS FINAL MANAGEMENT REVIEW before deployment (see DEPLOYMENT_CHECKLIST.md).
+// NEEDS FINAL MANAGEMENT REVIEW before deployment (see docs/DEPLOYMENT.md).
 // Keep it true to the code: update it when the form, the server or an outside service changes.
 const PrivacyPolicy = () => (
   <div className='sp-wrap'>

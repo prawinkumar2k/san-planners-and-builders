@@ -26,7 +26,7 @@ import Logo from './assets/optimized/logo.png'
 const About = lazy(() => import('./components/pages/About'))
 const Services = lazy(() => import('./components/pages/Services'))
 const Projects = lazy(() => import('./components/pages/Projects'))
-const ServiceZones = lazy(() => import('./components/ServiceZones'))
+const ServiceZones = lazy(() => import('./components/pages/ServiceZones'))
 const Contact = lazy(() => import('./components/pages/Contact'))
 const Privacy = lazy(() => import('./components/pages/Privacy'))
 const NotFound = lazy(() => import('./components/pages/NotFound'))
