@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import OverviewImg from '../../assets/optimized/about.jpg'
 import { Heading } from '../blocks/HomeSections'
+import { Founder, Companies } from '../blocks/Group'
 import { mediaUrl } from '../../api'
 import { OVERVIEW, STORY, MILESTONES, PURPOSE, VALUES } from '../../content/about'
 import '../../css/about.css'
@@ -50,6 +51,9 @@ const About = () => (
         </div>
       </div>
     </section>
+
+    <Founder />
+    <Companies />
 
     <section className='sp-band'>
       <div className='sp-wrap'>
