@@ -55,7 +55,7 @@ const FAQS = [
   ['How can I start a consultation?', 'Call us, message us on WhatsApp or send the enquiry form with your location, plot size and what you want to build.'],
 ]
 
-const Heading = ({ eyebrow, title, children }) => (
+export const Heading = ({ eyebrow, title, children }) => (
   <header className='sp-head'>
     <p className='sp-eyebrow'>{eyebrow}</p>
     <h2>{title}</h2>

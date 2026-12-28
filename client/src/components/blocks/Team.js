@@ -34,6 +34,8 @@ const TeamMembers = () => {
               </div>
               <h3 className="team-name text-primary">{member.name}</h3>
               <p className="team-role">{member.designation}</p>
+              {/* Shown only when a verified biography is added above */}
+              {member.bio && <details><summary>About {member.name}</summary><p>{member.bio}</p></details>}
             </div>
           </div>
         ))}

@@ -47,3 +47,25 @@
 - Duration: 66 minutes
 - Commits: `6e746d5` (checkpoint), `d0cda50` (audit and enhancement)
 - Tests: 15 of 15 server tests and 22 of 22 browser checks passed
+
+## About page V2 and one-page Services (28 December 2026)
+
+**Changed**
+- About page rebuilt with its own hero, overview, story and timeline, vision, mission and purpose, values, verified counts, expertise, industries, team, method, capabilities, differentiators, coverage, quality and closing actions. Text is in `client/src/content/about.js`.
+- Services page now holds the full content of all eight services, with jump buttons. Menu, footer and cards point to these sections. The separate service pages still exist for search engines and old links.
+
+**Tested** (Chrome emulation at 360, 390, 768, 1024, 1440 and 1920 px)
+- 15 of 15 server tests; production build compiled.
+- Both pages: no sideways scrolling, broken images or skipped heading levels; one main heading.
+- About page links, anchors, reduced motion and console checks passed. Jump links on Services land on the right section.
+- One early 360 px run showed unrevealed items while the computer was at full load; two repeat runs were clean.
+
+**Needs management**
+- Confirm vision, mission, purpose, values, story and timeline wording.
+- Timeline has no dates. Supply years if wanted.
+- Years, projects, clients, team size and village or office counts are not shown until confirmed.
+- Team qualifications, biographies, founder profile and software names are not shown until supplied.
+- No approved photograph for Land and Layout Development; the card has a plain background.
+- Testimonials stay hidden until verified.
+
+**Timing:** start 2026-12-28 10:14:57 +0530, end 2026-12-28 10:53:47 +0530, 38 minutes (includes the one-page Services request and waiting on a slow build).

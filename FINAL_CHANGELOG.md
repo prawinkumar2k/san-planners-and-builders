@@ -39,3 +39,7 @@
 
 - Every service page now has "About this service", "When you need it" and common questions.
 - About page has a fuller history note, "How we approach a project" and the sectors served.
+
+## About page V2 and one-page Services
+
+See IMPLEMENTATION_REPORT.md.

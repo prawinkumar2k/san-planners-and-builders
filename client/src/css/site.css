@@ -195,3 +195,13 @@ main:focus { outline: none; }
 .sp-when { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: .6rem 1.5rem; }
 .sp-when i { color: var(--sp-blue); margin-right: .35rem; }
 .sp-wrap.sp-faq, .sp-wrap > .sp-faq { max-width: none; }
+
+/* one-page services */
+.sv { scroll-margin-top: 90px; border-top: 1px solid var(--sp-line); }
+.sv:nth-of-type(even) { background: #f2f6fc; }
+#all-services, .sv-design { scroll-margin-top: 90px; }
+.sv h4 { font-size: 1.05rem; font-weight: 700; color: var(--sp-navy); }
+.sp-wrap .sv-design > h3 { margin-top: 2rem; }
+.sv-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.sv-faq { margin-top: 1rem; }
+.sv-faq details { background: #fff; }

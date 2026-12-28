@@ -1,4 +1,4 @@
-import { SERVICES, DESIGN_PAGES } from './services'
+import { SERVICES, DESIGN_PAGES, anchor } from './services'
 
 export const CONTACT = {
   phones: [['+91 73054 69679', '+917305469679'], ['80725 40319', '+918072540319'], ['63822 69679', '+916382269679']],
@@ -34,8 +34,8 @@ export const MENU = [
   {
     title: 'Services', path: '/services',
     children: SERVICES.map((service) => ({
-      title: service.name, path: service.path,
-      children: (service.path === '/design' ? DESIGN_PAGES : []).map((page) => ({ title: page.name, path: page.path })),
+      title: service.name, path: anchor(service.path),
+      children: (service.path === '/design' ? DESIGN_PAGES : []).map((page) => ({ title: page.name, path: anchor(page.path) })),
       items: service.path === '/design' ? [] : service.subServices.map(([title]) => title),
     })),
   },

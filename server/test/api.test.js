@@ -126,7 +126,7 @@ test('fills page titles for crawlers and marks unknown pages', () => {
   const template = '<title>x</title><meta name="description" content="x"/><link rel="canonical" href="x"/>';
   const about = renderPage(template, '/about/');
   assert.equal(about.status, 200);
-  assert.match(about.html, /<title>About Us \| SAN Planners &amp; Designers<\/title>/);
+  assert.match(about.html, /<title>About SAN Planners &amp; Designers \| Engineering Consultancy in Erode<\/title>/);
   assert.match(about.html, /href="https:\/\/www\.sanplanners\.com\/about"/);
   assert.equal(renderPage(template, '/internship').status, 410);
   assert.equal(renderPage(template, '/__proto__').status, 404);
