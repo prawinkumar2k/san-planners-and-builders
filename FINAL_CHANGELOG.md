@@ -29,3 +29,8 @@
 
 - `387857e`: restore point before the content work.
 - `6e746d5`: approved content, eight service pages, new menu, galleries, Internship removed.
+
+## Homepage sections
+
+- New hero wording; company highlights, expanded About, industries, why choose SAN, portfolio preview, technical capabilities, service coverage and FAQ sections.
+- Process changed to "From Concept to Completion"; closing call to action reworded.

@@ -37,11 +37,12 @@ const Footer = () => (
   <footer className='ft'>
     <div className='ft-sky'>
       <div className='ft-cta' data-fx=''>
-        <p>Plan right. Build right.</p>
-        <h2>Your dream home starts with one message</h2>
+        <p>Let's discuss your project</p>
+        <h2>Every great project starts with the right plan</h2>
+        <p className='ft-lead'>Developing land, designing a building or planning construction? Tell us what you need, or call <a href='tel:+917305469679'>+91 73054 69679</a>.</p>
         <div className='d-flex flex-wrap gap-3 justify-content-center'>
-          <a className='btn btn-success rounded-pill fs-5 px-4 fx-pulse' href={whatsappLink()} target='_blank' rel='noreferrer'><i className='bi bi-whatsapp'></i> WhatsApp your plot details</a>
-          <Link className='btn btn-outline-light rounded-pill fs-5 px-4' to='/contact'>Send an enquiry</Link>
+          <a className='btn btn-success rounded-pill fs-5 px-4 fx-pulse' href={whatsappLink()} target='_blank' rel='noreferrer'><i className='bi bi-whatsapp'></i> Connect on WhatsApp</a>
+          <Link className='btn btn-outline-light rounded-pill fs-5 px-4' to='/contact'>Request a consultation</Link>
         </div>
       </div>
       <Houses />

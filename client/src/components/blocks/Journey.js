@@ -1,20 +1,20 @@
 import React from 'react'
 
 const STEPS = [
-  ['bi-chat-dots', 'Talk to us', 'Tell us your plot location, size and what you want to build.'],
-  ['bi-search', 'Plan check', 'We look at your patta and plot details and explain which approval you need.'],
-  ['bi-rulers', 'Design', 'Floor plan, elevation and 3D views, revised with you.'],
-  ['bi-file-earmark-check', 'Approval', 'We prepare the drawings and documents and file the application.'],
-  ['bi-bricks', 'Build', 'Structural design, estimate and construction consulting.'],
-  ['bi-key', 'Keys', 'You move into a home that was planned properly from the start.'],
+  ['bi-chat-dots', 'Consultation', 'We understand your objectives, property details and project requirements.'],
+  ['bi-search', 'Site and feasibility', 'We review site information and the development points that matter.'],
+  ['bi-rulers', 'Planning and concept', 'We prepare design concepts and planning solutions for your project.'],
+  ['bi-file-earmark-check', 'Documentation and approval', 'We prepare the drawings and supporting documents and assist with approvals.'],
+  ['bi-calculator', 'Engineering and cost', 'Structural design, technical coordination and cost estimation.'],
+  ['bi-bricks', 'Execution and handover', 'The agreed construction consultancy and project support.'],
 ]
 
 const Journey = () => (
   <section className='journey'>
-    <h2 className='fs-1 fw-bolder text-center'>Approval to Keys</h2>
-    <p className='text-center fs-5 journey-sub'>One team for approvals, design, structure and construction. Plan right. Build right.</p>
+    <h2 className='fs-1 fw-bolder text-center'>From Concept to Completion</h2>
+    <p className='text-center fs-5 journey-sub'>The steps depend on the services you choose.</p>
 
-    <svg className='journey-art' data-fx='' viewBox='0 0 720 240' role='img' aria-label='A floor plan becomes a 3D design and then a finished house'>
+    <svg className='journey-art' data-fx='' viewBox='0 0 720 240' role='img' aria-label='A floor plan becomes a 3D design and then a finished building'>
       <g className='draw' fill='none' stroke='#9fd8ff' strokeWidth='3'>
         <path pathLength='1' d='M20 60H200V200H20Z M20 130H110 M140 130H200 M110 60V100 M110 130V200' />
         <path pathLength='1' d='M270 100L350 40L430 100V200H270Z M350 40L390 20L470 80L430 100 M470 80V180L430 200 M325 200V140H375V200' />
@@ -31,9 +31,9 @@ const Journey = () => (
         <rect x='636' y='126' width='20' height='20' fill='#b9e5fe' />
       </g>
       <g fill='#cfe8ff' fontSize='16' textAnchor='middle'>
-        <text x='110' y='230'>Plan + approval</text>
-        <text x='370' y='230'>3D design</text>
-        <text x='610' y='230'>Keys</text>
+        <text x='110' y='230'>Plan</text>
+        <text x='370' y='230'>Design</text>
+        <text x='610' y='230'>Completion</text>
       </g>
     </svg>
 

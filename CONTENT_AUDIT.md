@@ -71,3 +71,7 @@ Please approve or remove:
 
 - Some blueprint images contain the spelling "DINNING". It is inside the drawings, so correct it in the source drawing.
 - Four service cards use stock-style photos.
+
+## Homepage sections added 28 December 2026
+
+The homepage text now goes beyond the approved draft. Please approve the new wording, including the FAQ answers. Village and district office counts are left off until you confirm the latest numbers.
