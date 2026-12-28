@@ -6,10 +6,12 @@ import './css/main.css'
 import './css/fx.css'
 import './css/align.css'
 import './css/site.css'
+import './css/motion.css'
 import Header from './components/layout/Header'
 import MobileMenu from './components/layout/MobileMenu'
 import { Curtain, PageHero } from './components/fx/Cinema'
 import useAutoReveal from './components/fx/useAutoReveal'
+import useTilt from './components/fx/useTilt'
 import ScrollProgress from './components/fx/ScrollProgress'
 import Footer from './components/blocks/OldFooter'
 import { whatsappLink } from './components/blocks/whatsapp'
@@ -48,6 +50,7 @@ function App() {
   const main = useRef(null)
   const first = useRef(true)
   useAutoReveal()
+  useTilt()
   usePageMeta(pathname)
 
   useEffect(() => {

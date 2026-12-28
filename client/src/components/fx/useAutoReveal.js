@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 const SELECTOR = [
   'h2', '.sp-intro > img', '.about-offers-card', '.service-card', '.gallery-img', '.service-img',
   '.contact-card-container', '.testimonial-card', '[data-fx]',
+  '.sp-cards > li', '.sp-zone', '.sp-zone li', '.sp-gallery button', '.team-member', '.sv ol li', '.sv-two ul li',
 ].join(',')
 
 // Fades elements in as they scroll into view, including ones added later by API data.
