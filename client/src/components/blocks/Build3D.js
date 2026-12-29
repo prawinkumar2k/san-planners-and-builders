@@ -1,4 +1,5 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import '../../css/build3d.css'
 
 // Reusable watertight 3D box anchored at (x, y, z) where +Z points up from the plot.
@@ -26,12 +27,13 @@ const Box = ({ x, y, z = 0, w, d, h, className = '', style = {}, children }) => 
 
 // Controlled 8-step 3D villa animation driven by Journey's active step (0..7).
 const Build3D = ({ step, steps, playing, onSelect, onTogglePlay }) => {
+  const { t } = useTranslation()
   const current = steps[step] || steps[0]
 
   return (
     <div className='j3b-wrap' data-fx='' role='region' aria-label='Interactive 3D animation showing a building progressing through all 8 project stages'>
       <div className='j3b-hud'>
-        <span className='j3b-hud-step'>Step {step + 1} of {steps.length}</span>
+        <span className='j3b-hud-step'>{t('home.stepLabel')} {step + 1} {t('home.stepOf')} {steps.length}</span>
         <strong className='j3b-hud-title'>{current[1]}</strong>
       </div>
 

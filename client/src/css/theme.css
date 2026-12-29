@@ -132,3 +132,38 @@ h2[data-reveal]:not(.journey h2)::after { background: var(--th-amber); border-ra
 /* analytics consent notice */
 .sp-consent { position: fixed; left: 12px; right: 90px; bottom: 12px; z-index: 1500; max-width: 560px; background: #fff; border: 1px solid var(--sp-line); border-top: 4px solid var(--th-amber); border-radius: 4px; box-shadow: 0 12px 32px rgba(16, 31, 60, .25); padding: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
 .sp-consent p { margin: 0; flex: 1 0 100%; }
+
+/* EN / Tamil language toggle */
+.sp-header-actions { display: inline-flex; align-items: center; gap: .6rem; justify-content: flex-end; }
+.sp-lang-toggle { display: inline-flex; border: 1.5px solid var(--sp-navy); border-radius: 4px; overflow: hidden; background: #fff; flex: none; }
+.sp-lang-toggle button { border: 0; background: transparent; color: var(--sp-navy); font-weight: 700; font-size: .82rem; padding: .35rem .62rem; line-height: 1.1; cursor: pointer; transition: background .2s, color .2s; }
+.sp-lang-toggle button.is-active { background: var(--sp-navy); color: var(--th-amber); }
+.sp-lang-toggle button:hover:not(.is-active) { background: rgba(242, 165, 43, .18); }
+.sp-drawer-lang { margin: .85rem 0 .25rem; }
+
+/* Tamil script font & spacing adjustments */
+html[lang='ta'] body,
+html[lang='ta'] h1,
+html[lang='ta'] h2,
+html[lang='ta'] h3,
+html[lang='ta'] h4,
+html[lang='ta'] h5,
+html[lang='ta'] .sp-menu-link,
+html[lang='ta'] .btn,
+html[lang='ta'] .landing-btn,
+html[lang='ta'] .marquee a {
+  font-family: 'Nirmala UI', 'Noto Sans Tamil', 'Latha', 'Tamil Sangam MN', sans-serif;
+}
+html[lang='ta'] .sp-eyebrow,
+html[lang='ta'] .page-hero p,
+html[lang='ta'] .ft-cta p,
+html[lang='ta'] .marquee a {
+  letter-spacing: normal;
+  text-transform: none;
+}
+html[lang='ta'] p,
+html[lang='ta'] li {
+  line-height: 1.7;
+}
+html[lang='ta'] .sp-hero-title { font-size: clamp(1.7rem, 3.3vw, 2.7rem) !important; }
+html[lang='ta'] .sp-menu-link { font-size: .88rem; }

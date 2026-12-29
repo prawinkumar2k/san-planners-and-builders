@@ -1,8 +1,10 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { ZONE_GROUPS } from '../../content/site'
 
 function ServiceZones() {
+    const { t } = useTranslation()
 
     const municipalities = [
         'Gobichettipalayam',
@@ -95,20 +97,20 @@ function ServiceZones() {
   return (
     <div style={{minHeight: '70vh'}}>
       <div className='sp-wrap text-center'>
-        <p className='sp-lead text-center mx-auto'>SAN is based in Perundurai and serves Erode district and nearby areas. The places below are part of our coverage. Ask us if yours is not listed. See the <Link to='/services'>services we offer</Link>, such as <Link to='/services#blueprint-approvals'>building plan approval</Link> and <Link to='/services#dtcp-layout'>DTCP layouts</Link>.</p>
+        <p className='sp-lead text-center mx-auto'>{t('zonesPage.leadStart')}</p>
         <nav className='sp-chips' aria-label='Jump to a list'>
-          {ZONE_GROUPS.map(([title, id]) => <Link key={id} to={`/service-zones#${id}`}>{title}</Link>)}
+          {ZONE_GROUPS.map(([title, id]) => <Link key={id} to={`/service-zones#${id}`}>{t(`zonesPage.groups.${id}`, { defaultValue: title })}</Link>)}
         </nav>
       </div>
         <div className='sp-wrap sp-zones'>
                 <div className='sp-zone'>
-                    <h2 className='sp-zone-title' id='corporation'>Corporation</h2>
+                    <h2 className='sp-zone-title' id='corporation'>{t('zonesPage.groups.corporation')}</h2>
                     <ul>
                         <li>Erode</li>
                     </ul>
                 </div>
                 <div className='sp-zone'>
-                    <h2 className='sp-zone-title' id='municipality'>Municipality</h2>
+                    <h2 className='sp-zone-title' id='municipality'>{t('zonesPage.groups.municipality')}</h2>
                     <ul>
                         {
                             municipalities.map((mItem, i)=>{
@@ -120,7 +122,7 @@ function ServiceZones() {
                     </ul>
                 </div>
                 <div className='sp-zone'>
-                    <h2 className='sp-zone-title' id='dtcp-offices'>DTCP District Offices</h2>
+                    <h2 className='sp-zone-title' id='dtcp-offices'>{t('zonesPage.groups.dtcp-offices')}</h2>
                     <ul>
                         {
                             DTCPDistrictOffice.map((Item, i)=>{
@@ -132,7 +134,7 @@ function ServiceZones() {
                     </ul>
                 </div>
                 <div className='sp-zone'>
-                    <h2 className='sp-zone-title' id='taluka'>Taluka</h2>
+                    <h2 className='sp-zone-title' id='taluka'>{t('zonesPage.groups.taluka')}</h2>
                     <ul>
                         {
                             Thaluks.map((item, i)=>{
@@ -144,7 +146,7 @@ function ServiceZones() {
                     </ul>
                 </div>
                 <div className='sp-zone'>
-                    <h2 className='sp-zone-title' id='union-offices'>Union Offices</h2>
+                    <h2 className='sp-zone-title' id='union-offices'>{t('zonesPage.groups.union-offices')}</h2>
                     <ul>
                         {
                             Unions.map((item, i)=>{
@@ -156,7 +158,7 @@ function ServiceZones() {
                     </ul>
                 </div>
             <div className='sp-zone'>
-                <h2 className='sp-zone-title' id='sub-registrar'>Sub-Registrar Offices</h2>
+                <h2 className='sp-zone-title' id='sub-registrar'>{t('zonesPage.groups.sub-registrar')}</h2>
                 <ul>
                     {
                         subRegistrar.map((item, i)=>{
@@ -168,7 +170,7 @@ function ServiceZones() {
                 </ul>
             </div>
             <div className='sp-zone'>
-                <h2 className='sp-zone-title' id='town-panchayats'>Town Panchayats</h2>
+                <h2 className='sp-zone-title' id='town-panchayats'>{t('zonesPage.groups.town-panchayats')}</h2>
                 <ul>
                     {
                         townPanchayats.map((item, i)=>{
@@ -180,7 +182,7 @@ function ServiceZones() {
                 </ul>
             </div>
             <div className='sp-zone'>
-                <h2 className='sp-zone-title' id='villages'>Villages</h2>
+                <h2 className='sp-zone-title' id='villages'>{t('zonesPage.groups.villages')}</h2>
                 <ul>
                     {
                         villages.map((item, i)=>{

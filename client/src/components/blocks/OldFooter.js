@@ -1,14 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { whatsappLink } from './whatsapp'
 import '../../css/footer.css'
 import { mediaUrl } from '../../api'
-
-const COLUMNS = [
-  ['Services', [['Blueprint Approvals', '/services#blueprint-approvals'], ['DTCP Layouts', '/services#dtcp-layout'], ['2D Design (Vastu Plan)', '/services#design-2d'], ['3D Design', '/services#design-3d'], ['Structural Design', '/services#structural-design'], ['Construction', '/services#construction'], ['Estimation', '/services#estimation'], ['Documentation', '/services#documentation'], ['FMB', '/services#fmb']]],
-  ['Our Work', [['Exterior', '/projects#exterior'], ['Interior', '/projects#interior'], ['2D (Vastu Plan)', '/projects#2d'], ['Blueprint', '/projects#blueprint']]],
-  ['Company', [['Home', '/'], ['About Us', '/about'], ['Projects', '/projects'], ['Service Zones', '/service-zones'], ['Contact Us', '/contact']]],
-]
 
 const SOCIALS = [
   ['bi-whatsapp', 'WhatsApp', whatsappLink()],
@@ -33,54 +28,85 @@ const Houses = () => (
   </div>
 )
 
-const Footer = () => (
-  <footer className='ft'>
-    <div className='ft-sky'>
+const Footer = () => {
+  const { t } = useTranslation()
+
+  const columns = [
+    [t('footer.colServices'), [
+      [t('services./blueprint-approvals.0'), '/services#blueprint-approvals'],
+      [t('services./dtcp-layout.0'), '/services#dtcp-layout'],
+      [t('services./design-2d.0'), '/services#design-2d'],
+      [t('services./design-3d.0'), '/services#design-3d'],
+      [t('services./structural-design.0'), '/services#structural-design'],
+      [t('services./construction.0'), '/services#construction'],
+      [t('services./estimation.0'), '/services#estimation'],
+      [t('services./documentation.0'), '/services#documentation'],
+      [t('services./fmb.0'), '/services#fmb'],
+    ]],
+    [t('footer.colWork'), [
+      [t('projectsPage.exterior.0'), '/projects#exterior'],
+      [t('projectsPage.interior.0'), '/projects#interior'],
+      [t('projectsPage.2d.0'), '/projects#2d'],
+      [t('projectsPage.blueprint.0'), '/projects#blueprint'],
+    ]],
+    [t('footer.colCompany'), [
+      [t('nav.Home'), '/'],
+      [t('nav.About Us'), '/about'],
+      [t('nav.Projects'), '/projects'],
+      [t('nav.Service Zones'), '/service-zones'],
+      [t('nav.Contact Us'), '/contact'],
+    ]],
+  ]
+
+  return (
+    <footer className='ft'>
+      <div className='ft-sky'>
         <div className='ft-cta' data-fx=''>
-          <p>Let's discuss your project</p>
-          <h2>Every great project starts with the right plan</h2>
-          <p className='ft-lead'>Developing land, designing a building or planning construction? Tell us what you need, or call <a href='tel:+917305469679'>+91 73054 69679</a>.</p>
+          <p>{t('footer.eyebrow')}</p>
+          <h2>{t('footer.ctaTitle')}</h2>
+          <p className='ft-lead'>{t('footer.ctaLead')}<a href='tel:+917305469679'>+91 73054 69679</a>.</p>
           <div className='d-flex flex-wrap gap-3 justify-content-center'>
-            <a className='btn btn-success rounded-pill fs-5 px-4 fx-pulse' href={whatsappLink()} target='_blank' rel='noreferrer'><i className='bi bi-whatsapp'></i> Connect on WhatsApp</a>
-            <Link className='btn btn-outline-light rounded-pill fs-5 px-4' to='/contact'>Request a consultation</Link>
+            <a className='btn btn-success rounded-pill fs-5 px-4 fx-pulse' href={whatsappLink()} target='_blank' rel='noreferrer'><i className='bi bi-whatsapp'></i> {t('footer.whatsapp')}</a>
+            <Link className='btn btn-outline-light rounded-pill fs-5 px-4' to='/contact'>{t('footer.request')}</Link>
           </div>
         </div>
-      <Houses />
-    </div>
+        <Houses />
+      </div>
 
-    <div className='ft-body'>
-      <div className='ft-grid'>
-        <div data-fx=''>
-          <h3 className='ft-brand'>SAN</h3>
-          <p>Planners & Building Designs. One team for approvals, design, structure and construction.</p>
-          <div className='ft-social'>
-            {SOCIALS.map(([icon, name, url]) => (
-              <a key={name} href={url} target='_blank' rel='noreferrer' aria-label={name}><i className={`bi ${icon}`}></i></a>
-            ))}
+      <div className='ft-body'>
+        <div className='ft-grid'>
+          <div data-fx=''>
+            <h3 className='ft-brand'>SAN</h3>
+            <p>{t('footer.brandDesc')}</p>
+            <div className='ft-social'>
+              {SOCIALS.map(([icon, name, url]) => (
+                <a key={name} href={url} target='_blank' rel='noreferrer' aria-label={name}><i className={`bi ${icon}`}></i></a>
+              ))}
+            </div>
+          </div>
+          {columns.map(([title, links]) => (
+            <nav key={title} aria-label={title} data-fx=''>
+              <h3>{title}</h3>
+              <ul>{links.map(([name, path]) => <li key={path}><Link to={path}>{name}</Link></li>)}</ul>
+            </nav>
+          ))}
+          <div data-fx=''>
+            <h3>{t('footer.visit')}</h3>
+            <p><i className='bi bi-geo-alt-fill'></i> No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</p>
+            <p><a href={MAP} target='_blank' rel='noreferrer'>{t('footer.directions')} <i className='bi bi-arrow-up-right'></i></a></p>
+            <p><i className='bi bi-telephone-fill'></i> <a href='tel:+917305469679'>+91 73054 69679</a><br /><a href='tel:+918072540319'>80725 40319</a> | <a href='tel:+916382269679'>63822 69679</a></p>
+            <p><i className='bi bi-clock-fill'></i> {t('footer.hours1')}<br />{t('footer.hours2')}</p>
           </div>
         </div>
-        {COLUMNS.map(([title, links]) => (
-          <nav key={title} aria-label={title} data-fx=''>
-            <h3>{title}</h3>
-            <ul>{links.map(([name, path]) => <li key={path}><Link to={path}>{name}</Link></li>)}</ul>
-          </nav>
-        ))}
-        <div data-fx=''>
-          <h3>Visit us</h3>
-          <p><i className='bi bi-geo-alt-fill'></i> No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</p>
-          <p><a href={MAP} target='_blank' rel='noreferrer'>Get directions <i className='bi bi-arrow-up-right'></i></a></p>
-          <p><i className='bi bi-telephone-fill'></i> <a href='tel:+917305469679'>+91 73054 69679</a><br /><a href='tel:+918072540319'>80725 40319</a> | <a href='tel:+916382269679'>63822 69679</a></p>
-          <p><i className='bi bi-clock-fill'></i> Mon to Sat: 9:30 AM – 6:30 PM<br />Sunday: Closed</p>
+
+        <div className='ft-bottom'>
+          <span>© <a href='https://santechnovation.com/' target='_blank' rel='noreferrer'>SAN Technovation</a>, {t('footer.rights')} {new Date().getFullYear()}</span>
+          <span><Link to='/privacy-policy'>{t('footer.privacy')}</Link></span>
+          <button type='button' onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>{t('footer.backToTop')} <i className='bi bi-arrow-up'></i></button>
         </div>
       </div>
-
-      <div className='ft-bottom'>
-        <span>© <a href='https://santechnovation.com/' target='_blank' rel='noreferrer'>SAN Technovation</a>, All rights reserved {new Date().getFullYear()}</span>
-        <span><Link to='/privacy-policy'>Privacy Policy</Link></span>
-        <button type='button' onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Back to top <i className='bi bi-arrow-up'></i></button>
-      </div>
-    </div>
-  </footer>
-)
+    </footer>
+  )
+}
 
 export default Footer

@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { apiRequest } from '../../api'
 import { track } from '../../analytics'
 import { CONTACT } from '../../content/site'
@@ -44,18 +45,20 @@ const Field = ({ id, label, form, errors, change, required, children, ...input }
 
 // Google Maps is heavy and sets its own cookies, so it loads only when asked for
 const OfficeMap = () => {
+  const { t } = useTranslation()
   const [show, setShow] = useState(false)
   if (show) return <iframe title='Map to our office' src={MAP} height='240' referrerPolicy='no-referrer-when-downgrade'></iframe>
   return (
     <button type='button' className='sp-map-load' onClick={() => setShow(true)}>
       <i className='bi bi-map' aria-hidden='true'></i>
-      <strong>Show the map</strong>
-      <small>Loads Google Maps, which may set cookies</small>
+      <strong>{t('contact.showMap')}</strong>
+      <small>{t('contact.mapNote')}</small>
     </button>
   )
 }
 
 const Contact = () => {
+  const { t } = useTranslation()
   const [searchParams] = useSearchParams()
   const preset = CATEGORIES.includes(searchParams.get('service')) ? searchParams.get('service') : ''
   const [form, setForm] = useState({ ...EMPTY, option: preset })
@@ -94,55 +97,59 @@ const Contact = () => {
 
   return (
     <div className='sp-wrap'>
-      <p className='sp-lead text-center'>Tell us about your plot and what you want to build. We will explain which services and documents you need.</p>
+      <p className='sp-lead text-center'>{t('contact.lead')}</p>
       <div className='sp-contact'>
         <section className='sp-contact-info'>
-          <h2>Get in touch</h2>
+          <h2>{t('contact.getInTouch')}</h2>
           <ul>
             <li><i className='bi bi-telephone-fill' aria-hidden='true'></i><span>{CONTACT.phones.map(([text, tel, label]) => <a key={tel} href={`tel:${tel}`}>{text} <small>({label})</small></a>)}</span></li>
-            <li><i className='bi bi-whatsapp' aria-hidden='true'></i><a href={whatsappLink()} target='_blank' rel='noreferrer'>WhatsApp us</a></li>
+            <li><i className='bi bi-whatsapp' aria-hidden='true'></i><a href={whatsappLink()} target='_blank' rel='noreferrer'>{t('contact.whatsapp')}</a></li>
             <li><i className='bi bi-envelope-fill' aria-hidden='true'></i><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
             <li><i className='bi bi-geo-alt-fill' aria-hidden='true'></i><span>{CONTACT.address}</span></li>
             <li><i className='bi bi-clock-fill' aria-hidden='true'></i><span>{CONTACT.hours}</span></li>
           </ul>
-          <h3>Keep these ready</h3>
-          <p>Location, plot size, patta or survey number, what you plan to build and when you want to start.</p>
+          <h3>{t('contact.readyTitle')}</h3>
+          <p>{t('contact.readyText')}</p>
           <OfficeMap />
         </section>
 
         <form className='sp-contact-form' noValidate onSubmit={submit}>
-          <h2>Send an enquiry</h2>
-          <p>Fields marked * are required.</p>
-          <Field id='name' label='Full name' required maxLength='100' autoComplete='name' {...shared} />
-          <Field id='contact' label='Contact number' type='tel' required maxLength='30' autoComplete='tel' {...shared} />
-          <Field id='email' label='Email address' type='email' maxLength='150' autoComplete='email' {...shared} />
-          <Field id='city' label='City or town' required maxLength='100' autoComplete='address-level2' {...shared} />
-          <Field id='village' label='Village' maxLength='100' {...shared} />
-          <Field id='option' label='Service' required {...shared}>
-            <option value='' disabled>Choose a category</option>
-            {SERVICES.map((service) => <option key={service.enquiry} value={service.enquiry}>{service.name}</option>)}
+          <h2>{t('contact.formTitle')}</h2>
+          <p>{t('contact.requiredNote')}</p>
+          <Field id='name' label={t('contact.name')} required maxLength='100' autoComplete='name' {...shared} />
+          <Field id='contact' label={t('contact.phone')} type='tel' required maxLength='30' autoComplete='tel' {...shared} />
+          <Field id='email' label={t('contact.email')} type='email' maxLength='150' autoComplete='email' {...shared} />
+          <Field id='city' label={t('contact.city')} required maxLength='100' autoComplete='address-level2' {...shared} />
+          <Field id='village' label={t('contact.village')} maxLength='100' {...shared} />
+          <Field id='option' label={t('contact.service')} required {...shared}>
+            <option value='' disabled>{t('contact.chooseCategory')}</option>
+            {SERVICES.map((service) => (
+              <option key={service.enquiry} value={service.enquiry}>
+                {t(`services.${service.path}.0`, { defaultValue: service.name })}
+              </option>
+            ))}
           </Field>
-          <Field id='plotSize' label='Plot size' maxLength='50' placeholder='e.g. 30 x 40 ft or 3 cents' {...shared} />
-          <Field id='timeline' label='When do you plan to start?' {...shared}>
-            <option value=''>Not decided</option>
-            <option>This month</option>
-            <option>Within 3 months</option>
-            <option>Later</option>
+          <Field id='plotSize' label={t('contact.plotSize')} maxLength='50' placeholder={t('contact.plotPlaceholder')} {...shared} />
+          <Field id='timeline' label={t('contact.timeline')} {...shared}>
+            <option value=''>{t('contact.notDecided')}</option>
+            <option value='This month'>{t('contact.thisMonth')}</option>
+            <option value='Within 3 months'>{t('contact.threeMonths')}</option>
+            <option value='Later'>{t('contact.later')}</option>
           </Field>
-          <Field id='message' label='Message' rows='4' maxLength='2000' {...shared} />
+          <Field id='message' label={t('contact.message')} rows='4' maxLength='2000' {...shared} />
 
           {/* Left empty by people, filled by form-spamming bots */}
           <div className='sp-hp' aria-hidden='true'>
             <label>Website<input name='website' tabIndex='-1' autoComplete='off' value={form.website} onChange={change} /></label>
           </div>
 
-          <p className='small'>We use these details only to reply to your enquiry. See our <Link to='/privacy-policy'>privacy policy</Link>.</p>
+          <p className='small'>{t('contact.privacyPrefix')}<Link to='/privacy-policy'>{t('contact.privacyLink')}</Link>.</p>
           <button type='submit' className='btn btn-primary rounded-pill px-4 fs-5' disabled={status.state === 'sending'}>
-            {status.state === 'sending' ? 'Sending…' : 'Send enquiry'}
+            {status.state === 'sending' ? t('contact.sending') : t('contact.send')}
           </button>
           <div aria-live='polite' className='mt-3'>
-            {status.state === 'sent' && <div className='alert alert-success'>Enquiry sent. We will get back to you soon.</div>}
-            {status.state === 'failed' && <div className='alert alert-danger'>{status.message}. Your details are still in the form. Please call or <a href={whatsappLink()} target='_blank' rel='noreferrer'>WhatsApp us</a>.</div>}
+            {status.state === 'sent' && <div className='alert alert-success'>{t('contact.sent')}</div>}
+            {status.state === 'failed' && <div className='alert alert-danger'>{status.message}. Your details are still in the form. Please call or <a href={whatsappLink()} target='_blank' rel='noreferrer'>{t('contact.whatsapp')}</a>.</div>}
           </div>
         </form>
       </div>

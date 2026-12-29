@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { whatsappLink } from '../blocks/whatsapp'
 import DocumentChecklist from '../blocks/DocumentChecklist'
 import { SERVICES, anchor } from '../../content/services'
@@ -9,48 +10,31 @@ import { SEARCH } from '../../content/serviceSearch'
 
 const Questions = ({ items }) => items.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)
 
-// Galleries that show the work behind a service
-const WORK = {
-  '/blueprint-approvals': [['/projects#blueprint', 'building plan drawings']],
-  '/design-2d': [['/projects#2d', '2D (Vastu Plan) floor plans']],
-  '/design-3d': [['/projects#exterior', 'exterior designs'], ['/projects#interior', 'interior designs']],
-}
-const RELATED = {
-  '/blueprint-approvals': ['/design-2d', '/structural-design', '/documentation'],
-  '/dtcp-layout': ['/fmb', '/documentation', '/blueprint-approvals'],
-  '/design-2d': ['/design-3d', '/blueprint-approvals', '/structural-design'],
-  '/design-3d': ['/design-2d', '/estimation', '/construction'],
-  '/structural-design': ['/design-2d', '/construction', '/estimation'],
-  '/construction': ['/structural-design', '/estimation', '/design-3d'],
-  '/estimation': ['/design-2d', '/construction', '/blueprint-approvals'],
-  '/documentation': ['/fmb', '/dtcp-layout', '/blueprint-approvals'],
-  '/fmb': ['/documentation', '/dtcp-layout', '/blueprint-approvals'],
-}
-const list = (links) => links.map(([to, label], i) => <React.Fragment key={to}>{i > 0 && ', '}<Link to={to}>{label}</Link></React.Fragment>)
-
 const Service = ({ service }) => {
+  const { t } = useTranslation()
   const id = service.path.slice(1)
   const detail = DETAILS[service.path]
   const { tips } = TIPS[service.path]
   const search = SEARCH[service.path]
+  const label = t(`services.${service.path}.0`, { defaultValue: service.name })
   return (
     <section className='sv' id={id} aria-labelledby={`${id}-title`}>
       <div className='sp-wrap'>
-        <h2 id={`${id}-title`}>{service.name}</h2>
+        <h2 id={`${id}-title`}>{label}</h2>
         <div className='sp-intro'>
           <img src={service.image} alt='' loading='lazy' width='900' height='600' />
           <div>
             <p className='sp-lead'>{service.intro}</p>
             {detail.about.map((text) => <p key={text}>{text}</p>)}
-            <p><strong>How it helps you:</strong> {service.benefit}</p>
+            <p><strong>{t('servicesPage.helps')}</strong> {service.benefit}</p>
             <div className='d-flex flex-wrap gap-3'>
-              <Link className='btn btn-primary rounded-pill px-4' to={`/contact?service=${encodeURIComponent(service.enquiry)}`}>Send an enquiry</Link>
-              <a className='btn btn-success rounded-pill px-4' href={whatsappLink(service.name)} target='_blank' rel='noreferrer'><i className='bi bi-whatsapp' aria-hidden='true'></i> WhatsApp us</a>
+              <Link className='btn btn-primary rounded-pill px-4' to={`/contact?service=${encodeURIComponent(service.enquiry)}`}>{t('servicesPage.enquire')}</Link>
+              <a className='btn btn-success rounded-pill px-4' href={whatsappLink(service.name)} target='_blank' rel='noreferrer'><i className='bi bi-whatsapp' aria-hidden='true'></i> {t('servicesPage.whatsapp')}</a>
             </div>
           </div>
         </div>
 
-        <h3>What we do</h3>
+        <h3>{t('servicesPage.whatWeDo')}</h3>
         <ul className='sp-cards'>
           {service.subServices.map(([title, text]) => <li key={title}><h4>{title}</h4><p>{text}</p></li>)}
         </ul>
@@ -59,45 +43,51 @@ const Service = ({ service }) => {
 
         <div className='sv-two'>
           <div>
-            <h3>When you need it</h3>
+            <h3>{t('servicesPage.when')}</h3>
             <ul>{detail.when.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
           <div>
-            <h3>How it works</h3>
+            <h3>{t('servicesPage.how')}</h3>
             <ol>{service.steps.map((step) => <li key={step}>{step}</li>)}</ol>
           </div>
           <div>
-            <h3>Keep these ready</h3>
+            <h3>{t('servicesPage.ready')}</h3>
             <DocumentChecklist service={service.name} documents={service.documents} />
           </div>
         </div>
 
-        <h3>Good to know</h3>
+        <h3>{t('servicesPage.tips')}</h3>
         <ul>{tips.map((tip) => <li key={tip}>{tip}</li>)}</ul>
 
         <div className='sp-faq sv-faq'>
-          <h3>Common questions</h3>
+          <h3>{t('servicesPage.faqs')}</h3>
           <Questions items={[...detail.faqs, ...search.faqs]} />
         </div>
-        <p className='mt-3 mb-1'>Related services: {list(RELATED[service.path].map((path) => [anchor(path), SERVICES.find((s) => s.path === path).name]))}. <Link to='/service-zones'>Areas we serve</Link>.</p>
-        {WORK[service.path] && <p className='mb-1'>See our work: {list(WORK[service.path])}.</p>}
-        <p className='text-end m-0'><Link to='/services#all-services'>Back to the list <i className='bi bi-arrow-up' aria-hidden='true'></i></Link></p>
+        <p className='text-end mt-3 mb-0'><Link to='/services#all-services'>{t('servicesPage.back')} <i className='bi bi-arrow-up' aria-hidden='true'></i></Link></p>
       </div>
     </section>
   )
 }
 
-const Services = () => (
+const Services = () => {
+  const { t } = useTranslation()
+
+  return (
   <>
     <div className='sp-wrap text-center' id='all-services'>
-      <p className='sp-lead text-center'>Approvals, design, structure, construction, estimation and land records, with one team. Choose a service to jump to it.</p>
-      <p>We take up work in Perundurai, Erode, Chennimalai, Gobichettipalayam, Bhavani, Sathyamangalam, Anthiyur, Tiruppur, Uthukuli, Coimbatore, Salem and Namakkal. If you searched for any of these services near me, ask us about cost and fees for your plot.</p>
+      <p className='sp-lead text-center'>{t('servicesPage.lead')}</p>
+      <p>{t('servicesPage.areas')}</p>
       <nav className='sp-chips' aria-label='Jump to a service'>
-        {SERVICES.map((service) => <Link key={service.path} to={anchor(service.path)}>{service.name}</Link>)}
+        {SERVICES.map((service) => (
+          <Link key={service.path} to={anchor(service.path)}>
+            {t(`services.${service.path}.0`, { defaultValue: service.name })}
+          </Link>
+        ))}
       </nav>
     </div>
     {SERVICES.map((service) => <Service key={service.path} service={service} />)}
   </>
-)
+  )
+}
 
 export default Services
