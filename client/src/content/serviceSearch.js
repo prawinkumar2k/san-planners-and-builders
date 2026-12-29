@@ -23,15 +23,20 @@ export const SEARCH = {
       ['Is panchayat approval the same as DTCP approval?', 'No. A local body resolution alone is not a DTCP layout approval.'],
     ],
   },
-  '/design': {
-    also: 'Our building designer work covers house plan design, 2D floor plan drawing, 30x40 and 20x30 house plan design, duplex house design, 3D house design, front and 3D elevation design, 3D walkthrough, interior and exterior design, Vastu house plans, commercial building elevation, electrical and plumbing layout drawing, sectional drawings and home renovation design.',
+  '/design-2d': {
+    also: 'Our building designer work covers house plan design, 2D (Vastu Plan) floor plan drawing, 30x40 and 20x30 house plan design, duplex house design, Vastu house plans, electrical and plumbing layout drawing, and sectional drawings.',
     faqs: [
       ['How much planning is needed before building a house?', 'Fix your rooms, budget and plot measurements first, then finalise the floor plan before approval and construction.'],
       ['Which drawings are needed to build a house?', 'Floor plans, elevations, sections, structural drawings, and electrical and plumbing layouts.'],
+      ['What rooms should a house plan include?', 'It depends on your family: usually a hall, kitchen, bedrooms and toilets, with space for pooja, storage, parking or a future floor if needed.'],
+    ],
+  },
+  '/design-3d': {
+    also: 'Our 3D design work covers 3D house design, front and 3D elevation design, 3D walkthrough, interior and exterior design, commercial building elevation, and home renovation design.',
+    faqs: [
       ['Do I need a floor plan before 3D design?', 'It helps, because the 3D model is built from the plan.'],
       ['Can a house elevation be changed later?', 'Yes, before it is built. Changes that affect the approved plan may need a revised approval.'],
       ['How do I choose an elevation design?', 'Consider your plot width, climate, upkeep and budget, then compare a few 3D views.'],
-      ['What rooms should a house plan include?', 'It depends on your family: usually a hall, kitchen, bedrooms and toilets, with space for pooja, storage, parking or a future floor if needed.'],
     ],
   },
   '/structural-design': {

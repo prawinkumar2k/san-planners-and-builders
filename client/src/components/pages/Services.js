@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { whatsappLink } from '../blocks/whatsapp'
 import DocumentChecklist from '../blocks/DocumentChecklist'
-import { SERVICES, DESIGN_PAGES, anchor } from '../../content/services'
+import { SERVICES, anchor } from '../../content/services'
 import { DETAILS } from '../../content/serviceDetails'
 import { TIPS } from '../../content/serviceTips'
 import { SEARCH } from '../../content/serviceSearch'
@@ -12,15 +12,17 @@ const Questions = ({ items }) => items.map(([question, answer]) => <details key=
 // Galleries that show the work behind a service
 const WORK = {
   '/blueprint-approvals': [['/projects#blueprint', 'building plan drawings']],
-  '/design': [['/projects#exterior', 'exterior designs'], ['/projects#interior', 'interior designs'], ['/projects#2d', '2D floor plans']],
+  '/design-2d': [['/projects#2d', '2D (Vastu Plan) floor plans']],
+  '/design-3d': [['/projects#exterior', 'exterior designs'], ['/projects#interior', 'interior designs']],
 }
 const RELATED = {
-  '/blueprint-approvals': ['/design', '/structural-design', '/documentation'],
+  '/blueprint-approvals': ['/design-2d', '/structural-design', '/documentation'],
   '/dtcp-layout': ['/fmb', '/documentation', '/blueprint-approvals'],
-  '/design': ['/blueprint-approvals', '/structural-design', '/estimation'],
-  '/structural-design': ['/design', '/construction', '/estimation'],
-  '/construction': ['/structural-design', '/estimation', '/design'],
-  '/estimation': ['/design', '/construction', '/blueprint-approvals'],
+  '/design-2d': ['/design-3d', '/blueprint-approvals', '/structural-design'],
+  '/design-3d': ['/design-2d', '/estimation', '/construction'],
+  '/structural-design': ['/design-2d', '/construction', '/estimation'],
+  '/construction': ['/structural-design', '/estimation', '/design-3d'],
+  '/estimation': ['/design-2d', '/construction', '/blueprint-approvals'],
   '/documentation': ['/fmb', '/dtcp-layout', '/blueprint-approvals'],
   '/fmb': ['/documentation', '/dtcp-layout', '/blueprint-approvals'],
 }
@@ -54,16 +56,6 @@ const Service = ({ service }) => {
         </ul>
 
         <p>{search.also}</p>
-
-        {service.path === '/design' && DESIGN_PAGES.map((page) => (
-          <div className='sv-design' id={page.path.slice(1)} key={page.path}>
-            <h3>{page.name}</h3>
-            <p>{page.intro} {DETAILS[page.path].about.join(' ')}</p>
-            <ul className='sp-cards'>
-              {page.subServices.map(([title, text]) => <li key={title}><h4>{title}</h4><p>{text}</p></li>)}
-            </ul>
-          </div>
-        ))}
 
         <div className='sv-two'>
           <div>

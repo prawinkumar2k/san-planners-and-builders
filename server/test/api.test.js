@@ -239,6 +239,6 @@ test('adds page data, one-slash addresses and pre-rendered content', async () =>
   const slash = await fetch(`${base}/about/?a=1`, { redirect: 'manual' });
   assert.equal(slash.status, 301);
   assert.equal(slash.headers.get('location'), '/about?a=1');
-  assert.match(await (await fetch(`${base}/about`)).text(), /<h1>Engineering Ideas Into Reality/);
+  assert.match(await (await fetch(`${base}/about`)).text(), /<h1>Turning Your Ideas Into Reality/);
   assert.equal((await fetch(`${base}/prerender.json`)).status, 404);
 });

@@ -21,8 +21,8 @@ const Home = () => {
           <div className='hero-text'>
             <p className='fs-5 fw-bold'><em>SAN Planners & Building Designs, Perundurai</em></p>
             <h1 className='sp-hero-title'>From land to <span>landmark.</span></h1>
-            <p className='sp-hero-sub'>Integrated planning, design and engineering solutions</p>
-            <p className='fs-5 my-4'>From building plan approvals and land development to architectural design, structural engineering and construction management, we bring your project together under one roof.</p>
+            <p className='sp-hero-sub'>Simple, Complete Planning, Design & Building Support</p>
+            <p className='fs-5 my-4'>From building plan approvals and land papers to 2D Vastu plans, 3D designs, structural safety and construction support — everything you need is right here under one roof.</p>
             <div className='d-flex flex-wrap gap-4 align-items-center'>
               <button className='landing-btn fs-4 px-4 py-2 rounded-pill fx-pulse' onClick={()=>navPage('/projects')}>Explore our projects</button>
               <button className='btn btn-outline-light rounded-pill fs-5 px-4' onClick={()=>navPage('/contact')}>Discuss your project</button>

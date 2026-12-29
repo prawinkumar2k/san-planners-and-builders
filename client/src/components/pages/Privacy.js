@@ -4,8 +4,8 @@ import { CONTACT } from '../../content/site'
 // NEEDS FINAL MANAGEMENT REVIEW before deployment (see docs/DEPLOYMENT.md).
 // Keep it true to the code: update it when the form, the server or an outside service changes.
 const PrivacyPolicy = () => (
-  <div className='sp-wrap'>
-    <p className='sp-lead'>This page explains what happens to the details you give SAN Planners & Building Designs through this website.</p>
+  <div className='sp-wrap sp-reading'>
+    <p className='sp-lead text-center mx-auto'>This page explains what happens to the details you give SAN Planners & Building Designs through this website.</p>
 
     <h2>What we collect</h2>
     <p>The enquiry form asks for your name, contact number, city or town and the service you need. Email address, village, plot size, planned start time and message are optional.</p>

@@ -10,7 +10,8 @@ const TYPES = { '/about': 'AboutPage', '/contact': 'ContactPage', '/projects': '
 const SERVICES = [
   ['blueprint-approvals', 'Building plan approval assistance'],
   ['dtcp-layout', 'DTCP layout planning and approval assistance'],
-  ['design', 'Architectural, 2D and 3D design'],
+  ['design-2d', '2D Design (Vastu Plan) and floor plans'],
+  ['design-3d', '3D exterior elevation and interior design'],
   ['structural-design', 'Structural design'],
   ['construction', 'Construction management and consulting'],
   ['estimation', 'Estimating, costing and valuation'],

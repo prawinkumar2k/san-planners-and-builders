@@ -17,7 +17,7 @@ import Analytics from './components/blocks/Analytics'
 import ScrollProgress from './components/fx/ScrollProgress'
 import Footer from './components/blocks/OldFooter'
 import { whatsappLink } from './components/blocks/whatsapp'
-import { SERVICES, DESIGN_PAGES, anchor } from './content/services'
+import { SERVICES, anchor } from './content/services'
 import { PROJECTS, WITHHELD_ROUTES } from './content/site'
 import SEO from './content/seo.json'
 import Home from './components/pages/Home'
@@ -90,7 +90,8 @@ function App() {
             <Route path='/' element={<Home />} />
             <Route path='/about' element={<About />} />
             <Route path='/services' element={<Services />} />
-            {[...SERVICES, ...DESIGN_PAGES].map(({ path }) => <Route key={path} path={path} element={<Navigate to={anchor(path)} replace />} />)}
+            {SERVICES.map(({ path }) => <Route key={path} path={path} element={<Navigate to={anchor(path)} replace />} />)}
+            <Route path='/design' element={<Navigate to='/services#design-2d' replace />} />
             <Route path='/projects' element={<Projects />} />
             {PROJECTS.map(([id, , path]) => <Route key={id} path={`/project-${id}`} element={<Navigate to={path} replace />} />)}
             {WITHHELD_ROUTES.map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}

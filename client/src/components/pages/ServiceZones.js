@@ -73,7 +73,7 @@ function ServiceZones() {
 
     const villages = [
         'Kambiliyampatti',
-        'Vijayapuri(Vijayamangalam)',
+        'Vijayapuri (Vijayamangalam)',
         'Mettupudur',
         'Moongil Palayam',
         'Sullipalayam',
@@ -94,10 +94,12 @@ function ServiceZones() {
 
   return (
     <div style={{minHeight: '70vh'}}>
-        <p className='sp-lead text-center sp-wrap'>SAN is based in Perundurai and serves Erode district and nearby areas. The places below are part of our coverage. Ask us if yours is not listed. See the <Link to='/services'>services we offer</Link>, such as <Link to='/services#blueprint-approvals'>building plan approval</Link> and <Link to='/services#dtcp-layout'>DTCP layouts</Link>.</p>
-        <nav className='sp-chips px-3' aria-label='Jump to a list'>
+      <div className='sp-wrap text-center'>
+        <p className='sp-lead text-center mx-auto'>SAN is based in Perundurai and serves Erode district and nearby areas. The places below are part of our coverage. Ask us if yours is not listed. See the <Link to='/services'>services we offer</Link>, such as <Link to='/services#blueprint-approvals'>building plan approval</Link> and <Link to='/services#dtcp-layout'>DTCP layouts</Link>.</p>
+        <nav className='sp-chips' aria-label='Jump to a list'>
           {ZONE_GROUPS.map(([title, id]) => <Link key={id} to={`/service-zones#${id}`}>{title}</Link>)}
         </nav>
+      </div>
         <div className='sp-wrap sp-zones'>
                 <div className='sp-zone'>
                     <h2 className='sp-zone-title' id='corporation'>Corporation</h2>

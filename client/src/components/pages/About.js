@@ -20,14 +20,10 @@ const Hero = () => {
   return (
     <header className='page-hero ab-hero' ref={ref}>
       <div className='page-hero-photo'><img src={mediaUrl('/media/web/exterior/Img2.jpg')} alt='' width='1280' height='720' /></div>
-      <svg className='ab-lines' viewBox='0 0 1200 500' preserveAspectRatio='xMidYMid slice' aria-hidden='true'>
-        <path pathLength='1' d='M60 440H340V240L200 150L60 240ZM110 440V330H180V440M230 300H300V360H230Z' />
-        <path pathLength='1' d='M860 440V120H1140V440ZM900 160H970V220H900ZM1030 160H1100V220H1030ZM900 270H970V330H900ZM1030 270H1100V330H1030ZM830 440H1170' />
-      </svg>
       <div className='page-hero-text'>
         <p>About SAN Planners & Building Designs</p>
-        <h1>Engineering Ideas Into Reality.</h1>
-        <em>We bring planning, architectural design, structural engineering and development support together to turn project requirements into practical, functional and well-planned spaces.</em>
+        <h1>Turning Your Ideas Into Reality.</h1>
+        <em>We bring planning, design, approvals and building support together to make your dream home or project simple and well planned.</em>
         <span className='ab-place'><i className='bi bi-geo-alt-fill' aria-hidden='true'></i> Perundurai, Erode, Tamil Nadu</span>
         <div className='ab-actions'>
           <Link className='btn btn-info rounded-pill px-4' to='/services'>See our services</Link>
@@ -79,9 +75,9 @@ const About = () => (
     </section>
 
     <section className='sp-wrap text-center'>
-      <Heading eyebrow='Quality and responsibility' title='Thoughtful design. Responsible engineering.' />
-      <p className='ab-narrow'>We start by understanding what your project needs, coordinate the relevant technical information and follow suitable design and documentation procedures.</p>
-      <p className='ab-narrow'>Function, technical considerations and applicable regulations are considered throughout planning and development.</p>
+      <Heading eyebrow='Quality and Care' title='Thoughtful Design. Safe Construction.' />
+      <p className='ab-narrow'>We start by listening to what you need, checking your plot and papers carefully, and drawing clear plans that follow local rules.</p>
+      <p className='ab-narrow'>Comfort, safety and budget are kept in mind at every single step.</p>
     </section>
   </>
 )

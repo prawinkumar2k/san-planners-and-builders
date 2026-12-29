@@ -5,8 +5,8 @@ import '../../css/footer.css'
 import { mediaUrl } from '../../api'
 
 const COLUMNS = [
-  ['Services', [['Blueprint Approvals', '/services#blueprint-approvals'], ['DTCP Layouts', '/services#dtcp-layout'], ['2D & 3D Design', '/services#design'], ['Structural Design', '/services#structural-design'], ['Construction', '/services#construction'], ['Estimation', '/services#estimation'], ['Documentation', '/services#documentation'], ['FMB', '/services#fmb']]],
-  ['Our Work', [['Exterior', '/projects#exterior'], ['Interior', '/projects#interior'], ['2D Design', '/projects#2d'], ['Blueprint', '/projects#blueprint']]],
+  ['Services', [['Blueprint Approvals', '/services#blueprint-approvals'], ['DTCP Layouts', '/services#dtcp-layout'], ['2D Design (Vastu Plan)', '/services#design-2d'], ['3D Design', '/services#design-3d'], ['Structural Design', '/services#structural-design'], ['Construction', '/services#construction'], ['Estimation', '/services#estimation'], ['Documentation', '/services#documentation'], ['FMB', '/services#fmb']]],
+  ['Our Work', [['Exterior', '/projects#exterior'], ['Interior', '/projects#interior'], ['2D (Vastu Plan)', '/projects#2d'], ['Blueprint', '/projects#blueprint']]],
   ['Company', [['Home', '/'], ['About Us', '/about'], ['Projects', '/projects'], ['Service Zones', '/service-zones'], ['Contact Us', '/contact']]],
 ]
 
@@ -73,8 +73,6 @@ const Footer = () => (
           <p><i className='bi bi-clock-fill'></i> Mon to Sat: 9:30 AM – 6:30 PM<br />Sunday: Closed</p>
         </div>
       </div>
-
-      <div className='ft-wordmark' aria-hidden='true'>SAN PLANNERS</div>
 
       <div className='ft-bottom'>
         <span>© <a href='https://santechnovation.com/' target='_blank' rel='noreferrer'>SAN Technovation</a>, All rights reserved {new Date().getFullYear()}</span>

@@ -1,0 +1,425 @@
+.j3b-wrap {
+  max-width: 1080px;
+  margin: 1.5rem auto 2.25rem;
+  padding: 0 1rem;
+}
+
+/* Active stage readout above the 3D scene */
+.j3b-hud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .2rem;
+  text-align: center;
+  margin-bottom: .35rem;
+}
+.j3b-hud-step {
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #f2a52b;
+}
+.j3b-hud-title {
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  color: #fff;
+  letter-spacing: -.01em;
+}
+
+.j3b-viewport {
+  position: relative;
+  height: 360px;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+  overflow: hidden;
+}
+
+/* Soft studio floor glow directly beneath the 3D plinth */
+.j3b-viewport::before {
+  content: '';
+  position: absolute;
+  width: 380px;
+  height: 195px;
+  bottom: 24px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(242, 165, 43, .22), rgba(56, 189, 248, .08) 50%, transparent 72%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.j3b-scene {
+  position: relative;
+  width: 250px;
+  height: 190px;
+  transform-style: preserve-3d;
+  transform: translateY(28px) rotateX(58deg) rotateZ(-36deg);
+  transition: transform .8s ease;
+}
+
+.j3b-scene.is-playing {
+  animation: j3b-orbit 12s ease-in-out infinite;
+}
+
+@keyframes j3b-orbit {
+  0%, 100% { transform: translateY(28px) rotateX(58deg) rotateZ(-40deg); }
+  50% { transform: translateY(22px) rotateX(54deg) rotateZ(-26deg); }
+}
+
+/* Watertight 3D Box primitive (+X right, +Y down, +Z up) */
+.j3b-box {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--d);
+  transform-style: preserve-3d;
+  transform: translateZ(var(--z));
+  transition: transform .75s cubic-bezier(.22, 1, .36, 1), opacity .5s ease;
+}
+
+.j3b-face { position: absolute; display: block; backface-visibility: visible; }
+.j3b-top { left: 0; top: 0; width: var(--w); height: var(--d); transform: translateZ(var(--h)); }
+.j3b-front { left: 0; top: var(--d); width: var(--w); height: var(--h); transform-origin: 0 0; transform: rotateX(90deg); }
+.j3b-back { left: 0; top: 0; width: var(--w); height: var(--h); transform-origin: 0 0; transform: rotateX(90deg); }
+.j3b-left { left: 0; top: 0; width: var(--h); height: var(--d); transform-origin: 0 0; transform: rotateY(-90deg); }
+.j3b-right { left: var(--w); top: 0; width: var(--h); height: var(--d); transform-origin: 0 0; transform: rotateY(-90deg); }
+
+/* Layer defaults */
+.j3b-layer {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform .75s cubic-bezier(.22, 1, .36, 1), opacity .5s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Base plinth */
+.j3b-plinth .j3b-top {
+  background:
+    linear-gradient(rgba(125, 211, 252, .12) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(125, 211, 252, .12) 1px, transparent 1px) 0 0 / 22px 22px,
+    #162a52;
+  border: 1px solid rgba(125, 211, 252, .35);
+}
+.j3b-plinth .j3b-front { background: #0c1833; border-bottom: 2px solid rgba(242, 165, 43, .65); }
+.j3b-plinth .j3b-left { background: #091329; border-bottom: 2px solid rgba(242, 165, 43, .45); }
+.j3b-plinth .j3b-back, .j3b-plinth .j3b-right { background: #060e20; }
+
+/* Step 1: Consultation beacon */
+.j3b-beacon-ring {
+  position: absolute;
+  left: 95px;
+  top: 65px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #f2a52b;
+  transform: translateZ(2px);
+  animation: j3b-pulse 2s ease-out infinite;
+}
+.j3b-beacon-dot {
+  position: absolute;
+  left: 117px;
+  top: 87px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f2a52b;
+  box-shadow: 0 0 18px 6px rgba(242, 165, 43, .65);
+  transform: translateZ(4px);
+}
+@keyframes j3b-pulse {
+  0% { transform: translateZ(2px) scale(.6); opacity: .95; }
+  100% { transform: translateZ(2px) scale(2.1); opacity: 0; }
+}
+
+/* Step 2: Survey pegs & laser scan lines */
+.j3b-peg .j3b-top { background: #fbbf24; }
+.j3b-peg .j3b-front { background: #f2a52b; }
+.j3b-peg .j3b-left { background: #b45309; }
+.j3b-peg .j3b-back, .j3b-peg .j3b-right { background: #92400e; }
+
+.j3b-scan-line {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+  box-shadow: 0 0 12px rgba(56, 189, 248, .8);
+  transform: translateZ(3px);
+}
+.j3b-scan-x { left: 18px; top: 94px; width: 214px; height: 2px; }
+.j3b-scan-y { left: 124px; top: 18px; width: 2px; height: 154px; background: linear-gradient(180deg, transparent, #38bdf8, transparent); }
+
+/* Step 3: Verified plot boundary frame */
+.j3b-boundary-frame {
+  position: absolute;
+  inset: 18px;
+  border: 2px solid #34d399;
+  box-shadow: 0 0 16px rgba(52, 211, 153, .55), inset 0 0 18px rgba(52, 211, 153, .14);
+  transform: translateZ(2px);
+}
+
+/* Step 4: 2D Vastu floor plan footprint */
+.j3b-plan { left: 42px; top: 34px; width: 166px; height: 116px; inset: auto; transform: translateZ(2px); }
+.j3b-plan-outline {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #7dd3fc;
+  box-shadow: 0 0 12px rgba(125, 211, 252, .45), inset 0 0 12px rgba(125, 211, 252, .18);
+}
+.j3b-plan-wall {
+  position: absolute;
+  background: #f2a52b;
+  box-shadow: 0 0 8px rgba(242, 165, 43, .6);
+}
+
+/* Lawn (Step 8) */
+.j3b-lawn {
+  position: absolute;
+  left: 10px;
+  top: 158px;
+  width: 230px;
+  height: 22px;
+  background: linear-gradient(90deg, #1b5e3c, #24784d);
+  transform: translateZ(1px);
+  opacity: 0;
+  transition: opacity .7s ease .2s;
+  border-radius: 2px;
+}
+
+/* Material shades */
+.j3b-col .j3b-top { background: #e8eef7; }
+.j3b-col .j3b-front { background: #9fb3cf; }
+.j3b-col .j3b-left { background: #6f86a8; }
+.j3b-col .j3b-back, .j3b-col .j3b-right { background: #4d6282; }
+
+.j3b-pad .j3b-top { background: #cbd5e1; }
+.j3b-pad .j3b-front { background: #64748b; }
+.j3b-pad .j3b-left { background: #475569; }
+.j3b-pad .j3b-back, .j3b-pad .j3b-right { background: #334155; }
+
+.j3b-wall-gf .j3b-top { background: #f8fafc; }
+.j3b-wall-gf .j3b-front { background: #edf2f7; }
+.j3b-wall-gf .j3b-left { background: #cbd5e1; }
+.j3b-wall-gf .j3b-back, .j3b-wall-gf .j3b-right { background: #94a3b8; }
+
+.j3b-wall-ff .j3b-top { background: #ffffff; }
+.j3b-wall-ff .j3b-front { background: #f1f5f9; }
+.j3b-wall-ff .j3b-left { background: #cbd5e1; }
+.j3b-wall-ff .j3b-back, .j3b-wall-ff .j3b-right { background: #94a3b8; }
+
+.j3b-slab .j3b-top { background: #e2e8f0; border: 1px solid rgba(16, 31, 60, .12); }
+.j3b-slab .j3b-front { background: #94a3b8; }
+.j3b-slab .j3b-left { background: #64748b; }
+.j3b-slab .j3b-back, .j3b-slab .j3b-right { background: #475569; }
+
+.j3b-roof-slab .j3b-front { border-bottom: 2px solid #f2a52b; }
+.j3b-parapet .j3b-top { background: #f8fafc; }
+.j3b-parapet .j3b-front { background: #cbd5e1; }
+.j3b-parapet .j3b-left { background: #94a3b8; }
+.j3b-parapet .j3b-back, .j3b-parapet .j3b-right { background: #64748b; }
+
+.j3b-amber-fin .j3b-top { background: #fbbf24; }
+.j3b-amber-fin .j3b-front { background: repeating-linear-gradient(90deg, #b45309 0 3px, #f2a52b 3px 7px); }
+.j3b-amber-fin .j3b-left { background: #92400e; }
+.j3b-amber-fin .j3b-back, .j3b-amber-fin .j3b-right { background: #78350f; }
+
+.j3b-trunk .j3b-front, .j3b-trunk .j3b-left, .j3b-trunk .j3b-top { background: #78350f; }
+.j3b-foliage .j3b-top { background: #34d399; }
+.j3b-foliage .j3b-front { background: #10b981; }
+.j3b-foliage .j3b-left { background: #059669; }
+.j3b-foliage .j3b-back, .j3b-foliage .j3b-right { background: #047857; }
+
+/* Openings */
+.j3b-opening {
+  position: absolute;
+  display: block;
+  transform-origin: 0 0;
+  transition: background .5s ease, box-shadow .5s ease;
+}
+.j3b-win-front { transform: translateZ(var(--oz)) rotateX(90deg); background: #1d3f7a; border: 2px solid #0f2144; }
+.j3b-win-left { transform: translateZ(var(--oz)) rotateY(-90deg); background: #163060; border: 2px solid #0b1630; }
+.j3b-door { background: #92400e; border-color: #451a03; }
+
+.j3b-glass-rail {
+  position: absolute;
+  left: 38px;
+  top: 158px;
+  width: 174px;
+  height: 16px;
+  transform-origin: 0 0;
+  transform: translateZ(62px) rotateX(90deg);
+  background: linear-gradient(180deg, rgba(186, 230, 253, .45), rgba(56, 189, 248, .22));
+  border-top: 2px solid rgba(255, 255, 255, .75);
+}
+
+.j3b-led-strip {
+  position: absolute;
+  left: 44px;
+  top: 142.5px;
+  width: 164px;
+  height: 3px;
+  transform-origin: 0 0;
+  transform: translateZ(105px) rotateX(90deg);
+  background: #f2a52b;
+  box-shadow: 0 0 14px 4px rgba(242, 165, 43, .65);
+}
+
+/* Step 7: Cost / engineering dimension bars */
+.j3b-dim-front,
+.j3b-dim-left {
+  position: absolute;
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, .75);
+}
+.j3b-dim-front { left: 36px; top: 166px; width: 178px; height: 2px; transform: translateZ(2px); }
+.j3b-dim-left { left: 26px; top: 28px; width: 2px; height: 128px; transform: translateZ(2px); }
+
+/* --- 8-STEP CHOREOGRAPHY --- */
+
+/* Step 0: Consultation — pulsing idea pin on the plot */
+.step-0 .j3b-beacon { opacity: 1; }
+
+/* Step 1: Site Visit & Feasibility — survey pegs + laser scan */
+.step-1 .j3b-survey { opacity: 1; }
+
+/* Step 2: Documentation Verification & Validation — green locked boundary + pegs */
+.step-2 .j3b-survey { opacity: .65; }
+.step-2 .j3b-boundary { opacity: 1; }
+
+/* Step 3: Planning & Approvals — 2D Vastu floor plan + verified boundary */
+.step-3 .j3b-boundary { opacity: .55; }
+.step-3 .j3b-plan { opacity: 1; }
+
+/* Step 4: Interior & Exterior Design — translucent concept shell rising on the plan */
+.step-4 .j3b-plan { opacity: .45; }
+.step-4 .j3b-ground { opacity: .82; transform: translateZ(0); }
+.step-4 .j3b-first { opacity: .82; transform: translateZ(0); transition-delay: .15s; }
+.step-4 .j3b-wall-gf .j3b-front,
+.step-4 .j3b-wall-gf .j3b-left,
+.step-4 .j3b-wall-ff .j3b-front,
+.step-4 .j3b-wall-ff .j3b-left {
+  box-shadow: inset 0 0 0 1px rgba(125, 211, 252, .55);
+}
+
+/* Step 5: Structural Design — foundation pad, 6 RCC columns & mid-floor slab locked solid */
+.step-5 .j3b-foundation { opacity: 1; transform: translateZ(0); }
+.step-5 .j3b-columns { opacity: 1; transform: translateZ(0); }
+.step-5 .j3b-midslab { opacity: 1; transform: translateZ(0); transition-delay: .18s; }
+.step-5 .j3b-ground { opacity: .28; transform: translateZ(0); }
+
+/* Step 6: Engineering & Cost Estimation — complete structure + roof + dimension bars */
+.step-6 .j3b-foundation,
+.step-6 .j3b-columns,
+.step-6 .j3b-ground,
+.step-6 .j3b-midslab,
+.step-6 .j3b-first { opacity: 1; transform: translateZ(0); }
+.step-6 .j3b-roof { opacity: 1; transform: translateZ(0); transition-delay: .12s; }
+.step-6 .j3b-dims { opacity: 1; }
+
+/* Step 7: Execution & Handover — finished villa glowing warm amber + lawn & tree */
+.step-7 .j3b-foundation,
+.step-7 .j3b-columns,
+.step-7 .j3b-ground,
+.step-7 .j3b-midslab,
+.step-7 .j3b-first,
+.step-7 .j3b-roof { opacity: 1; transform: translateZ(0); }
+.step-7 .j3b-lawn { opacity: 1; }
+.step-7 .j3b-tree { opacity: 1; transform: translateZ(0); transition-delay: .2s; }
+.step-7 .j3b-win-front:not(.j3b-door),
+.step-7 .j3b-win-left {
+  background: linear-gradient(135deg, #fde68a, #f2a52b);
+  box-shadow: 0 0 14px rgba(242, 165, 43, .68);
+}
+
+/* Compact 1..8 stepper strip */
+.j3b-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .65rem;
+  margin-top: .5rem;
+}
+.j3b-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .45rem;
+}
+.j3b-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(255, 255, 255, .07);
+  color: #cfe0ff;
+  font-weight: 800;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: transform .2s, background .2s, border-color .2s, color .2s;
+}
+.j3b-dot:hover { transform: translateY(-2px); border-color: #f2a52b; color: #fff; }
+.j3b-dot.is-done {
+  background: rgba(242, 165, 43, .22);
+  border-color: rgba(242, 165, 43, .6);
+  color: #f2a52b;
+}
+.j3b-dot.is-active {
+  background: #f2a52b;
+  border-color: #f2a52b;
+  color: #101f3c;
+  box-shadow: 0 6px 16px rgba(242, 165, 43, .35);
+}
+
+.j3b-play {
+  width: 40px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid rgba(242, 165, 43, .6);
+  background: rgba(242, 165, 43, .16);
+  color: #f2a52b;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+.j3b-play:hover { background: #f2a52b; color: #101f3c; transform: translateY(-2px); }
+
+/* 8-card grid synchronized with the 3D scene */
+.journey-steps-8 {
+  max-width: 1140px;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 16px;
+  box-sizing: border-box;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.journey-step-card {
+  cursor: pointer;
+  position: relative;
+  transition: transform .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.journey-step-card.is-done {
+  border-color: rgba(242, 165, 43, .35);
+}
+.journey-step-card.is-active {
+  background: rgba(242, 165, 43, .14);
+  border-color: #f2a52b;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, .32);
+}
+.journey-step-card:focus-visible {
+  outline: 2px solid #f2a52b;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1024px) {
+  .journey-steps-8 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .j3b-viewport { height: 290px; }
+  .j3b-scene { transform: translateY(20px) scale(.78) rotateX(58deg) rotateZ(-36deg); }
+  .j3b-scene.is-playing { animation: none; }
+  .journey-steps-8 { grid-template-columns: minmax(0, 1fr); }
+}

@@ -12,7 +12,7 @@ const CATEGORIES = new Map([
   ['dtcp', { folder: 'DTCP', label: 'DTCP' }],
   ['interior', { folder: 'interior', label: 'Interior Design' }],
   ['exterior', { folder: 'exterior', label: 'Exterior Design' }],
-  ['2d', { folder: '2d', label: '2D Design' }],
+  ['2d', { folder: '2d', label: '2D Design (Vastu Plan)' }],
   ['fmb', { folder: 'FMB', label: 'FMB' }],
 ]);
 

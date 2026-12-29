@@ -3,9 +3,6 @@
 .ab-hero em { max-width: 62ch; margin: .75rem auto; font-style: normal; font-size: clamp(1.02rem, 1.6vw, 1.2rem); animation-delay: .75s; }
 .ab-place { display: block; color: #bae6fd; font-weight: 600; margin-bottom: 1.25rem; animation: fx-rise .8s .95s backwards; }
 .ab-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; animation: fx-rise .8s 1.1s backwards; }
-.ab-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; fill: none; stroke: #7dd3fc; stroke-width: 2; opacity: .35; pointer-events: none; }
-.ab-lines path { stroke-dasharray: 1; animation: ab-draw 2.6s .4s ease backwards; }
-@keyframes ab-draw { from { stroke-dashoffset: 1; } }
 
 .ab-anchor { scroll-margin-top: 90px; }
 .ab-grid-bg { background-image: linear-gradient(rgba(28, 77, 152, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(28, 77, 152, .05) 1px, transparent 1px); background-size: 32px 32px; }

@@ -120,7 +120,7 @@ const Contact = () => {
           <Field id='village' label='Village' maxLength='100' {...shared} />
           <Field id='option' label='Service' required {...shared}>
             <option value='' disabled>Choose a category</option>
-            {CATEGORIES.map((name) => <option key={name} value={name}>{name}</option>)}
+            {SERVICES.map((service) => <option key={service.enquiry} value={service.enquiry}>{service.name}</option>)}
           </Field>
           <Field id='plotSize' label='Plot size' maxLength='50' placeholder='e.g. 30 x 40 ft or 3 cents' {...shared} />
           <Field id='timeline' label='When do you plan to start?' {...shared}>
