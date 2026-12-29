@@ -1,5 +1,7 @@
 // Full Tamil content for Privacy Policy, Service Zones, UI labels & contact metadata.
 export const UI_TA = {
+  place: 'பெருந்துறை, ஈரோடு, தமிழ்நாடு',
+  unreachable: 'எங்கள் சர்வரைத் தொடர்பு கொள்ள முடியவில்லை',
   address: 'எண்.14/1, 2வது தளம், VSM காம்ப்ளக்ஸ், காஞ்சிக்கோவில் ரோடு, அண்ணா சிலை அருகில், பெருந்துறை, ஈரோடு – 638 052',
   hours: 'திங்கள் முதல் சனி வரை, காலை 9:30 – மாலை 6:30. ஞாயிறு விடுமுறை.',
   phoneLabels: ['SAN பிளானர்ஸ் & பில்டிங் டிசைன்ஸ், அழைப்பு & WhatsApp', 'உரிமையாளர்', 'வெங்கடேஷ், மேலாளர்'],
@@ -14,7 +16,7 @@ export const UI_TA = {
   resetView: 'மீட்டமை',
   playAnim: 'இயக்கு',
   pauseAnim: 'நிறுத்து',
-  checklistCount: (done, total) => `உங்களிடம் உள்ளவற்றை டிக் செய்யுங்கள்: ${total}-இல் ${done} தயார்.`,
+  checklistCount: 'உங்களிடம் உள்ளவற்றை டிக் செய்யுங்கள்: {total}-இல் {done} தயார்.',
   checklistSend: 'என் பட்டியலை அனுப்பு',
   converterTitle: 'மனை அளவு மாற்றி (Plot Size Converter)',
   converterSize: 'அளவு',
@@ -71,6 +73,7 @@ export const PRIVACY_TA = {
   emailLabel: 'மின்னஞ்சல்',
   phoneLabel: 'தொலைபேசி',
   addressLabel: 'முகவரி',
+  businessName: 'SAN பிளானர்ஸ் & பில்டிங் டிசைன்ஸ்',
 }
 
 export const ZONES_TA = {

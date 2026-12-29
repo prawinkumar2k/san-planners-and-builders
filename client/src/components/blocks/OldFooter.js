@@ -5,25 +5,15 @@ import { whatsappLink } from './whatsapp'
 import '../../css/footer.css'
 import { mediaUrl } from '../../api'
 import { UI_TA } from '../../locales/taMisc'
-
-const SOCIALS = [
-  ['bi-whatsapp', 'WhatsApp', whatsappLink()],
-  ['bi-instagram', 'Instagram', 'https://www.instagram.com/san_planners?igsh=NmoxYnI0Y2VhOHQ0'],
-  ['bi-facebook', 'Facebook', 'https://www.facebook.com/people/Sanplanners-Buildingdesigner/pfbid02vtP4jk9R4V3w5BUnSNZ5JxqfN5J7npzJNcZuJrmUVkFywsxn9QDe2yXKHkRKkpRGl/?ref=xav_ig_profile_web'],
-  ['bi-telephone', 'Call', 'tel:+917305469679'],
-  ['bi-envelope', 'Email', 'mailto:info@sanplanners.com'],
-]
-
-const MAP = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('SAN Planners & Building Designs, VSM Complex, Kanjikovil Road, Perundurai 638052')
-
-const HOUSES = [1, 2, 3, 5, 7, 8]
+import { CONTACT } from '../../content/site'
+import { PHOTOS } from '../../content/images'
 
 // The list is repeated so the strip loops without a gap
 const Houses = () => (
   <div className='ft-strip' aria-hidden='true'>
     <div>
-      {[0, 1].map((copy) => HOUSES.map((n) => (
-        <img key={copy + '-' + n} src={mediaUrl(`/media/thumbs/exterior/Img${n}.jpg`)} alt='' loading='lazy' width='640' height='360' />
+      {[0, 1].map((copy) => PHOTOS.footer.map((photo, n) => (
+        <img key={copy + '-' + n} src={mediaUrl(photo)} alt='' loading='lazy' width='640' height='360' />
       )))}
     </div>
   </div>
@@ -32,6 +22,16 @@ const Houses = () => (
 const Footer = () => {
   const { t, i18n } = useTranslation()
   const isTa = i18n.language === 'ta'
+
+  const [main, ...others] = CONTACT.phones
+  const socials = [
+    ['bi-whatsapp', 'WhatsApp', whatsappLink()],
+    ['bi-instagram', 'Instagram', CONTACT.instagram],
+    ['bi-facebook', 'Facebook', CONTACT.facebook],
+    ['bi-telephone', 'Call', `tel:${main[1]}`],
+    ['bi-envelope', 'Email', `mailto:${CONTACT.email}`],
+  ]
+  const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.mapSearch)}`
 
   const columns = [
     [t('footer.colServices'), [
@@ -66,7 +66,7 @@ const Footer = () => {
         <div className='ft-cta' data-fx=''>
           <p>{t('footer.eyebrow')}</p>
           <h2>{t('footer.ctaTitle')}</h2>
-          <p className='ft-lead'>{t('footer.ctaLead')}<a href='tel:+917305469679'>+91 73054 69679</a>.</p>
+          <p className='ft-lead'>{t('footer.ctaLead')}<a href={`tel:${main[1]}`}>{main[0]}</a>.</p>
           <div className='d-flex flex-wrap gap-3 justify-content-center'>
             <a className='btn btn-success rounded-pill fs-5 px-4 fx-pulse' href={whatsappLink()} target='_blank' rel='noreferrer'><i className='bi bi-whatsapp'></i> {t('footer.whatsapp')}</a>
             <Link className='btn btn-outline-light rounded-pill fs-5 px-4' to='/contact'>{t('footer.request')}</Link>
@@ -81,7 +81,7 @@ const Footer = () => {
             <h3 className='ft-brand'>SAN Planners & Building Designs</h3>
             <p>{t('footer.brandDesc')}</p>
             <div className='ft-social'>
-              {SOCIALS.map(([icon, name, url]) => (
+              {socials.map(([icon, name, url]) => (
                 <a key={name} href={url} target='_blank' rel='noreferrer' aria-label={name}><i className={`bi ${icon}`}></i></a>
               ))}
             </div>
@@ -94,9 +94,9 @@ const Footer = () => {
           ))}
           <div data-fx=''>
             <h3>{t('footer.visit')}</h3>
-            <p><i className='bi bi-geo-alt-fill'></i> {isTa ? UI_TA.address : 'No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.'}</p>
-            <p><a href={MAP} target='_blank' rel='noreferrer'>{t('footer.directions')} <i className='bi bi-arrow-up-right'></i></a></p>
-            <p><i className='bi bi-telephone-fill'></i> <a href='tel:+917305469679'>+91 73054 69679</a><br /><a href='tel:+918072540319'>80725 40319</a> | <a href='tel:+916382269679'>63822 69679</a></p>
+            <p><i className='bi bi-geo-alt-fill'></i> {isTa ? UI_TA.address : `${CONTACT.address}.`}</p>
+            <p><a href={map} target='_blank' rel='noreferrer'>{t('footer.directions')} <i className='bi bi-arrow-up-right'></i></a></p>
+            <p><i className='bi bi-telephone-fill'></i> <a href={`tel:${main[1]}`}>{main[0]}</a><br />{others.map(([text, tel], i) => <React.Fragment key={tel}>{i > 0 && ' | '}<a href={`tel:${tel}`}>{text}</a></React.Fragment>)}</p>
             <p><i className='bi bi-clock-fill'></i> {t('footer.hours1')}<br />{t('footer.hours2')}</p>
           </div>
         </div>

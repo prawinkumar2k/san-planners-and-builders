@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import { mediaUrl } from '../../api'
+import { PHOTOS } from '../../content/images'
 
 const HeroBackdrop = () => {
   const ref = useRef(null)
@@ -23,7 +24,7 @@ const HeroBackdrop = () => {
 
   return (
     <div className='backdrop' ref={ref} aria-hidden='true'>
-      <img className='bd-photo' src={mediaUrl('/media/web/exterior/Img4.jpg')} alt='' />
+      <img className='bd-photo' src={mediaUrl(PHOTOS.homeTop)} alt='' />
       <div className='bd-glow bd-glow-a' />
       <div className='bd-glow bd-glow-b' />
       <div className='i3d-hero-grid' />

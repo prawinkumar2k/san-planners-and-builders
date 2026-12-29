@@ -3,18 +3,16 @@ import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { mediaUrl } from '../../api'
 import '../../css/cinema.css'
+import { PHOTOS } from '../../content/images'
 import logo from '../../assets/optimized/logo.png'
-
-const EXT = (n) => `/media/web/exterior/Img${n}.jpg`
-const INT = (n) => `/media/web/interior/Img${n}.jpg`
 
 // path: [titleKey, lineKey, background photo]. The home page has its own top section.
 const PAGES = {
-  '/services': ['pages.servicesTitle', 'pages.servicesSub', EXT(4)],
-  '/projects': ['pages.projectsTitle', 'pages.projectsSub', EXT(5)],
-  '/contact': ['pages.contactTitle', 'pages.contactSub', INT(3)],
-  '/service-zones': ['pages.zonesTitle', 'pages.zonesSub', EXT(6)],
-  '/privacy-policy': ['pages.privacyTitle', 'pages.privacySub', EXT(4)],
+  '/services': ['pages.servicesTitle', 'pages.servicesSub', PHOTOS.services],
+  '/projects': ['pages.projectsTitle', 'pages.projectsSub', PHOTOS.projects],
+  '/contact': ['pages.contactTitle', 'pages.contactSub', PHOTOS.contact],
+  '/service-zones': ['pages.zonesTitle', 'pages.zonesSub', PHOTOS.serviceZones],
+  '/privacy-policy': ['pages.privacyTitle', 'pages.privacySub', PHOTOS.privacy],
 }
 
 // Opening title on the first load, then a short wipe between pages

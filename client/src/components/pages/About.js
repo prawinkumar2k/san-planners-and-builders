@@ -1,19 +1,21 @@
 import React, { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import OverviewImg from '../../assets/optimized/about.jpg'
 import { Heading } from '../blocks/HomeSections'
 import { Founder, Companies } from '../blocks/Group'
 import { mediaUrl } from '../../api'
 import { STORY, MILESTONES, PURPOSE, VALUES } from '../../content/about'
 import { ABOUT_TA } from '../../locales/taAbout'
+import { UI_TA } from '../../locales/taMisc'
+import { UI_EN } from '../../locales/uiEn'
+import { PHOTOS } from '../../content/images'
 import '../../css/about.css'
 
 const Icon = ({ name }) => <i className={`bi ${name} sp-card-icon`} aria-hidden='true'></i>
 
 const Hero = () => {
   const ref = useRef(null)
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   useEffect(() => {
     const parallax = () => ref.current?.style.setProperty('--scroll', `${window.scrollY}px`)
     window.addEventListener('scroll', parallax, { passive: true })
@@ -22,12 +24,12 @@ const Hero = () => {
 
   return (
     <header className='page-hero ab-hero' ref={ref}>
-      <div className='page-hero-photo'><img src={mediaUrl('/media/web/exterior/Img2.jpg')} alt='' width='1280' height='720' /></div>
+      <div className='page-hero-photo'><img src={mediaUrl(PHOTOS.aboutTop)} alt='' width='1280' height='720' /></div>
       <div className='page-hero-text'>
         <p>{t('about.eyebrow')}</p>
         <h1>{t('about.title')}</h1>
         <em>{t('about.subtitle')}</em>
-        <span className='ab-place'><i className='bi bi-geo-alt-fill' aria-hidden='true'></i> Perundurai, Erode, Tamil Nadu</span>
+        <span className='ab-place'><i className='bi bi-geo-alt-fill' aria-hidden='true'></i> {(i18n.language === 'ta' ? UI_TA : UI_EN).place}</span>
         <div className='ab-actions'>
           <Link className='btn btn-info rounded-pill px-4' to='/services'>{t('about.cta')}</Link>
         </div>
@@ -50,7 +52,7 @@ const About = () => {
 
     <section className='sp-wrap ab-grid-bg'>
       <div className='sp-intro'>
-        <img src={OverviewImg} alt='SAN Planners & Building Designs 3D exterior design of a multi-storey building' width='900' height='600' />
+        <img src={PHOTOS.aboutIntro} alt='SAN Planners & Building Designs 3D exterior design of a multi-storey building' width='900' height='600' />
         <div>
           <p className='sp-eyebrow'>{t('about.overviewEyebrow')}</p>
           <h2>{t('about.overviewTitle')}</h2>

@@ -2,10 +2,12 @@ import React, { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import useApi from '../../hooks/useApi'
 import { UI_TA } from '../../locales/taMisc'
+import { UI_EN } from '../../locales/uiEn'
 
 const Testimonials = () => {
   const { i18n } = useTranslation()
   const isTa = i18n.language === 'ta'
+  const ui = isTa ? UI_TA : UI_EN
   const { data } = useApi('/api/testimonials')
   const slider = useRef(null)
   if (!data?.length) return null
@@ -16,7 +18,7 @@ const Testimonials = () => {
 
   return (
     <section className='mt-5 pb-4'>
-      <h2 className='fs-1 text-center text-primary my-3 fw-bolder'>{isTa ? UI_TA.testimonialsHeading : 'What our clients say'}</h2>
+      <h2 className='fs-1 text-center text-primary my-3 fw-bolder'>{ui.testimonialsHeading}</h2>
       <div className='slider-container'>
         <div className='sliders' ref={slider} onTouchStart={play('paused')} onTouchCancel={play('running')} onTouchEnd={play('running')} onMouseOver={play('paused')} onMouseOut={play('running')}>
           {slides.map((review, i) => (

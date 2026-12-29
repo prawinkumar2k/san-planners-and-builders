@@ -1,4 +1,6 @@
-export const whatsappText = (text) => `https://wa.me/917305469679?text=${encodeURIComponent(text)}`
+import { CONTACT } from '../../content/site'
+
+export const whatsappText = (text) => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`
 
 export const whatsappLink = (service) => {
   const about = service ? ` for ${service}` : ''

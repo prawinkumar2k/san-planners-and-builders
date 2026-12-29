@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { UI_TA } from '../../locales/taMisc'
+import { UI_EN } from '../../locales/uiEn'
 import '../../css/build3d.css'
 
 const DEFAULT_ROT = { x: 58, z: -36 }
@@ -32,6 +33,7 @@ const Box = ({ x, y, z = 0, w, d, h, className = '', style = {}, children }) => 
 const Build3D = ({ step, steps, playing, onSelect, onTogglePlay }) => {
   const { t, i18n } = useTranslation()
   const isTa = i18n.language === 'ta'
+  const ui = isTa ? UI_TA : UI_EN
   const current = steps[step] || steps[0]
   const dragRef = useRef(null)
   const [rot, setRot] = useState(DEFAULT_ROT)
@@ -191,7 +193,7 @@ const Build3D = ({ step, steps, playing, onSelect, onTogglePlay }) => {
         </div>
 
         <span className='j3b-drag-hint' aria-hidden='true'>
-          <i className='bi bi-arrows-move'></i> {isTa ? UI_TA.dragHint : 'Drag to rotate 3D'}
+          <i className='bi bi-arrows-move'></i> {ui.dragHint}
         </span>
 
         {/* Subtle glowing drafting particles floating upward */}
@@ -236,7 +238,7 @@ const Build3D = ({ step, steps, playing, onSelect, onTogglePlay }) => {
             title='Reset 3D camera angle'
             aria-label='Reset 3D camera angle'
           >
-            <i className='bi bi-arrow-counterclockwise'></i> {isTa ? UI_TA.resetView : 'Reset'}
+            <i className='bi bi-arrow-counterclockwise'></i> {ui.resetView}
           </button>
         )}
       </div>

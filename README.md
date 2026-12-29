@@ -47,7 +47,19 @@ Run these from the project root.
 | GET | `/api/health` | Server status |
 | GET | `/api/testimonials` | Testimonials that are verified and have consent |
 | GET | `/api/projects/:category` | Photos for `blueprint`, `dtcp`, `interior`, `exterior`, `2d` or `fmb` |
+| GET | `/api/content` | Text changed in the admin panel |
+| various | `/api/admin/*` | Admin panel (password needed) |
 | POST | `/api/enquiries` | Sends a contact form enquiry (5 per 15 minutes per IP, 60 per hour in total) |
+
+## Admin panel
+
+Open `/admin` to change text (English and Tamil), phone numbers, pictures, project photos, videos and client reviews.
+
+**Switch it on:** in `server/.env` add `ADMIN_PASSWORD=` followed by your own password of at least 10 characters, then restart the server. Use `https` on the live site.
+
+- Changes are kept in `server/data/` on the server, apart from the code. Removed photos move to `server/data/trash/`. **Back up `server/data/` and `server/media/`.**
+- Visitors see text changes on their next page load. Run `npm run build` to put them in the pre-rendered copy too.
+- Not editable there: the logo, page layout and colours, and the business details for Google in `client/public/index.html`.
 
 ## Editing content
 

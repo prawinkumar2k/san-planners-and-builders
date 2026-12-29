@@ -1,6 +1,6 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-import photo from '../../assets/optimized/group/founder.jpg'
+import { PHOTOS } from '../../content/images'
 import { FOUNDER, HIGHLIGHTS, CAREER, COMPANIES } from '../../content/group'
 import { GROUP_TA } from '../../locales/taAbout'
 import { Heading } from './HomeSections'
@@ -19,7 +19,7 @@ export const Founder = () => {
       <div className='sp-wrap'>
         <Heading eyebrow={t('about.founderEyebrow')} title={t('about.founderTitle')} />
         <div className='gp-profile'>
-          <img className='gp-photo' src={photo} alt={`${founder.name}, ${founder.title}`} width='640' height='853' loading='lazy' />
+          <img className='gp-photo' src={PHOTOS.founder} alt={`${founder.name}, ${founder.title}`} width='640' height='853' loading='lazy' />
           <div>
             <h3 className='gp-name'>{founder.name}</h3>
             <p className='gp-title'>{t('about.founderRole')}</p>

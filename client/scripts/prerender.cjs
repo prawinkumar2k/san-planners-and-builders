@@ -27,6 +27,10 @@ for (const ext of ['.jpg', '.jpeg', '.png', '.svg', '.webp']) {
   }
 }
 
+// Changes made in the admin panel on this machine go into the pre-rendered copy too
+const saved = path.join(root, '..', 'server', 'data', 'content.json')
+if (fs.existsSync(saved)) require(path.join(src, 'content/registry.js')).applyToSite(JSON.parse(fs.readFileSync(saved, 'utf8')))
+
 const React = require('react')
 const { renderToStaticMarkup } = require('react-dom/server')
 const { StaticRouter } = require('react-router-dom/server')

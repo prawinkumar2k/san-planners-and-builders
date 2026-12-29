@@ -19,7 +19,16 @@ const SERVICES = [
   ['fmb', 'Land surveying, FMB drafting and subdivision'],
 ];
 
+// The admin panel is a page of the app too, but never one for search engines
+const PRIVATE = ['/admin'];
 export const isKnownPage = (path) => Object.hasOwn(PAGES, path);
+
+// Titles and descriptions changed in the admin panel
+const titles = (path, edits) => {
+  const meta = [...PAGES[path]];
+  for (const [[section, route, i], value] of edits) if (section === 'seo' && route === path && (i === 0 || i === 1)) meta[i] = value;
+  return meta;
+};
 const escape = (text) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const pageName = (path) => (path === '/' ? 'Home' : PAGES[path][0].split(' | ')[0]);
 const script = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
@@ -40,10 +49,11 @@ function structuredData(path, base, title, description) {
 }
 
 // body: the page's pre-rendered HTML, if the build made one
-export function renderPage(template, pathname, site = DEFAULT_SITE, { body, verification } = {}) {
+export function renderPage(template, pathname, site = DEFAULT_SITE, { body, verification, edits = [] } = {}) {
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   const known = isKnownPage(clean);
-  const [title, description] = known ? PAGES[clean] : ['Page not found | SAN Planners & Building Designs', ''];
+  const hidden = PRIVATE.includes(clean);
+  const [title, description] = known ? titles(clean, edits) : [hidden ? 'Admin | SAN Planners & Building Designs' : 'Page not found | SAN Planners & Building Designs', ''];
   const base = site.replace(/\/$/, '');
   const url = escape(base + (known ? clean : '/'));
   const meta = (html, attribute, value) =>
@@ -75,5 +85,5 @@ export function renderPage(template, pathname, site = DEFAULT_SITE, { body, veri
     html = html.replace('</head>', '<script>document.documentElement.classList.add("js")</script><style>.js .boot-content{display:none}</style><noscript><style>.boot-splash{display:none!important}</style></noscript></head>');
   }
 
-  return { status: known ? 200 : GONE.includes(clean) ? 410 : 404, html };
+  return { status: known || hidden ? 200 : GONE.includes(clean) ? 410 : 404, html };
 }

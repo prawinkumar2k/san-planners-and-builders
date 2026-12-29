@@ -4,12 +4,14 @@ import { useTranslation } from 'react-i18next'
 import useApi from '../../hooks/useApi'
 import { mediaUrl } from '../../api'
 import { UI_TA } from '../../locales/taMisc'
+import { UI_EN } from '../../locales/uiEn'
 
 // A video-style reel made from the project photos
 const Showreel = () => {
   const navigate = useNavigate()
   const { i18n } = useTranslation()
   const isTa = i18n.language === 'ta'
+  const ui = isTa ? UI_TA : UI_EN
   const exterior = useApi('/api/projects/exterior').data
   const interior = useApi('/api/projects/interior').data
   const [index, setIndex] = useState(0)
@@ -36,8 +38,8 @@ const Showreel = () => {
   const current = slides[index]
   const near = (i) => [0, 1, count - 1].includes((i - index + count) % count)
   const label = current.kind === 'ext'
-    ? (isTa ? UI_TA.showreelExterior : 'Exterior design')
-    : (isTa ? UI_TA.showreelInterior : 'Interior design')
+    ? ui.showreelExterior
+    : ui.showreelInterior
 
   return (
     <div className={`reel ${playing ? '' : 'reel-paused'}`}>
@@ -54,7 +56,7 @@ const Showreel = () => {
           <i className={`bi ${playing ? 'bi-pause-fill' : 'bi-play-fill'}`}></i>
         </button>
         <strong key={index + label}>{label}</strong>
-        <button type='button' className='reel-view' onClick={() => navigate(current.path)}>{isTa ? UI_TA.viewAll : 'View all'} <i className='bi bi-arrow-right'></i></button>
+        <button type='button' className='reel-view' onClick={() => navigate(current.path)}>{ui.viewAll} <i className='bi bi-arrow-right'></i></button>
       </div>
     </div>
   )

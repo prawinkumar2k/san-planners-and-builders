@@ -14,6 +14,9 @@ The site needs a host that runs a Node server. Publishing only `client/build` le
 | `PORT` | Given by the host, or 5080 |
 | `SITE_URL` | `https://www.sanplanners.com` |
 | `TRUST_PROXY` | `1` behind one reverse proxy |
+| `ADMIN_PASSWORD` | Your own password, 10 characters or more. Switches on `/admin` |
+
+The admin panel writes to `server/data/` and `server/media/`. The host must keep these files after a restart or a new deploy, and they need backups.
 
 ## Steps
 1. `npm ci`

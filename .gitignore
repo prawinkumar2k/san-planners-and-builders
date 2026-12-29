@@ -24,3 +24,6 @@ yarn-error.log*
 
 # client documents: kept on this computer only, never published
 private-originals/
+
+# changes made in the admin panel: these belong to the server they were made on
+server/data/

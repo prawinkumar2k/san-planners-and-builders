@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { SERVICES } from '../../content/services'
+import { FIGURES } from '../../content/site'
 import CountUp from '../fx/CountUp'
 
 const SECTORS = [
@@ -24,7 +25,7 @@ export const Highlights = () => {
   const items = [
     [SERVICES.length, '', t('home.hlServices')],
     [SECTORS.length, '', t('home.hlSectors')],
-    [500, '+', t('home.hlProjects')],
+    [FIGURES.projects, '+', t('home.hlProjects')],
   ]
 
   return (

@@ -8,6 +8,7 @@ import { SERVICES } from '../../content/services'
 import { whatsappLink } from '../blocks/whatsapp'
 import PlotConverter from '../blocks/PlotConverter'
 import { UI_TA } from '../../locales/taMisc'
+import { UI_EN } from '../../locales/uiEn'
 
 // Same names as the service pages. Keep in step with OPTIONS in server/src/routes/enquiries.js
 const CATEGORIES = SERVICES.map((service) => service.enquiry)
@@ -17,13 +18,13 @@ const MAP = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d303.454960700
 const EMPTY = { name: '', contact: '', email: '', city: '', village: '', option: '', plotSize: '', timeline: '', message: '', website: '' }
 
 function validate(form, isTa) {
-  const e = isTa ? UI_TA.contactErrors : null
+  const e = (isTa ? UI_TA : UI_EN).contactErrors
   const errors = {}
-  if (!form.name.trim()) errors.name = e ? e.name : 'Enter your name.'
-  if (!/^\+?[\d\s()-]{10,20}$/.test(form.contact.trim()) || form.contact.replace(/\D/g, '').length < 10) errors.contact = e ? e.contact : 'Enter a phone number with at least 10 digits.'
-  if (form.email.trim() && !/^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]+$/.test(form.email.trim())) errors.email = e ? e.email : 'Check the email address.'
-  if (!form.city.trim()) errors.city = e ? e.city : 'Enter your city or town.'
-  if (!form.option) errors.option = e ? e.option : 'Choose a category.'
+  if (!form.name.trim()) errors.name = e.name
+  if (!/^\+?[\d\s()-]{10,20}$/.test(form.contact.trim()) || form.contact.replace(/\D/g, '').length < 10) errors.contact = e.contact
+  if (form.email.trim() && !/^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]+$/.test(form.email.trim())) errors.email = e.email
+  if (!form.city.trim()) errors.city = e.city
+  if (!form.option) errors.option = e.option
   return errors
 }
 
@@ -62,6 +63,7 @@ const OfficeMap = () => {
 const Contact = () => {
   const { t, i18n } = useTranslation()
   const isTa = i18n.language === 'ta'
+  const ui = isTa ? UI_TA : UI_EN
   const [searchParams] = useSearchParams()
   const preset = CATEGORIES.includes(searchParams.get('service')) ? searchParams.get('service') : ''
   const [form, setForm] = useState({ ...EMPTY, option: preset })
@@ -92,7 +94,7 @@ const Contact = () => {
       setStatus({ state: 'sent' })
     } catch (error) {
       // A network failure has a technical message that means nothing to a visitor
-      setStatus({ state: 'failed', message: error.name === 'Error' ? error.message : 'We could not reach our server' })
+      setStatus({ state: 'failed', message: error.name === 'Error' ? error.message : ui.unreachable })
     }
   }
 
@@ -105,7 +107,7 @@ const Contact = () => {
         <section className='sp-contact-info'>
           <h2>{t('contact.getInTouch')}</h2>
           <ul>
-            <li><i className='bi bi-telephone-fill' aria-hidden='true'></i><span>{CONTACT.phones.map(([text, tel, label], i) => <a key={tel} href={`tel:${tel}`}>{text} <small>({isTa ? UI_TA.phoneLabels[i] : label})</small></a>)}</span></li>
+            <li><i className='bi bi-telephone-fill' aria-hidden='true'></i><span>{CONTACT.phones.map(([text, tel, label], i) => <a key={tel} href={`tel:${tel}`}>{text} <small>({(isTa && UI_TA.phoneLabels[i]) || label})</small></a>)}</span></li>
             <li><i className='bi bi-whatsapp' aria-hidden='true'></i><a href={whatsappLink()} target='_blank' rel='noreferrer'>{t('contact.whatsapp')}</a></li>
             <li><i className='bi bi-envelope-fill' aria-hidden='true'></i><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
             <li><i className='bi bi-geo-alt-fill' aria-hidden='true'></i><span>{isTa ? UI_TA.address : CONTACT.address}</span></li>
@@ -152,7 +154,7 @@ const Contact = () => {
           </button>
           <div aria-live='polite' className='mt-3'>
             {status.state === 'sent' && <div className='alert alert-success'>{t('contact.sent')}</div>}
-            {status.state === 'failed' && <div className='alert alert-danger'>{status.message}{isTa ? UI_TA.contactFailSuffix : '. Your details are still in the form. Please call or '}<a href={whatsappLink()} target='_blank' rel='noreferrer'>{t('contact.whatsapp')}</a>.</div>}
+            {status.state === 'failed' && <div className='alert alert-danger'>{status.message}{ui.contactFailSuffix}<a href={whatsappLink()} target='_blank' rel='noreferrer'>{t('contact.whatsapp')}</a>.</div>}
           </div>
         </form>
       </div>

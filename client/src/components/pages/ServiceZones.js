@@ -3,107 +3,21 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ZONE_GROUPS } from '../../content/site'
 import { ZONES_TA } from '../../locales/taMisc'
+import { ZONES } from '../../content/zones'
 
 function ServiceZones() {
     const { t, i18n } = useTranslation()
     const isTa = i18n.language === 'ta'
 
-    const municipalities = [
-        'Gobichettipalayam',
-        'Bhavani',
-        'Sathyamangalam'
-    ]
-
-    const DTCPDistrictOffice = [
-        'Erode',
-        'Tiruppur',
-        'Coimbatore',
-        'Salem',
-        'Namakkal'
-    ]
-
-    const Thaluks = [
-        'Perundurai',
-        'Gobichettipalayam',
-        'Bhavani',
-        'Sathyamangalam',
-        'Anthiyur',
-        'Erode',
-        'Uthukuli'
-    ]
-
-    const subRegistrar = [
-        'Perundurai',
-        'Chennimalai',
-        'Thingalur',
-        'Uthukuli',
-        'Erode - Joint I',
-        'Sathyamangalam',
-        'Kavindapadi',
-        'Anthiyur',
-        'Thookanaickenpalayam',
-        'Gobi - Joint I',
-        'Gobi - Joint II',
-        'Kunnathur',
-        'Kangeyam',
-        'Avinashi'
-    ]
-
-    const Unions = [
-        'Perundurai',
-        'Uthukuli',
-        'Chennimalai',
-        'Gobichettipalayam',
-        'Bhavani',
-        'Sangagiri',
-    ]
-
-    const townPanchayats = [
-        'Perundurai',
-        'Karumandi Chellipalayam',
-        'Chennimalai',
-        'Appakudal',
-        'Kanjikoil',
-        'Pethampalayam',
-        'Salangapalayam',
-        'Kolappalur',
-        'Lakkampatti',
-        'Athani',
-        'Anthiyur',
-        'Nasiyanur',
-        'Chithode',
-        'Ariyappampalayam'
-    ]
-
-    const villages = [
-        'Kambiliyampatti',
-        'Vijayapuri (Vijayamangalam)',
-        'Mettupudur',
-        'Moongil Palayam',
-        'Sullipalayam',
-        'Seenapuram',
-        'Pattakaranpalayam',
-        'Pappampalayam',
-        'Thiruvachi',
-        'Ponmudi',
-        'Nadupatti',
-        'Vellaraveli',
-        'Ingur',
-        'Mukasipidariyur',
-        'Siruvalur',
-        'Kavindapadi'
-    ]
-
-
-
-    const corpList = isTa ? ZONES_TA.corporation : ['Erode']
-    const muniList = isTa ? ZONES_TA.municipalities : municipalities
-    const dtcpList = isTa ? ZONES_TA.dtcp : DTCPDistrictOffice
-    const talukList = isTa ? ZONES_TA.taluks : Thaluks
-    const unionList = isTa ? ZONES_TA.unions : Unions
-    const sroList = isTa ? ZONES_TA.sro : subRegistrar
-    const tpList = isTa ? ZONES_TA.townPanchayats : townPanchayats
-    const villageList = isTa ? ZONES_TA.villages : villages
+    const zones = isTa ? ZONES_TA : ZONES
+    const corpList = zones.corporation
+    const muniList = zones.municipalities
+    const dtcpList = zones.dtcp
+    const talukList = zones.taluks
+    const unionList = zones.unions
+    const sroList = zones.sro
+    const tpList = zones.townPanchayats
+    const villageList = zones.villages
 
   return (
     <div style={{minHeight: '70vh'}}>

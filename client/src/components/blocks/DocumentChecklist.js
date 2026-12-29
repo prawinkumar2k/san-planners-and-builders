@@ -2,11 +2,13 @@ import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { whatsappText } from './whatsapp'
 import { UI_TA } from '../../locales/taMisc'
+import { UI_EN } from '../../locales/uiEn'
 
 // The papers for one service, to tick off and send. Ticks stay on this device only.
 const DocumentChecklist = ({ service, documents }) => {
   const { i18n } = useTranslation()
   const isTa = i18n.language === 'ta'
+  const ui = isTa ? UI_TA : UI_EN
   const [have, setHave] = useState([])
   const toggle = (doc) => setHave((list) => (list.includes(doc) ? list.filter((d) => d !== doc) : [...list, doc]))
   const missing = documents.filter((doc) => !have.includes(doc))
@@ -25,10 +27,10 @@ const DocumentChecklist = ({ service, documents }) => {
         ))}
       </ul>
       <p className='small mb-2' aria-live='polite'>
-        {isTa ? UI_TA.checklistCount(done, documents.length) : `Tick what you have: ${done} of ${documents.length} ready.`}
+        {ui.checklistCount.replace('{done}', done).replace('{total}', documents.length)}
       </p>
       <a className='btn btn-sm btn-success rounded-pill' href={whatsappText(message)} target='_blank' rel='noreferrer'>
-        <i className='bi bi-whatsapp' aria-hidden='true'></i> {isTa ? UI_TA.checklistSend : 'Send my list'}
+        <i className='bi bi-whatsapp' aria-hidden='true'></i> {ui.checklistSend}
       </a>
     </>
   )
