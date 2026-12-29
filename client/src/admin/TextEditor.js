@@ -4,24 +4,28 @@ import { ORIGINAL, SECTIONS } from '../content/registry'
 import { get, resize, send, src } from './api'
 import { PAGES } from './pages'
 
-const IMAGE = /^(\/static\/media\/|data:image\/|\/media\/)/
+export const IMAGE = /^(\/static\/media\/|data:image\/|\/media\/)/
 // Internal values that would break the site if typed over
 const TECHNICAL = /^(bi-|#|\/(?!media\/|static\/))/
 
 const words = (key) => (typeof key === 'number' || /^\d+$/.test(key) ? `Text ${Number(key) + 1}` : String(key).replace(/^\//, '').replace(/[-_]/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase())
-const label = (path) => path.map(words).join(' › ')
+// The three boxes of one phone number
+const PHONE = ['number shown on the site', 'number dialled when tapped (digits with +91)', 'whose number']
+export const label = (path) => (path[0] === 'phones' && path.length === 3
+  ? `phone ${path[1] + 1}: ${PHONE[path[2]]}`
+  : path.map(words).join(' › '))
 
-const hidden = (section, key, value) =>
+export const hidden = (section, key, value) =>
   section.hide?.includes(key) || typeof value === 'boolean' || (typeof value === 'string' && TECHNICAL.test(value))
 
-const at = (root, path) => path.reduce((value, key) => value?.[key], root)
-const withValue = (root, [key, ...rest], value) => {
+export const at = (root, path) => path.reduce((value, key) => value?.[key], root)
+export const withValue = (root, [key, ...rest], value) => {
   const next = Array.isArray(root) ? [...root] : { ...root }
   next[key] = rest.length ? withValue(root[key], rest, value) : value
   return next
 }
 
-const Field = ({ path, value, original, onChange, title }) => {
+export const Field = ({ path, value, original, onChange, title }) => {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const id = `f-${path.join('-')}`
@@ -111,7 +115,7 @@ const TextEditor = ({ onDirty }) => {
     if (hidden(section, key, value)) return null
     const original = at(ORIGINAL, path)
     if (typeof value !== 'object' || value === null) {
-      return <Field key={path.join('.')} path={path} title={words(key)} value={value} original={original} onChange={change} />
+      return <Field key={path.join('.')} path={path} title={path[1] === 'phones' && path.length === 4 ? PHONE[key] : words(key)} value={value} original={original} onChange={change} />
     }
     const isList = Array.isArray(value)
     // A list sits inside an object. An array inside an array is one row with fixed columns.

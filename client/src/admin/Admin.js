@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { get, send } from './api'
 import { Photos, Videos } from './Media'
 import Reviews from './Reviews'
@@ -47,7 +48,12 @@ const Admin = () => {
   const [tab, setTab] = useState('text')
   const [dirty, setDirty] = useState(false)
 
-  const load = useCallback(() => get('/api/admin/session').then(setSession).catch((err) => setError(err.message)), [])
+  const load = useCallback(() => get('/api/admin/session').then((now) => {
+    // Switches on editing on the website itself
+    if (now.signedIn) localStorage.setItem('san_edit', '1')
+    else localStorage.removeItem('san_edit')
+    setSession(now)
+  }).catch((err) => setError(err.message)), [])
   useEffect(() => { document.title = 'Admin | SAN Planners & Building Designs'; load() }, [load])
 
   useEffect(() => {
@@ -75,6 +81,10 @@ const Admin = () => {
       {session?.signedIn && <p className='text-end'><button type='button' className='btn btn-outline-secondary btn-sm' onClick={signOut}>Sign out</button></p>}
       {!session ? <p role='status'>{error ? `The server did not answer: ${error}` : 'Loading…'}</p> : !session.signedIn ? <Login session={session} onIn={load} /> : (
         <>
+          <div className='alert alert-primary text-center'>
+            <p className='mb-2'>Change text and pictures on the website itself: open it and tap what you want to change.</p>
+            <Link className='btn btn-primary rounded-pill px-4' to='/'>Edit on the website</Link>
+          </div>
           <nav className='ad-tabs'>
             {TABS.map(([id, name]) => <button key={id} type='button' className={`btn btn-sm ${tab === id ? 'btn-primary' : 'btn-outline-primary'}`} aria-current={tab === id || undefined} onClick={() => open(id)}>{name}</button>)}
           </nav>

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Offcanvas from 'bootstrap/js/dist/offcanvas'
 import './css/App.css'
@@ -33,6 +33,7 @@ const Contact = lazy(() => import('./components/pages/Contact'))
 const Privacy = lazy(() => import('./components/pages/Privacy'))
 const NotFound = lazy(() => import('./components/pages/NotFound'))
 const Admin = lazy(() => import('./admin/Admin'))
+const PageEditor = lazy(() => import('./admin/PageEditor'))
 
 const closeDrawer = () => {
   const drawer = document.getElementById('offcanvasExample')
@@ -55,6 +56,10 @@ function App() {
   const main = useRef(null)
   const first = useRef(true)
   useAutoReveal()
+  // Set when an admin signs in on this device. Visitors never load the editor.
+  const [, setClosed] = useState(false)
+  const editing = localStorage.getItem('san_edit') === '1'
+  const stopEditing = useCallback(() => { localStorage.removeItem('san_edit'); setClosed(true) }, [])
   useTilt()
   usePageMeta(pathname)
 
@@ -110,6 +115,7 @@ function App() {
       </main>
 
       <Footer />
+      {editing && pathname !== '/admin' && <Suspense fallback={null}><PageEditor onExit={stopEditing} /></Suspense>}
       <Analytics />
 
       <div className='offcanvas offcanvas-start' tabIndex='-1' id='offcanvasExample' aria-label='Menu'>

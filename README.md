@@ -55,6 +55,8 @@ Run these from the project root.
 
 Open `/admin` to change text (English and Tamil), phone numbers, pictures, project photos, videos and client reviews.
 
+After signing in, **Edit on the website** shows the normal pages: tap any text or picture to change it. Use `/admin` for photos, videos, reviews, list items and anything not visible on a page.
+
 **Switch it on:** in `server/.env` add `ADMIN_PASSWORD=` followed by your own password of at least 10 characters, then restart the server. Use `https` on the live site.
 
 - Changes are kept in `server/data/` on the server, apart from the code. Removed photos move to `server/data/trash/`. **Back up `server/data/` and `server/media/`.**
