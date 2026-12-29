@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { mediaUrl } from '../../api'
 import '../../css/cinema.css'
 import logo from '../../assets/optimized/logo.png'
@@ -7,13 +8,13 @@ import logo from '../../assets/optimized/logo.png'
 const EXT = (n) => `/media/web/exterior/Img${n}.jpg`
 const INT = (n) => `/media/web/interior/Img${n}.jpg`
 
-// path: [title, line under the title, background photo]. The home page has its own top section.
+// path: [titleKey, lineKey, background photo]. The home page has its own top section.
 const PAGES = {
-  '/services': ['Our Services', 'Nine services, one team', EXT(4)],
-  '/projects': ['Our Projects', 'Work we are proud of', EXT(5)],
-  '/contact': ['Contact Us', 'Tell us what you want to build', INT(3)],
-  '/service-zones': ['Service Zones', 'Where we work', EXT(6)],
-  '/privacy-policy': ['Privacy Policy', 'How we handle your details', EXT(4)],
+  '/services': ['pages.servicesTitle', 'pages.servicesSub', EXT(4)],
+  '/projects': ['pages.projectsTitle', 'pages.projectsSub', EXT(5)],
+  '/contact': ['pages.contactTitle', 'pages.contactSub', INT(3)],
+  '/service-zones': ['pages.zonesTitle', 'pages.zonesSub', EXT(6)],
+  '/privacy-policy': ['pages.privacyTitle', 'pages.privacySub', EXT(4)],
 }
 
 // Opening title on the first load, then a short wipe between pages
@@ -32,6 +33,7 @@ export const Curtain = () => {
 
 export const PageHero = () => {
   const { pathname } = useLocation()
+  const { t } = useTranslation()
   const ref = useRef(null)
   const page = PAGES[pathname]
 
@@ -45,7 +47,9 @@ export const PageHero = () => {
   }, [page])
 
   if (!page) return null
-  const [title, line, image] = page
+  const [titleKey, lineKey, image] = page
+  const title = t(titleKey)
+  const line = t(lineKey)
 
   return (
     <header className='page-hero' ref={ref} key={pathname}>
