@@ -71,12 +71,8 @@ const Admin = () => {
   }
 
   return (
-    <main className='ad'>
-      <header>
-        <h1>Website admin</h1>
-        <a href='/' target='_blank' rel='noreferrer'>Open the website</a>
-        {session?.signedIn && <button type='button' className='btn btn-outline-secondary btn-sm' onClick={signOut}>Sign out</button>}
-      </header>
+    <div className='sp-wrap ad'>
+      {session?.signedIn && <p className='text-end'><button type='button' className='btn btn-outline-secondary btn-sm' onClick={signOut}>Sign out</button></p>}
       {!session ? <p role='status'>{error ? `The server did not answer: ${error}` : 'Loading…'}</p> : !session.signedIn ? <Login session={session} onIn={load} /> : (
         <>
           <nav className='ad-tabs'>
@@ -88,7 +84,7 @@ const Admin = () => {
           {tab === 'reviews' && <Reviews onDirty={setDirty} />}
         </>
       )}
-    </main>
+    </div>
   )
 }
 

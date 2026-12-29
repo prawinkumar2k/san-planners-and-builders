@@ -1,16 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { copy, findEdits, applyEdits } from '../content/edits'
-import { SECTIONS, sectionData } from '../content/registry'
+import { ORIGINAL, SECTIONS } from '../content/registry'
 import { get, resize, send, src } from './api'
+import { PAGES } from './pages'
 
 const IMAGE = /^(\/static\/media\/|data:image\/|\/media\/)/
 // Internal values that would break the site if typed over
 const TECHNICAL = /^(bi-|#|\/(?!media\/|static\/))/
 
-// The website's own text, before any change
-const ORIGINAL = copy(sectionData)
-
-const words = (key) => (typeof key === 'number' ? `${key + 1}` : String(key).replace(/^\//, '').replace(/[-_]/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase())
+const words = (key) => (typeof key === 'number' || /^\d+$/.test(key) ? `Text ${Number(key) + 1}` : String(key).replace(/^\//, '').replace(/[-_]/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase())
 const label = (path) => path.map(words).join(' › ')
 
 const hidden = (section, key, value) =>
@@ -68,7 +66,8 @@ const Field = ({ path, value, original, onChange, title }) => {
 const TextEditor = ({ onDirty }) => {
   const [draft, setDraft] = useState(null)
   const [saved, setSaved] = useState('[]')
-  const [current, setCurrent] = useState(SECTIONS[0].id)
+  const [current, setCurrent] = useState(PAGES[0].id)
+  const [tamil, setTamil] = useState(false)
   const [query, setQuery] = useState('')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
@@ -108,9 +107,7 @@ const TextEditor = ({ onDirty }) => {
     setBusy(false)
   }
 
-  const section = SECTIONS.find(({ id }) => id === current)
-
-  const render = (value, path, key) => {
+  const render = (section, value, path, key) => {
     if (hidden(section, key, value)) return null
     const original = at(ORIGINAL, path)
     if (typeof value !== 'object' || value === null) {
@@ -120,7 +117,7 @@ const TextEditor = ({ onDirty }) => {
     // A list sits inside an object. An array inside an array is one row with fixed columns.
     const growable = isList && !section.fixed && !path.some((part) => section.fixedKeys?.includes(part)) &&
       !(section.id === 'services' && path.length === 2) && !Array.isArray(at(draft, path.slice(0, -1)))
-    const entries = Object.entries(value).map(([k, v]) => render(v, [...path, isList ? Number(k) : k], isList ? Number(k) : k))
+    const entries = Object.entries(value).map(([k, v]) => render(section, v, [...path, isList ? Number(k) : k], isList ? Number(k) : k))
     const name = isList ? words(key) : (value.name || words(key))
     return (
       <details key={path.join('.')} className='ad-group' open={path.length > 2 && isList}>
@@ -135,6 +132,18 @@ const TextEditor = ({ onDirty }) => {
       </details>
     )
   }
+
+  // The chosen page, part by part
+  const pageParts = () => PAGES.find(({ id }) => id === current).parts(tamil).map(([id, keys]) => {
+    const section = SECTIONS.find((s) => s.id === id)
+    const isList = Array.isArray(draft[id])
+    return (
+      <section key={`${id}-${keys}`} className='ad-part'>
+        <h3>{id === 'en' || id === 'ta' ? 'Headings and short text' : section.title}</h3>
+        {(keys || Object.keys(draft[id])).map((k) => render(section, draft[id][k], [id, isList ? Number(k) : k], isList ? Number(k) : k))}
+      </section>
+    )
+  })
 
   // Search looks in every section at once
   const matches = () => {
@@ -157,19 +166,15 @@ const TextEditor = ({ onDirty }) => {
       <input id='ad-search' type='search' className='form-control mb-3' value={query} onChange={(e) => setQuery(e.target.value)} />
       {!query.trim() && (
         <>
-          <label htmlFor='ad-section'>Or choose a part of the website</label>
-          <select id='ad-section' className='form-select mb-3' value={current} onChange={(e) => setCurrent(e.target.value)}>
-            {['English', 'Tamil'].map((language) => (
-              <optgroup key={language} label={language}>
-                {SECTIONS.filter((s) => Boolean(s.tamil) === (language === 'Tamil')).map((s) => <option key={s.id} value={s.id}>{s.title}{s.tamil ? ' (Tamil)' : ''}</option>)}
-              </optgroup>
-            ))}
-          </select>
+          <nav className='ad-tabs' aria-label='Website pages'>
+            {PAGES.map(({ id, title }) => <button key={id} type='button' className={`btn btn-sm rounded-pill ${current === id ? 'btn-primary' : 'btn-outline-primary'}`} aria-current={current === id || undefined} onClick={() => setCurrent(id)}>{title}</button>)}
+          </nav>
+          <div className='ad-tabs' role='group' aria-label='Language to edit'>
+            {[[false, 'English text'], [true, 'Tamil text']].map(([value, title]) => <button key={title} type='button' className={`btn btn-sm ${tamil === value ? 'btn-dark' : 'btn-outline-dark'}`} aria-pressed={tamil === value} onClick={() => setTamil(value)}>{title}</button>)}
+          </div>
         </>
       )}
-      <div>
-        {query.trim() ? matches() : Object.entries(draft[current]).map(([k, v]) => render(v, [current, Array.isArray(draft[current]) ? Number(k) : k], k))}
-      </div>
+      <div>{query.trim() ? matches() : pageParts()}</div>
       <div className='ad-save'>
         <span role='status'>{message || (dirty ? 'You have changes that are not saved.' : `${edits.length} change(s) from the original text are live.`)}</span>
         <button type='button' className='btn btn-primary' onClick={save} disabled={!dirty || busy}>{busy ? 'Saving…' : 'Save changes'}</button>

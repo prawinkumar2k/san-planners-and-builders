@@ -10,6 +10,8 @@
     "brandLabel": "SAN Planners & Building Designs home"
   },
   "pages": {
+    "adminTitle": "Admin",
+    "adminSub": "Change your website here",
     "servicesTitle": "Our Services",
     "servicesSub": "Nine services, one team",
     "projectsTitle": "Our Projects",

@@ -8,6 +8,7 @@ import logo from '../../assets/optimized/logo.png'
 
 // path: [titleKey, lineKey, background photo]. The home page has its own top section.
 const PAGES = {
+  '/admin': ['pages.adminTitle', 'pages.adminSub', PHOTOS.services],
   '/services': ['pages.servicesTitle', 'pages.servicesSub', PHOTOS.services],
   '/projects': ['pages.projectsTitle', 'pages.projectsSub', PHOTOS.projects],
   '/contact': ['pages.contactTitle', 'pages.contactSub', PHOTOS.contact],

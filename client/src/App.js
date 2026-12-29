@@ -32,6 +32,7 @@ const ServiceZones = lazy(() => import('./components/pages/ServiceZones'))
 const Contact = lazy(() => import('./components/pages/Contact'))
 const Privacy = lazy(() => import('./components/pages/Privacy'))
 const NotFound = lazy(() => import('./components/pages/NotFound'))
+const Admin = lazy(() => import('./admin/Admin'))
 
 const closeDrawer = () => {
   const drawer = document.getElementById('offcanvasExample')
@@ -41,7 +42,7 @@ const closeDrawer = () => {
 // Keep the tab title and description right while moving between pages
 function usePageMeta(pathname) {
   useEffect(() => {
-    const [title, description] = SEO[pathname] || ['Page not found | SAN Planners & Building Designs', '']
+    const [title, description] = SEO[pathname] || [pathname === '/admin' ? 'Admin | SAN Planners & Building Designs' : 'Page not found | SAN Planners & Building Designs', '']
     document.title = title
     document.querySelector('meta[name="description"]')?.setAttribute('content', description)
     const canonical = document.querySelector('link[rel="canonical"]')
@@ -102,6 +103,7 @@ function App() {
             <Route path='/contact' element={<Contact />} />
             <Route path='/privacy-policy' element={<Privacy />} />
             <Route path='/terms-condition' element={<Navigate to='/privacy-policy' replace />} />
+            <Route path='/admin' element={<Admin />} />
             <Route path='*' element={<NotFound />} />
           </Routes>
         </Suspense>
@@ -120,9 +122,11 @@ function App() {
         </div>
       </div>
 
-      <a className='bg-light rounded-circle whatsapp-container' href={whatsappLink()} target='_blank' rel='noreferrer' aria-label='Chat with us on WhatsApp'>
-        <i className='bi bi-whatsapp fs-1 text-success' aria-hidden='true'></i>
-      </a>
+      {pathname !== '/admin' && (
+        <a className='bg-light rounded-circle whatsapp-container' href={whatsappLink()} target='_blank' rel='noreferrer' aria-label='Chat with us on WhatsApp'>
+          <i className='bi bi-whatsapp fs-1 text-success' aria-hidden='true'></i>
+        </a>
+      )}
     </div>
   )
 }

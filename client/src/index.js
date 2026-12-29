@@ -33,17 +33,11 @@ async function savedEdits() {
 }
 
 async function start() {
-    const admin = window.location.pathname.replace(/\/+$/, '') === '/admin';
     // The changes go in first, so every part of the site is built with them
-    const edits = admin ? [] : await savedEdits();
+    const edits = await savedEdits();
     if (edits.length) (await import('./content/registry')).applyToSite(edits);
 
     const root = ReactDOM.createRoot(document.getElementById('root'));
-    if (admin) {
-        const { default: Admin } = await import('./admin/Admin');
-        root.render(<Admin />);
-        return;
-    }
     await import('./i18n');
     const { default: App } = await import('./App');
     root.render(

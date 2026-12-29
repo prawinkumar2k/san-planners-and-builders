@@ -8,7 +8,7 @@ import { SEARCH_TA } from '../locales/taSearch'
 import { SERVICES_TA } from '../locales/taServices'
 import { UI_EN } from '../locales/uiEn'
 import { MILESTONES, PURPOSE, STORY, VALUES } from './about'
-import { applyEdits } from './edits'
+import { applyEdits, copy } from './edits'
 import { CAREER, COMPANIES, FOUNDER, HIGHLIGHTS } from './group'
 import { PHOTOS } from './images'
 import { PRIVACY_EN } from './privacy'
@@ -47,4 +47,6 @@ export const SECTIONS = [
 ]
 
 export const sectionData = Object.fromEntries(SECTIONS.map(({ id, data }) => [id, data]))
+// The website's own text, kept from before any change, so the admin panel can show and undo changes
+export const ORIGINAL = copy(sectionData)
 export const applyToSite = (edits) => applyEdits(sectionData, edits)
