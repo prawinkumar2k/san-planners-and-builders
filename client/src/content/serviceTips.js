@@ -7,8 +7,11 @@ export const TIPS = {
   '/dtcp-layout': {
     tips: ['A layout approval and a building plan approval are separate. An approved plot still needs its own building permission.', 'Ask for the layout approval number before buying a plot, and match it with official records.', 'Regularisation of unapproved layouts is applied for online. Its conditions and closing dates can change, so check them before you plan around them.'],
   },
-  '/design': {
-    tips: ['List the rooms you need now and those you may need in a few years.', 'Think about sunlight, wind direction and where rainwater will go before fixing the layout.', 'Collect a few pictures of styles you like. They explain your taste faster than words.'],
+  '/design-2d': {
+    tips: ['List the rooms you need now and those you may need in a few years.', 'Think about sunlight, wind direction and where rainwater will go before fixing the layout.', 'Share your Vastu preferences at the start so the floor plan is planned around them.'],
+  },
+  '/design-3d': {
+    tips: ['Finalise the floor plan before starting 3D views so modelling matches exact room sizes.', 'Collect a few pictures of styles and colours you like. They explain your taste faster than words.', 'Check how the exterior fits your plot width, climate and upkeep budget.'],
   },
   '/structural-design': {
     tips: ['Tell us if you may add floors later, so the foundation can be planned for them.', 'Do not remove or cut columns and beams without asking an engineer.', 'Keep the structural drawings after construction. They are needed for any future change.'],

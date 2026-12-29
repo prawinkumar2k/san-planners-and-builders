@@ -8,7 +8,7 @@ export const CONTACT = {
 const ALL_PROJECTS = [
   ['exterior', 'Exterior Design', '/projects#exterior', 'house_siding', 'Elevations and exterior views.'],
   ['interior', 'Interior Design', '/projects#interior', 'room_preferences', 'Interiors planned around the way you live.'],
-  ['2d', '2D Design', '/projects#2d', '2d', 'Floor plans and 2D drawings.'],
+  ['2d', '2D (Vastu Plan)', '/projects#2d', '2d', 'Floor plans, Vastu plans and 2D drawings.'],
   ['blueprint', 'Blueprint', '/projects#blueprint', 'text_compare', 'Plans and drawings prepared for building work.'],
   ['dtcp', 'DTCP', '/projects#dtcp', 'space_dashboard', 'Layout drawings and DTCP work.'],
   ['fmb', 'FMB (Sub Division)', '/projects#fmb', 'article', 'Land measurement sketches.'],

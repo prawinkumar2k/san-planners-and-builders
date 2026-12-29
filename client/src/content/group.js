@@ -25,26 +25,26 @@ export const CAREER = [
   ['SIVA Wind Turbine India', 'Lead Engineer', '2008 – 2010', siva],
   ['Automotive Robotics India', 'Assistant Manager', '2010 – 2015'],
   ['Onward Technologies', 'Project Manager, Strategic Accounts', '2015 – 2017', onward],
-  ['SAN Engineering Solutions', 'Founder and Director', '2017 – present', engineering],
-  ['SAN Planners & Building Designs', 'Director', '2024 – present', planners],
-  ['SAN Technovation Pvt Ltd', 'Director', '2025 – present', technovation],
+  ['SAN Engineering Solutions', 'Founder and Director', '2017 – Present', engineering],
+  ['SAN Planners & Building Designs', 'Director', '2024 – Present', planners],
+  ['SAN Technovation Pvt Ltd', 'Director', '2025 – Present', technovation],
 ]
 
 export const COMPANIES = [
   {
     name: 'SAN Planners & Building Designs', since: 2024, logo: siteLogo, featured: true,
-    text: 'The civil engineering company of the group. It takes building and city infrastructure work from the first plan to approval.',
-    badge: '100+ projects completed',
-    services: ['Building plan approvals', '3D building design', 'Structural analysis', 'Single Window Portal approvals'],
+    text: 'The building planning and design company of our group. We help you from your first house plan to final approval and construction.',
+    badge: '500+ projects completed',
+    services: ['Building plan approvals', '3D building design', 'Structural design', 'Online Single Window approvals'],
   },
   {
     name: 'SAN Engineering Solutions', since: 2017, logo: engineering,
-    text: 'The first company of the group. It helps product makers design and improve parts, and finds skilled engineers for their teams.',
-    services: ['CAD design and 3D modelling', 'CAE analysis and design checking', 'Engineering staffing', 'Offshore Development Centres'],
+    text: 'The first company of our group. It helps product companies design parts and hires skilled engineers for their teams.',
+    services: ['CAD design and 3D modelling', 'Product testing and checking', 'Engineering hiring support', 'Dedicated engineering teams'],
   },
   {
     name: 'SAN Technovation Pvt Ltd', since: 2022, logo: technovation,
-    text: 'The technology company of the group. It takes on electronics and software work and builds its own software products.',
-    services: ['Embedded systems, PCB and VLSI design', 'Full stack software and data science', 'SAN HRMS and SAN LMS', 'CareerConnect AI job portal'],
+    text: 'The technology company of our group. It builds electronics, websites, apps, and smart software products.',
+    services: ['Electronics, PCB and chip design', 'Websites, apps and data tools', 'SAN HRMS and SAN LMS', 'CareerConnect AI job portal'],
   },
 ]

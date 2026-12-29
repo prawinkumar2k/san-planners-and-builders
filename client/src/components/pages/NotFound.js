@@ -7,11 +7,11 @@ const NotFound = () => {
   const navigatePage = useNavigate()
 
   return (
-    <div className='text-center'>
-        <img className='my-5 col-10 col-md-8 col-lg-6 col-xl-4' src={Svg} alt='Not Found' />
-        <h1>Page not found</h1>
-        <p>The page you are searching for is not found.</p>
-        <button className='btn btn-primary' onClick={()=>navigatePage('/')}>Goto Homepage</button>
+    <div className='sp-wrap text-center'>
+        <img className='my-5 img-fluid mx-auto d-block' style={{maxWidth: '420px'}} src={Svg} alt='Page not found' />
+        <h1>Page Not Found</h1>
+        <p className='mx-auto'>The page you are searching for could not be found.</p>
+        <button className='btn btn-primary rounded-pill px-4' onClick={()=>navigatePage('/')}>Go to Homepage</button>
     </div>
   )
 }

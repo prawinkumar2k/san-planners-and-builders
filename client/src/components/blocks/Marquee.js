@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { anchor } from '../../content/services'
 
 const ITEMS = [
-  ['Blueprint Approvals', '/blueprint-approvals'], ['DTCP Layouts', '/dtcp-layout'], ['2D & 3D Design', '/design'],
+  ['Blueprint Approvals', '/blueprint-approvals'], ['DTCP Layouts', '/dtcp-layout'], ['2D Design (Vastu Plan)', '/design-2d'], ['3D Design', '/design-3d'],
   ['Structural Design', '/structural-design'], ['Construction', '/construction'], ['Estimation', '/estimation'],
   ['Documentation', '/documentation'], ['FMB', '/fmb'],
 ]

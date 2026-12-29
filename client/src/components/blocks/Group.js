@@ -34,11 +34,10 @@ export const Founder = () => (
 
 export const Companies = () => (
   <section className='sp-wrap' id='group'>
-    <Heading eyebrow='SAN Group' title='Our group companies' />
+    <Heading eyebrow='SAN Group' title='Our Group Companies' />
     <ul className='gp-companies'>
       {COMPANIES.map((company) => (
         <li key={company.name} className={company.featured ? 'gp-featured' : undefined} data-fx=''>
-          <img src={company.logo} alt='' loading='lazy' />
           <h3>{company.name}</h3>
           <p className='gp-since'>Since {company.since}{company.badge && <span>{company.badge}</span>}</p>
           <p>{company.text}</p>

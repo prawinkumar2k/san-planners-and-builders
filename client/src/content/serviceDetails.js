@@ -11,11 +11,6 @@ export const DETAILS = {
     when: ['You own agricultural or vacant land you want to develop', 'You plan to sell land as separate plots', 'You bought a plot in an unapproved layout and want to regularise it', 'You are setting up an industrial layout'],
     faqs: [['What is an approved layout?', 'A layout sanctioned by the planning authority, with its roads and open spaces marked.'], ['Why does road width matter?', 'It affects access, safety and what can later be built on the plots.'], ['What is Open Space Reservation?', 'Land within a layout that is set aside for public use, such as a park or play area.']],
   },
-  '/design': {
-    about: ['Good design starts with how you want to use the building. Room sizes, light, ventilation, movement between spaces and your budget are easier to settle on a drawing than on site.', 'We prepare the 2D drawings that define the building and the 3D views that show how it will look, so you, your family and your contractor work from the same picture.'],
-    when: ['You want to plan a new home around your family', 'You want to compare elevation styles before deciding', 'You are renovating or redoing interiors', 'You need clear drawings to get quotations from contractors'],
-    faqs: [['What is the difference between 2D and 3D design?', '2D drawings give measurements and layout. 3D views show the appearance, materials and colours.'], ['Can I ask for changes?', 'Yes. Changes are easiest before the approval drawings are filed.'], ['Can you follow Vastu preferences?', 'Yes. Tell us your preferences at the start so the layout is planned around them.']],
-  },
   '/structural-design': {
     about: ['The structure is what carries your building: foundations, columns, beams and slabs. Its design depends on the soil, the number of floors, how the space will be used and the loads it must take.', 'A proper structural design helps avoid both weak members and wasted material. It gives the site team sizes and reinforcement details to follow instead of relying on guesswork.'],
     when: ['You are building more than a single floor', 'You plan to add a floor to an existing building', 'You need a steel or industrial structure', 'You see cracks or want a building checked'],
@@ -42,7 +37,7 @@ export const DETAILS = {
     faqs: [['What is an FMB sketch?', 'A record of the measurements and boundaries of land.'], ['What is subdivision?', 'Splitting one survey field into separate parts that are recorded individually.'], ['What if the site does not match the sketch?', 'We measure the land and explain the differences and the steps available.']],
   },
   '/design-2d': {
-    about: ['2D drawings are the working language of a building: floor plans, elevations and sections with measurements. Approval applications and site work both rely on them.', 'We plan room sizes, doors, windows and services together, so problems are solved on paper.'],
+    about: ['2D (Vastu Plan) drawings are the working language of a building: floor plans, elevations and sections with measurements. Approval applications and site work both rely on them.', 'We plan room sizes, doors, windows and services together, so problems are solved on paper.'],
     when: ['You need drawings for plan approval', 'Your contractor needs measured drawings', 'You want a Vastu-based plan', 'You need plumbing and electrical layouts'],
     faqs: [['What drawings will I need?', 'Usually floor plans, elevations and a section. We confirm the set for your project.'], ['Can you modify an existing plan?', 'Yes. Share the current drawing and tell us what should change.'], ['Do you include plumbing and electrical layouts?', 'Yes, when they are part of the agreed scope.']],
   },

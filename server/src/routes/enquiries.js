@@ -6,7 +6,8 @@ import { buildMail, createSmtpSender, isMailConfigured } from '../mailer.js';
 const OPTIONS = [
   'Blueprint Approvals',
   'DTCP Layouts & Approvals',
-  'Design (2D & 3D)',
+  '2D Design (Vastu Plan)',
+  '3D Design',
   'Structural Design',
   'Construction Management',
   'Estimating & Costing',
