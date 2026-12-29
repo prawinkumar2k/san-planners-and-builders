@@ -6,6 +6,7 @@ import { Heading } from '../blocks/HomeSections'
 import { Founder, Companies } from '../blocks/Group'
 import { mediaUrl } from '../../api'
 import { STORY, MILESTONES, PURPOSE, VALUES } from '../../content/about'
+import { ABOUT_TA } from '../../locales/taAbout'
 import '../../css/about.css'
 
 const Icon = ({ name }) => <i className={`bi ${name} sp-card-icon`} aria-hidden='true'></i>
@@ -36,7 +37,12 @@ const Hero = () => {
 }
 
 const About = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isTa = i18n.language === 'ta'
+  const story = isTa ? ABOUT_TA.STORY : STORY
+  const milestones = isTa ? ABOUT_TA.MILESTONES : MILESTONES
+  const purpose = isTa ? ABOUT_TA.PURPOSE : PURPOSE
+  const values = isTa ? ABOUT_TA.VALUES : VALUES
 
   return (
   <>
@@ -44,7 +50,7 @@ const About = () => {
 
     <section className='sp-wrap ab-grid-bg'>
       <div className='sp-intro'>
-        <img src={OverviewImg} alt='SAN 3D exterior design of a multi-storey building' width='900' height='600' />
+        <img src={OverviewImg} alt='SAN Planners & Building Designs 3D exterior design of a multi-storey building' width='900' height='600' />
         <div>
           <p className='sp-eyebrow'>{t('about.overviewEyebrow')}</p>
           <h2>{t('about.overviewTitle')}</h2>
@@ -60,9 +66,9 @@ const About = () => {
     <section className='sp-band'>
       <div className='sp-wrap'>
         <Heading eyebrow={t('about.storyEyebrow')} title={t('about.storyTitle')} />
-        {STORY.map((text) => <p key={text} className='ab-narrow'>{text}</p>)}
+        {story.map((text) => <p key={text} className='ab-narrow'>{text}</p>)}
         <ul className='ab-timeline'>
-          {MILESTONES.map(([icon, title, text]) => (
+          {milestones.map(([icon, title, text]) => (
             <li key={title} data-fx=''><span className='ab-dot'><i className={`bi ${icon}`} aria-hidden='true'></i></span><h3>{title}</h3><p>{text}</p></li>
           ))}
         </ul>
@@ -72,11 +78,11 @@ const About = () => {
     <section className='sp-wrap'>
       <Heading eyebrow={t('about.purposeEyebrow')} title={t('about.purposeTitle')} />
       <ul className='sp-cards ab-purpose'>
-        {PURPOSE.map(([icon, title, text]) => <li key={title} data-fx=''><Icon name={icon} /><h3>{title}</h3><p>{text}</p></li>)}
+        {purpose.map(([icon, title, text]) => <li key={title} data-fx=''><Icon name={icon} /><h3>{title}</h3><p>{text}</p></li>)}
       </ul>
       <Heading eyebrow={t('about.valuesEyebrow')} title={t('about.valuesTitle')} />
       <ul className='sp-cards'>
-        {VALUES.map(([icon, title, text]) => <li key={title} data-fx=''><Icon name={icon} /><h3>{title}</h3><p>{text}</p></li>)}
+        {values.map(([icon, title, text]) => <li key={title} data-fx=''><Icon name={icon} /><h3>{title}</h3><p>{text}</p></li>)}
       </ul>
     </section>
 

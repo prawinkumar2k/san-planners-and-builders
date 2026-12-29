@@ -20,7 +20,7 @@ const oneLine = (text) => text.replace(/[\r\n]+/g, ' ');
 export function buildMail(enquiry, env) {
   const rows = Object.entries(LABELS).filter(([key]) => enquiry[key]);
   return {
-    from: { name: 'SAN Planners Website', address: env.MAIL_FROM || env.SMTP_USER },
+    from: { name: 'SAN Planners & Building Designs Website', address: env.MAIL_FROM || env.SMTP_USER },
     to: env.MAIL_TO || env.SMTP_USER,
     replyTo: enquiry.email ? { name: oneLine(enquiry.name), address: enquiry.email } : undefined,
     subject: oneLine(`New enquiry: ${enquiry.option} - ${enquiry.name}, ${enquiry.city}`),

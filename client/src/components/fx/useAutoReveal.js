@@ -18,7 +18,7 @@ export default function useAutoReveal() {
         entry.target.dataset.reveal = 'shown'
         io.unobserve(entry.target)
       })
-    }, { threshold: 0.12 })
+    }, { threshold: 0.12, rootMargin: '100000px 0px 0px 0px' }) // anything already scrolled past counts too
 
     const watch = () => {
       document.querySelectorAll(SELECTOR).forEach((el) => {

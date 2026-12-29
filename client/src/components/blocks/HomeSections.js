@@ -1,6 +1,7 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { SERVICES } from '../../content/services'
+import CountUp from '../fx/CountUp'
 
 const SECTORS = [
   ['bi-house-door', 'Residential'],
@@ -21,15 +22,18 @@ export const Heading = ({ eyebrow, title, children }) => (
 export const Highlights = () => {
   const { t } = useTranslation()
   const items = [
-    [String(SERVICES.length), t('home.hlServices')],
-    [String(SECTORS.length), t('home.hlSectors')],
-    ['500+', t('home.hlProjects')],
+    [SERVICES.length, '', t('home.hlServices')],
+    [SECTORS.length, '', t('home.hlSectors')],
+    [500, '+', t('home.hlProjects')],
   ]
 
   return (
     <ul className='sp-highlights' aria-label='Company highlights'>
-      {items.map(([figure, label]) => (
-        <li key={label} data-fx=''><strong>{figure}</strong><span>{label}</span></li>
+      {items.map(([target, suffix, label]) => (
+        <li key={label} data-fx=''>
+          <strong><CountUp target={target} suffix={suffix} /></strong>
+          <span>{label}</span>
+        </li>
       ))}
     </ul>
   )

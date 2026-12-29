@@ -7,6 +7,7 @@ import { CONTACT } from '../../content/site'
 import { SERVICES } from '../../content/services'
 import { whatsappLink } from '../blocks/whatsapp'
 import PlotConverter from '../blocks/PlotConverter'
+import { UI_TA } from '../../locales/taMisc'
 
 // Same names as the service pages. Keep in step with OPTIONS in server/src/routes/enquiries.js
 const CATEGORIES = SERVICES.map((service) => service.enquiry)
@@ -15,13 +16,14 @@ const MAP = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d303.454960700
 
 const EMPTY = { name: '', contact: '', email: '', city: '', village: '', option: '', plotSize: '', timeline: '', message: '', website: '' }
 
-function validate(form) {
+function validate(form, isTa) {
+  const e = isTa ? UI_TA.contactErrors : null
   const errors = {}
-  if (!form.name.trim()) errors.name = 'Enter your name.'
-  if (!/^\+?[\d\s()-]{10,20}$/.test(form.contact.trim()) || form.contact.replace(/\D/g, '').length < 10) errors.contact = 'Enter a phone number with at least 10 digits.'
-  if (form.email.trim() && !/^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]+$/.test(form.email.trim())) errors.email = 'Check the email address.'
-  if (!form.city.trim()) errors.city = 'Enter your city or town.'
-  if (!form.option) errors.option = 'Choose a category.'
+  if (!form.name.trim()) errors.name = e ? e.name : 'Enter your name.'
+  if (!/^\+?[\d\s()-]{10,20}$/.test(form.contact.trim()) || form.contact.replace(/\D/g, '').length < 10) errors.contact = e ? e.contact : 'Enter a phone number with at least 10 digits.'
+  if (form.email.trim() && !/^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]+$/.test(form.email.trim())) errors.email = e ? e.email : 'Check the email address.'
+  if (!form.city.trim()) errors.city = e ? e.city : 'Enter your city or town.'
+  if (!form.option) errors.option = e ? e.option : 'Choose a category.'
   return errors
 }
 
@@ -58,7 +60,8 @@ const OfficeMap = () => {
 }
 
 const Contact = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isTa = i18n.language === 'ta'
   const [searchParams] = useSearchParams()
   const preset = CATEGORIES.includes(searchParams.get('service')) ? searchParams.get('service') : ''
   const [form, setForm] = useState({ ...EMPTY, option: preset })
@@ -73,7 +76,7 @@ const Contact = () => {
 
   const submit = async (e) => {
     e.preventDefault()
-    const found = validate(form)
+    const found = validate(form, isTa)
     setErrors(found)
     const first = Object.keys(found)[0]
     if (first) {
@@ -102,11 +105,11 @@ const Contact = () => {
         <section className='sp-contact-info'>
           <h2>{t('contact.getInTouch')}</h2>
           <ul>
-            <li><i className='bi bi-telephone-fill' aria-hidden='true'></i><span>{CONTACT.phones.map(([text, tel, label]) => <a key={tel} href={`tel:${tel}`}>{text} <small>({label})</small></a>)}</span></li>
+            <li><i className='bi bi-telephone-fill' aria-hidden='true'></i><span>{CONTACT.phones.map(([text, tel, label], i) => <a key={tel} href={`tel:${tel}`}>{text} <small>({isTa ? UI_TA.phoneLabels[i] : label})</small></a>)}</span></li>
             <li><i className='bi bi-whatsapp' aria-hidden='true'></i><a href={whatsappLink()} target='_blank' rel='noreferrer'>{t('contact.whatsapp')}</a></li>
             <li><i className='bi bi-envelope-fill' aria-hidden='true'></i><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-            <li><i className='bi bi-geo-alt-fill' aria-hidden='true'></i><span>{CONTACT.address}</span></li>
-            <li><i className='bi bi-clock-fill' aria-hidden='true'></i><span>{CONTACT.hours}</span></li>
+            <li><i className='bi bi-geo-alt-fill' aria-hidden='true'></i><span>{isTa ? UI_TA.address : CONTACT.address}</span></li>
+            <li><i className='bi bi-clock-fill' aria-hidden='true'></i><span>{isTa ? UI_TA.hours : CONTACT.hours}</span></li>
           </ul>
           <h3>{t('contact.readyTitle')}</h3>
           <p>{t('contact.readyText')}</p>
@@ -149,7 +152,7 @@ const Contact = () => {
           </button>
           <div aria-live='polite' className='mt-3'>
             {status.state === 'sent' && <div className='alert alert-success'>{t('contact.sent')}</div>}
-            {status.state === 'failed' && <div className='alert alert-danger'>{status.message}. Your details are still in the form. Please call or <a href={whatsappLink()} target='_blank' rel='noreferrer'>{t('contact.whatsapp')}</a>.</div>}
+            {status.state === 'failed' && <div className='alert alert-danger'>{status.message}{isTa ? UI_TA.contactFailSuffix : '. Your details are still in the form. Please call or '}<a href={whatsappLink()} target='_blank' rel='noreferrer'>{t('contact.whatsapp')}</a>.</div>}
           </div>
         </form>
       </div>

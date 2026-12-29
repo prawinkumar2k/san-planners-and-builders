@@ -167,3 +167,13 @@ html[lang='ta'] li {
 }
 html[lang='ta'] .sp-hero-title { font-size: clamp(1.7rem, 3.3vw, 2.7rem) !important; }
 html[lang='ta'] .sp-menu-link { font-size: .88rem; }
+
+/* Contact details box is dark, so its heading stays white */
+.sp-wrap .sp-contact-info :is(h2, h3) { color: #fff; }
+
+/* Phones: the three home figures sit side by side */
+@media (max-width: 660px) {
+  .sp-highlights { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 1.25rem 4px; align-items: start; }
+  .sp-highlights li { padding: 0 4px; overflow-wrap: anywhere; }
+  .sp-highlights li > span { display: block; font-size: .8rem; line-height: 1.35; }
+}

@@ -2,9 +2,11 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ZONE_GROUPS } from '../../content/site'
+import { ZONES_TA } from '../../locales/taMisc'
 
 function ServiceZones() {
-    const { t } = useTranslation()
+    const { t, i18n } = useTranslation()
+    const isTa = i18n.language === 'ta'
 
     const municipalities = [
         'Gobichettipalayam',
@@ -94,11 +96,20 @@ function ServiceZones() {
 
 
 
+    const corpList = isTa ? ZONES_TA.corporation : ['Erode']
+    const muniList = isTa ? ZONES_TA.municipalities : municipalities
+    const dtcpList = isTa ? ZONES_TA.dtcp : DTCPDistrictOffice
+    const talukList = isTa ? ZONES_TA.taluks : Thaluks
+    const unionList = isTa ? ZONES_TA.unions : Unions
+    const sroList = isTa ? ZONES_TA.sro : subRegistrar
+    const tpList = isTa ? ZONES_TA.townPanchayats : townPanchayats
+    const villageList = isTa ? ZONES_TA.villages : villages
+
   return (
     <div style={{minHeight: '70vh'}}>
       <div className='sp-wrap text-center'>
         <p className='sp-lead text-center mx-auto'>{t('zonesPage.leadStart')}</p>
-        <nav className='sp-chips' aria-label='Jump to a list'>
+        <nav className='sp-chips' aria-label={isTa ? 'பட்டியலுக்குச் செல்ல' : 'Jump to a list'}>
           {ZONE_GROUPS.map(([title, id]) => <Link key={id} to={`/service-zones#${id}`}>{t(`zonesPage.groups.${id}`, { defaultValue: title })}</Link>)}
         </nav>
       </div>
@@ -106,91 +117,49 @@ function ServiceZones() {
                 <div className='sp-zone'>
                     <h2 className='sp-zone-title' id='corporation'>{t('zonesPage.groups.corporation')}</h2>
                     <ul>
-                        <li>Erode</li>
+                        {corpList.map((item, i) => <li key={i}>{item}</li>)}
                     </ul>
                 </div>
                 <div className='sp-zone'>
                     <h2 className='sp-zone-title' id='municipality'>{t('zonesPage.groups.municipality')}</h2>
                     <ul>
-                        {
-                            municipalities.map((mItem, i)=>{
-                                return(
-                                    <li key={i}>{mItem}</li>
-                                )
-                            })
-                        }
+                        {muniList.map((mItem, i) => <li key={i}>{mItem}</li>)}
                     </ul>
                 </div>
                 <div className='sp-zone'>
                     <h2 className='sp-zone-title' id='dtcp-offices'>{t('zonesPage.groups.dtcp-offices')}</h2>
                     <ul>
-                        {
-                            DTCPDistrictOffice.map((Item, i)=>{
-                                return(
-                                    <li key={i}>{Item}</li>
-                                )
-                            })
-                        }
+                        {dtcpList.map((Item, i) => <li key={i}>{Item}</li>)}
                     </ul>
                 </div>
                 <div className='sp-zone'>
                     <h2 className='sp-zone-title' id='taluka'>{t('zonesPage.groups.taluka')}</h2>
                     <ul>
-                        {
-                            Thaluks.map((item, i)=>{
-                                return(
-                                    <li key={i}>{item}</li>
-                                )
-                            })
-                        }
+                        {talukList.map((item, i) => <li key={i}>{item}</li>)}
                     </ul>
                 </div>
                 <div className='sp-zone'>
                     <h2 className='sp-zone-title' id='union-offices'>{t('zonesPage.groups.union-offices')}</h2>
                     <ul>
-                        {
-                            Unions.map((item, i)=>{
-                                return(
-                                    <li key={i}>{item}</li>
-                                )
-                            })
-                        }
+                        {unionList.map((item, i) => <li key={i}>{item}</li>)}
                     </ul>
                 </div>
             <div className='sp-zone'>
                 <h2 className='sp-zone-title' id='sub-registrar'>{t('zonesPage.groups.sub-registrar')}</h2>
                 <ul>
-                    {
-                        subRegistrar.map((item, i)=>{
-                            return(
-                                <li key={i}>{item}</li>
-                            )
-                        })
-                    }
+                    {sroList.map((item, i) => <li key={i}>{item}</li>)}
                 </ul>
             </div>
             <div className='sp-zone'>
                 <h2 className='sp-zone-title' id='town-panchayats'>{t('zonesPage.groups.town-panchayats')}</h2>
                 <ul>
-                    {
-                        townPanchayats.map((item, i)=>{
-                            return(
-                                <li key={i}>{item}</li>
-                            )
-                        })
-                    }
+                    {tpList.map((item, i) => <li key={i}>{item}</li>)}
                 </ul>
             </div>
             <div className='sp-zone'>
                 <h2 className='sp-zone-title' id='villages'>{t('zonesPage.groups.villages')}</h2>
                 <ul>
-                    {
-                        villages.map((item, i)=>{
-                            return(
-                                <li key={i}>{item}</li>
-                            )
-                        })
-                    }
+                    {villageList.map((item, i) => <li key={i}>{item}</li>)}
                 </ul>
             </div>
         </div>

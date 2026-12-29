@@ -16,7 +16,7 @@ const Header = () => {
         <div className='header-side-blocks'>
           <Link to='/' className='logo-container d-inline-flex align-items-center gap-2' aria-label={t('nav.brandLabel')}>
             <img className='logo-icon' src={LogoIcon} alt='' width='200' height='260' />
-            <img className='logo-text' src={LogoText} alt='SAN Planners' width='500' height='254' />
+            <img className='logo-text' src={LogoText} alt='SAN Planners & Building Designs' width='500' height='254' />
           </Link>
         </div>
 

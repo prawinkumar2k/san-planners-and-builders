@@ -1,11 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import useApi from '../../hooks/useApi'
 import { mediaUrl } from '../../api'
+import { UI_TA } from '../../locales/taMisc'
 
 // A video-style reel made from the project photos
 const Showreel = () => {
   const navigate = useNavigate()
+  const { i18n } = useTranslation()
+  const isTa = i18n.language === 'ta'
   const exterior = useApi('/api/projects/exterior').data
   const interior = useApi('/api/projects/interior').data
   const [index, setIndex] = useState(0)
@@ -14,8 +18,8 @@ const Showreel = () => {
   const slides = useMemo(() => {
     if (!exterior || !interior) return []
     return [0, 1, 2, 3, 4].flatMap((i) => [
-      exterior[i] && { ...exterior[i], label: 'Exterior design', path: '/projects#exterior' },
-      interior[i] && { ...interior[i], label: 'Interior design', path: '/projects#interior' },
+      exterior[i] && { ...exterior[i], kind: 'ext', path: '/projects#exterior' },
+      interior[i] && { ...interior[i], kind: 'int', path: '/projects#interior' },
     ]).filter(Boolean)
   }, [exterior, interior])
 
@@ -31,6 +35,9 @@ const Showreel = () => {
 
   const current = slides[index]
   const near = (i) => [0, 1, count - 1].includes((i - index + count) % count)
+  const label = current.kind === 'ext'
+    ? (isTa ? UI_TA.showreelExterior : 'Exterior design')
+    : (isTa ? UI_TA.showreelInterior : 'Interior design')
 
   return (
     <div className={`reel ${playing ? '' : 'reel-paused'}`}>
@@ -46,8 +53,8 @@ const Showreel = () => {
         <button type='button' className='reel-play' aria-label={playing ? 'Pause' : 'Play'} onClick={() => setPlaying(!playing)}>
           <i className={`bi ${playing ? 'bi-pause-fill' : 'bi-play-fill'}`}></i>
         </button>
-        <strong key={index}>{current.label}</strong>
-        <button type='button' className='reel-view' onClick={() => navigate(current.path)}>View all <i className='bi bi-arrow-right'></i></button>
+        <strong key={index + label}>{label}</strong>
+        <button type='button' className='reel-view' onClick={() => navigate(current.path)}>{isTa ? UI_TA.viewAll : 'View all'} <i className='bi bi-arrow-right'></i></button>
       </div>
     </div>
   )

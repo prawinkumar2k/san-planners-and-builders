@@ -1,21 +1,22 @@
 import React, { useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 import useApi from '../../hooks/useApi'
+import { UI_TA } from '../../locales/taMisc'
 
-// Shows only reviews the server marks as verified and cleared for publication.
-// With none, the whole section stays off the page.
 const Testimonials = () => {
+  const { i18n } = useTranslation()
+  const isTa = i18n.language === 'ta'
   const { data } = useApi('/api/testimonials')
   const slider = useRef(null)
   if (!data?.length) return null
 
   const play = (state) => () => { slider.current.style.animationPlayState = state }
-  // The list is rendered twice for seamless looping
   const best = data.slice(0, 6)
   const slides = [...best, ...best]
 
   return (
     <section className='mt-5 pb-4'>
-      <h2 className='fs-1 text-center text-primary my-3 fw-bolder'>What our clients say</h2>
+      <h2 className='fs-1 text-center text-primary my-3 fw-bolder'>{isTa ? UI_TA.testimonialsHeading : 'What our clients say'}</h2>
       <div className='slider-container'>
         <div className='sliders' ref={slider} onTouchStart={play('paused')} onTouchCancel={play('running')} onTouchEnd={play('running')} onMouseOver={play('paused')} onMouseOut={play('running')}>
           {slides.map((review, i) => (

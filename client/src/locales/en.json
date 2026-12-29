@@ -7,7 +7,7 @@
     "Service Zones": "Service Zones",
     "Contact Us": "Contact Us",
     "openMenu": "Open menu",
-    "brandLabel": "SAN Planners home"
+    "brandLabel": "SAN Planners & Building Designs home"
   },
   "pages": {
     "servicesTitle": "Our Services",
@@ -38,7 +38,7 @@
     "hlProjects": "Projects Completed",
     "sectorsEyebrow": "Industries we serve",
     "sectorsTitle": "Built for homes, business, industry and institutions.",
-    "whyEyebrow": "Why choose SAN",
+    "whyEyebrow": "Why choose SAN Planners & Building Designs",
     "whyTitle": "One team that stays with your project.",
     "journeyEyebrow": "How we work",
     "journeyTitle": "From Concept to Completion",
@@ -106,7 +106,7 @@
     "blueprint": ["Blueprint", "Plans and drawings prepared for building work."]
   },
   "zonesPage": {
-    "leadStart": "SAN is based in Perundurai and serves Erode district and nearby areas. The places below are part of our coverage. Ask us if yours is not listed.",
+    "leadStart": "SAN Planners & Building Designs is based in Perundurai and serves Erode district and nearby areas. The places below are part of our coverage. Ask us if yours is not listed.",
     "groups": {
       "corporation": "Corporation",
       "municipality": "Municipality",
@@ -128,7 +128,7 @@
     "overview0": "SAN Planners & Building Designs is a building planning, design and engineering team based in Perundurai, Erode.",
     "overview1": "We help homeowners, plot owners and businesses turn their ideas into safe, practical and approved buildings.",
     "founderEyebrow": "Our founder",
-    "founderTitle": "The person behind SAN",
+    "founderTitle": "The person behind SAN Planners & Building Designs",
     "founderRole": "Founder and CEO, SAN Group of Companies",
     "careerTitle": "Career journey",
     "groupEyebrow": "SAN Group",
@@ -182,7 +182,7 @@
     "ctaLead": "Developing land, designing a building or planning construction? Tell us what you need, or call ",
     "whatsapp": "Connect on WhatsApp",
     "request": "Request a consultation",
-    "brandDesc": "Planners & Building Designs. One team for approvals, design, structure and construction.",
+    "brandDesc": "One team for approvals, design, structure and construction.",
     "colServices": "Services",
     "colWork": "Our Work",
     "colCompany": "Company",

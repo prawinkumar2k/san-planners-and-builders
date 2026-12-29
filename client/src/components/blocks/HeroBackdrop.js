@@ -26,6 +26,39 @@ const HeroBackdrop = () => {
       <img className='bd-photo' src={mediaUrl('/media/web/exterior/Img4.jpg')} alt='' />
       <div className='bd-glow bd-glow-a' />
       <div className='bd-glow bd-glow-b' />
+      <div className='i3d-hero-grid' />
+
+      <div className='i3d-hero-cube'>
+        <div className='i3d-cube'>
+          <span className='f1' />
+          <span className='f2' />
+          <span className='f3' />
+          <span className='f4' />
+          <span className='f5' />
+          <span className='f6' />
+        </div>
+      </div>
+
+      <div className='i3d-hero-diamond'>
+        <div className='i3d-diamond-inner' />
+      </div>
+
+      <div className='i3d-hero-ring'>
+        <i className='i3d-sat' />
+      </div>
+
+      <div className='i3d-particles'>
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+          <span
+            key={i}
+            style={{
+              left: `${8 + i * 9.2}%`,
+              animationDelay: `${i * 0.7}s`,
+              animationDuration: `${6 + (i % 4) * 2}s`,
+            }}
+          />
+        ))}
+      </div>
     </div>
   )
 }

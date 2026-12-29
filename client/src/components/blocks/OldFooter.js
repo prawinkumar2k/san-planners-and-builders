@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { whatsappLink } from './whatsapp'
 import '../../css/footer.css'
 import { mediaUrl } from '../../api'
+import { UI_TA } from '../../locales/taMisc'
 
 const SOCIALS = [
   ['bi-whatsapp', 'WhatsApp', whatsappLink()],
@@ -13,7 +14,7 @@ const SOCIALS = [
   ['bi-envelope', 'Email', 'mailto:info@sanplanners.com'],
 ]
 
-const MAP = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('SAN Planners, VSM Complex, Kanjikovil Road, Perundurai 638052')
+const MAP = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('SAN Planners & Building Designs, VSM Complex, Kanjikovil Road, Perundurai 638052')
 
 const HOUSES = [1, 2, 3, 5, 7, 8]
 
@@ -29,7 +30,8 @@ const Houses = () => (
 )
 
 const Footer = () => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isTa = i18n.language === 'ta'
 
   const columns = [
     [t('footer.colServices'), [
@@ -76,7 +78,7 @@ const Footer = () => {
       <div className='ft-body'>
         <div className='ft-grid'>
           <div data-fx=''>
-            <h3 className='ft-brand'>SAN</h3>
+            <h3 className='ft-brand'>SAN Planners & Building Designs</h3>
             <p>{t('footer.brandDesc')}</p>
             <div className='ft-social'>
               {SOCIALS.map(([icon, name, url]) => (
@@ -92,7 +94,7 @@ const Footer = () => {
           ))}
           <div data-fx=''>
             <h3>{t('footer.visit')}</h3>
-            <p><i className='bi bi-geo-alt-fill'></i> No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.</p>
+            <p><i className='bi bi-geo-alt-fill'></i> {isTa ? UI_TA.address : 'No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052.'}</p>
             <p><a href={MAP} target='_blank' rel='noreferrer'>{t('footer.directions')} <i className='bi bi-arrow-up-right'></i></a></p>
             <p><i className='bi bi-telephone-fill'></i> <a href='tel:+917305469679'>+91 73054 69679</a><br /><a href='tel:+918072540319'>80725 40319</a> | <a href='tel:+916382269679'>63822 69679</a></p>
             <p><i className='bi bi-clock-fill'></i> {t('footer.hours1')}<br />{t('footer.hours2')}</p>

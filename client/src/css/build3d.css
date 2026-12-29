@@ -423,3 +423,10 @@
   .j3b-scene.is-playing { animation: none; }
   .journey-steps-8 { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Phones: keep steps 1 to 8 and pause on one line */
+@media (max-width: 480px) {
+  .j3b-stepper { gap: .4rem; flex-wrap: nowrap; }
+  .j3b-dots { gap: .25rem; flex-wrap: nowrap; }
+  .j3b-dot { width: 30px; height: 36px; padding: 0; }
+}

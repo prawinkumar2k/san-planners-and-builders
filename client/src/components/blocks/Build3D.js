@@ -1,6 +1,9 @@
-import React from 'react'
+import React, { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { UI_TA } from '../../locales/taMisc'
 import '../../css/build3d.css'
+
+const DEFAULT_ROT = { x: 58, z: -36 }
 
 // Reusable watertight 3D box anchored at (x, y, z) where +Z points up from the plot.
 const Box = ({ x, y, z = 0, w, d, h, className = '', style = {}, children }) => (
@@ -25,10 +28,45 @@ const Box = ({ x, y, z = 0, w, d, h, className = '', style = {}, children }) => 
   </div>
 )
 
-// Controlled 8-step 3D villa animation driven by Journey's active step (0..7).
+// Controlled 8-step 3D villa animation with pointer-drag 360° rotation.
 const Build3D = ({ step, steps, playing, onSelect, onTogglePlay }) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const isTa = i18n.language === 'ta'
   const current = steps[step] || steps[0]
+  const dragRef = useRef(null)
+  const [rot, setRot] = useState(DEFAULT_ROT)
+  const [customRot, setCustomRot] = useState(false)
+  const [dragging, setDragging] = useState(false)
+
+  const onPointerDown = (e) => {
+    dragRef.current = { startX: e.clientX, startY: e.clientY, rotX: rot.x, rotZ: rot.z }
+    setDragging(true)
+    setCustomRot(true)
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+  }
+
+  const onPointerMove = (e) => {
+    if (!dragRef.current) return
+    const dx = e.clientX - dragRef.current.startX
+    const dy = e.clientY - dragRef.current.startY
+    const nextZ = dragRef.current.rotZ - dx * 0.55
+    const nextX = Math.max(25, Math.min(82, dragRef.current.rotX - dy * 0.35))
+    setRot({ x: nextX, z: nextZ })
+  }
+
+  const endDrag = () => {
+    dragRef.current = null
+    setDragging(false)
+  }
+
+  const resetView = () => {
+    setRot(DEFAULT_ROT)
+    setCustomRot(false)
+  }
+
+  const sceneStyle = customRot
+    ? { transform: `translateY(26px) rotateX(${rot.x.toFixed(1)}deg) rotateZ(${rot.z.toFixed(1)}deg)` }
+    : undefined
 
   return (
     <div className='j3b-wrap' data-fx='' role='region' aria-label='Interactive 3D animation showing a building progressing through all 8 project stages'>
@@ -37,8 +75,24 @@ const Build3D = ({ step, steps, playing, onSelect, onTogglePlay }) => {
         <strong className='j3b-hud-title'>{current[1]}</strong>
       </div>
 
-      <div className='j3b-viewport'>
-        <div className={`j3b-scene step-${step} ${playing ? 'is-playing' : ''}`}>
+      <div
+        className={`j3b-viewport ${dragging ? 'is-dragging' : ''}`}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        title='Drag to rotate 3D model'
+      >
+        <div
+          className={`j3b-scene step-${step} ${playing && !customRot ? 'is-playing' : ''}`}
+          style={sceneStyle}
+        >
+          {/* Rotating holographic drafting turntable ring beneath the plinth */}
+          <div className='j3b-turntable' aria-hidden='true'>
+            <span className='j3b-ring j3b-ring-outer' />
+            <span className='j3b-ring j3b-ring-inner' />
+          </div>
+
           {/* Step 1: Base plot plinth */}
           <Box x={0} y={0} z={-14} w={250} d={190} h={14} className='j3b-plinth' />
 
@@ -83,7 +137,7 @@ const Build3D = ({ step, steps, playing, onSelect, onTogglePlay }) => {
             ))}
           </div>
 
-          {/* Step 5: Interior & exterior concept massing (ground floor + openings) */}
+          {/* Step 5: Interior & exterior concept massing */}
           <div className='j3b-layer j3b-ground'>
             <Box x={42} y={34} z={8} w={166} d={116} h={46} className='j3b-wall-gf' />
             <span className='j3b-opening j3b-win-front j3b-door' style={{ left: '62px', top: '150.8px', width: '22px', height: '32px', '--oz': '8px' }} />
@@ -106,7 +160,7 @@ const Build3D = ({ step, steps, playing, onSelect, onTogglePlay }) => {
             <span className='j3b-opening j3b-win-left' style={{ left: '55.2px', top: '56px', width: '24px', height: '48px', '--oz': '72px' }} />
           </div>
 
-          {/* Step 7: Engineering & estimation — roof slab, parapet & measurement ticks */}
+          {/* Step 7: Engineering & estimation — roof slab, parapet & dimension bars */}
           <div className='j3b-layer j3b-roof'>
             <Box x={44} y={26} z={106} w={164} d={116} h={8} className='j3b-slab j3b-roof-slab' />
             <Box x={44} y={26} z={114} w={164} d={6} h={10} className='j3b-parapet' />
@@ -114,10 +168,19 @@ const Build3D = ({ step, steps, playing, onSelect, onTogglePlay }) => {
             <span className='j3b-led-strip' />
           </div>
 
-          {/* Step 7: Measurement dimension guide bars */}
           <div className='j3b-layer j3b-dims' aria-hidden='true'>
             <span className='j3b-dim-front' />
             <span className='j3b-dim-left' />
+          </div>
+
+          {/* Animated 3D amber tower crane active during construction steps */}
+          <div className='j3b-layer j3b-crane' aria-hidden='true'>
+            <Box x={218} y={14} z={0} w={10} d={10} h={138} className='j3b-crane-mast' />
+            <div className='j3b-crane-boom-pivot'>
+              <Box x={-120} y={0} z={138} w={162} d={8} h={7} className='j3b-crane-boom' />
+              <span className='j3b-crane-cable' />
+              <span className='j3b-crane-hook' />
+            </div>
           </div>
 
           {/* Step 8: Execution & handover — landscaping tree */}
@@ -126,9 +189,20 @@ const Build3D = ({ step, steps, playing, onSelect, onTogglePlay }) => {
             <Box x={8} y={134} z={18} w={22} d={22} h={22} className='j3b-foliage' />
           </div>
         </div>
+
+        <span className='j3b-drag-hint' aria-hidden='true'>
+          <i className='bi bi-arrows-move'></i> {isTa ? UI_TA.dragHint : 'Drag to rotate 3D'}
+        </span>
+
+        {/* Subtle glowing drafting particles floating upward */}
+        <div className='j3b-sparks' aria-hidden='true'>
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <span key={i} style={{ left: `${18 + i * 13}%`, animationDelay: `${i * 0.6}s` }} />
+          ))}
+        </div>
       </div>
 
-      {/* Compact 1-8 stepper bar + Play/Pause */}
+      {/* Compact 1-8 stepper bar + Play/Pause + Reset View */}
       <div className='j3b-stepper'>
         <div className='j3b-dots' role='group' aria-label='Select build step'>
           {steps.map(([, title], i) => (
@@ -154,6 +228,17 @@ const Build3D = ({ step, steps, playing, onSelect, onTogglePlay }) => {
         >
           <i className={`bi ${playing ? 'bi-pause-fill' : 'bi-play-fill'}`}></i>
         </button>
+        {customRot && (
+          <button
+            type='button'
+            className='j3b-reset'
+            onClick={resetView}
+            title='Reset 3D camera angle'
+            aria-label='Reset 3D camera angle'
+          >
+            <i className='bi bi-arrow-counterclockwise'></i> {isTa ? UI_TA.resetView : 'Reset'}
+          </button>
+        )}
       </div>
     </div>
   )

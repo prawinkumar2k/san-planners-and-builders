@@ -55,7 +55,7 @@ export const PageHero = () => {
     <header className='page-hero' ref={ref} key={pathname}>
       <div className='page-hero-photo'><img src={mediaUrl(image)} alt='' width='1280' height='720' /></div>
       <div className='page-hero-text'>
-        <p>SAN Planners</p>
+        <p>SAN Planners & Building Designs</p>
         <h1 aria-label={title}>
           {title.split(' ').map((word, i) => <span key={i} aria-hidden='true' style={{ animationDelay: `${0.5 + i * 0.15}s` }}>{word} </span>)}
         </h1>

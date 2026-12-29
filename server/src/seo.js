@@ -43,7 +43,7 @@ function structuredData(path, base, title, description) {
 export function renderPage(template, pathname, site = DEFAULT_SITE, { body, verification } = {}) {
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   const known = isKnownPage(clean);
-  const [title, description] = known ? PAGES[clean] : ['Page not found | SAN Planners', ''];
+  const [title, description] = known ? PAGES[clean] : ['Page not found | SAN Planners & Building Designs', ''];
   const base = site.replace(/\/$/, '');
   const url = escape(base + (known ? clean : '/'));
   const meta = (html, attribute, value) =>

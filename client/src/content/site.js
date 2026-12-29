@@ -1,5 +1,5 @@
 export const CONTACT = {
-  phones: [['+91 73054 69679', '+917305469679', 'SAN Planners, calls and WhatsApp'], ['63822 69679', '+916382269679', 'Owner'], ['80725 40319', '+918072540319', 'Venkatesh, Manager']],
+  phones: [['+91 73054 69679', '+917305469679', 'SAN Planners & Building Designs, calls and WhatsApp'], ['63822 69679', '+916382269679', 'Owner'], ['80725 40319', '+918072540319', 'Venkatesh, Manager']],
   email: 'info@sanplanners.com',
   address: 'No.14/1, 2nd Floor, VSM Complex, Kanjikovil Road, Near Anna Silai, Perundurai, Erode – 638 052',
   hours: 'Monday to Saturday, 9:30 AM – 6:30 PM. Sunday closed.',

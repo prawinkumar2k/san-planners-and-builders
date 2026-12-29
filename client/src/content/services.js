@@ -2,6 +2,7 @@
 import blueprintImg from '../assets/optimized/blueprint.jpg'
 import dtcpImg from '../assets/optimized/dtcp.jpg'
 import designImg from '../assets/optimized/design.jpg'
+import design2dImg from '../assets/optimized/design-2d.jpg'
 import structuralImg from '../assets/optimized/structural.jpg'
 import constructionImg from '../assets/optimized/construction.jpg'
 import estimationImg from '../assets/optimized/estimation.jpg'
@@ -47,7 +48,7 @@ export const SERVICES = [
     benefit: 'Plots that are planned properly and easier for buyers to verify.',
   },
   {
-    path: '/design-2d', name: '2D Design (Vastu Plan)', enquiry: '2D Design (Vastu Plan)', image: designImg,
+    path: '/design-2d', name: '2D Design (Vastu Plan)', enquiry: '2D Design (Vastu Plan)', image: design2dImg,
     summary: 'Floor plans, Vastu plans, elevations, sections and technical drawings.',
     intro: 'Floor plans, Vastu plans, elevations and technical drawings that are used for approvals and guide contractors on site.',
     subServices: [

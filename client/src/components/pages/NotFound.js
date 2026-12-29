@@ -9,7 +9,7 @@ const NotFound = () => {
 
   return (
     <div className='sp-wrap text-center'>
-      <img className='my-5 img-fluid mx-auto d-block' style={{ maxWidth: '420px' }} src={Svg} alt='Page not found' />
+      <img className='my-5 img-fluid mx-auto d-block' style={{ maxWidth: 'min(420px, 100%)' }} src={Svg} alt='Page not found' />
       <h1>{t('notFound.title')}</h1>
       <p className='mx-auto'>{t('notFound.desc')}</p>
       <button className='btn btn-primary rounded-pill px-4' onClick={() => navigatePage('/')}>{t('notFound.cta')}</button>

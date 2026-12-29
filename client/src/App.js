@@ -8,6 +8,7 @@ import './css/align.css'
 import './css/site.css'
 import './css/motion.css'
 import './css/theme.css'
+import './css/interactive3d.css'
 import Header from './components/layout/Header'
 import MobileMenu from './components/layout/MobileMenu'
 import { Curtain, PageHero } from './components/fx/Cinema'
@@ -15,6 +16,7 @@ import useAutoReveal from './components/fx/useAutoReveal'
 import useTilt from './components/fx/useTilt'
 import Analytics from './components/blocks/Analytics'
 import ScrollProgress from './components/fx/ScrollProgress'
+import CursorAura from './components/fx/CursorAura'
 import Footer from './components/blocks/OldFooter'
 import { whatsappLink } from './components/blocks/whatsapp'
 import { SERVICES, anchor } from './content/services'
@@ -39,7 +41,7 @@ const closeDrawer = () => {
 // Keep the tab title and description right while moving between pages
 function usePageMeta(pathname) {
   useEffect(() => {
-    const [title, description] = SEO[pathname] || ['Page not found | SAN Planners', '']
+    const [title, description] = SEO[pathname] || ['Page not found | SAN Planners & Building Designs', '']
     document.title = title
     document.querySelector('meta[name="description"]')?.setAttribute('content', description)
     const canonical = document.querySelector('link[rel="canonical"]')
@@ -82,6 +84,7 @@ function App() {
       </div>
 
       <ScrollProgress />
+      <CursorAura />
       <Curtain />
       <PageHero />
       <main id='main' tabIndex='-1' ref={main} className='fx-page page-body' key={pathname}>
@@ -109,7 +112,7 @@ function App() {
 
       <div className='offcanvas offcanvas-start' tabIndex='-1' id='offcanvasExample' aria-label='Menu'>
         <div className='offcanvas-header'>
-          <img src={Logo} alt='SAN Planners' style={{ height: '60px' }} />
+          <img src={Logo} alt='SAN Planners & Building Designs' style={{ height: '60px' }} />
           <button type='button' className='btn-close' data-bs-dismiss='offcanvas' aria-label='Close menu'></button>
         </div>
         <div className='offcanvas-body'>
